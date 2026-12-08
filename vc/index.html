@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+  <title>Quantum Virtual Classroom case study | Omkar Khandalkar</title>
+  <meta name="description" content="How I turned a Zoom link into a managed classroom inside Quantum LMS: one place for teachers to plan, launch, run, record and review live lessons." />
+  <link rel="canonical" href="https://omkarkhandalkar.online/vc/" />
+  <meta property="og:title" content="Turning a Zoom link into a managed classroom" />
+  <meta property="og:description" content="Quantum Virtual Classroom. A case study by Omkar Khandalkar." />
+  <meta property="og:image" content="https://omkarkhandalkar.online/images/optimized-webp/lms_cover.webp" />
+  <meta property="og:url" content="https://omkarkhandalkar.online/vc/" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" />
+  <link rel="stylesheet" href="/case-studies/case.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CQZBRR0DH8"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CQZBRR0DH8');</script>
+  <style>
+    /* Scattered tools vs one record */
+    .scatter { position:relative; height:220px; margin-top:1.4rem; }
+    .scatter .chipx { position:absolute; padding:.55rem .95rem; border-radius:100px; border:1px dashed var(--borderS); background:var(--card); color:var(--text2); font-size:.86rem; white-space:nowrap; transition:all .7s var(--ease); }
+    .scatter.merged .chipx { border-style:solid; border-color:var(--accent); background:var(--tag-bg); color:var(--text); }
+    .scatter .rec { position:absolute; left:50%; top:50%; width:min(100%,360px); height:200px; transform:translate(-50%,-50%) scale(.96); border-radius:18px; border:1px solid var(--accent); opacity:0; transition:all .6s var(--ease); }
+    .scatter.merged .rec { opacity:1; transform:translate(-50%,-50%); }
+    .scatter .rec span { position:absolute; top:-.75rem; left:1rem; background:var(--bg); padding:0 .5rem; font-size:.75rem; color:var(--accent); font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
+    .scatter-cap { font-size:.88rem; color:var(--muted); margin:.8rem 0 0; min-height:1.5em; }
+
+    /* Class record lifecycle */
+    .life-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:1.2rem; }
+    .life-steps button { border:1px solid var(--border); background:var(--card); color:var(--text2); border-radius:12px; padding:.7rem .6rem; font:500 .82rem 'Inter',system-ui,sans-serif; cursor:pointer; text-align:left; }
+    .life-steps button b { display:block; font-size:.7rem; color:var(--muted); letter-spacing:.06em; margin-bottom:.2rem; }
+    .life-steps button[aria-pressed="true"] { border-color:var(--accent); background:var(--tag-bg); color:var(--text); }
+    .life-steps button[aria-pressed="true"] b { color:var(--accent); }
+    @media (max-width:560px) { .life-steps { grid-template-columns:1fr 1fr; } }
+    .rec-card { border:1px solid var(--borderS); border-radius:16px; padding:1.2rem 1.3rem; background:var(--card); }
+    .rec-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
+    .rec-head h4 { margin:0; color:var(--text); font-size:1.05rem; }
+    .rec-head small { color:var(--muted); font-size:.82rem; }
+    .badge { font-size:.72rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; padding:.3rem .7rem; border-radius:100px; background:var(--card2); color:var(--muted); border:1px solid var(--border); }
+    .badge.live { color:#fff; background:#dc2626; border-color:#dc2626; }
+    .badge.ok { color:var(--btn-on-accent); background:var(--accent); border-color:var(--accent); }
+    .rec-rows { display:grid; gap:8px; margin-top:1rem; }
+    .rec-rows div { display:flex; justify-content:space-between; gap:1rem; padding:.6rem .8rem; border-radius:10px; background:var(--card2); font-size:.88rem; }
+    .rec-rows dt { color:var(--muted); }
+    .rec-rows dd { margin:0; color:var(--text); text-align:right; }
+    .rec-act { margin-top:1rem; }
+    .rec-note { font-size:.86rem; color:var(--muted); margin:.9rem 0 0; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="pill" href="/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>Back</a>
+    <span class="topbar-title">Quantum Virtual Classroom</span>
+    <button class="pill icon" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+  </header>
+
+  <div class="shell">
+    <nav class="rail" aria-label="Chapters">
+      <p class="rail-kicker">Case study</p>
+      <p class="rail-title">Quantum Virtual Classroom</p>
+      <ol>
+        <li><a href="#minute"><span>&middot;</span>In a minute</a></li>
+        <li><a href="#basics"><span>01</span>The basics</a></li>
+        <li><a href="#problem"><span>02</span>The problem</a></li>
+        <li><a href="#twist"><span>03</span>The reframe</a></li>
+        <li><a href="#unit"><span>04</span>The class record</a></li>
+        <li><a href="#join"><span>05</span>One way in</a></li>
+        <li><a href="#live"><span>06</span>During class</a></li>
+        <li><a href="#after"><span>07</span>After class</a></li>
+        <li><a href="#system"><span>08</span>The system</a></li>
+        <li><a href="#results"><span>09</span>Results</a></li>
+        <li><a href="#learn"><span>&middot;</span>Learnings</a></li>
+      </ol>
+    </nav>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="t">
+        <p class="eyebrow"><i aria-hidden="true"></i>Case study &middot; Quantum LMS &middot; Enterprise, under NDA</p>
+        <h1 id="t">Turning a Zoom link into a managed classroom</h1>
+        <p class="lede">Running one live class meant juggling the LMS, a calendar, Zoom, attendance and a recording folder. This is how we made the class itself the thing teachers manage, from planning through to replay.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+          <div><dt>Platform</dt><dd>Quantum LMS, web</dd></div>
+          <div><dt>Timeline</dt><dd>6 months</dd></div>
+          <div><dt>Worked with</dt><dd>Product, Engineering, QA</dd></div>
+        </dl>
+        <p class="nda"><b>NDA.</b> Product screens are confidential, so this page shows the workflow rather than the interface. Happy to walk through the work in an interview.</p>
+        <figure class="cover rv"><img src="/images/optimized-webp/lms_cover.webp" alt="Quantum Virtual Classroom cover" decoding="async" fetchpriority="high"></figure>
+      </section>
+
+      <section class="ch" id="minute" aria-labelledby="h-minute">
+        <p class="kick">The classroom, in a minute</p>
+        <h2 class="wh" id="h-minute">A live class used to be <em>a link in a chat.</em></h2>
+        <p class="big rv">The teacher makes a Zoom meeting, pastes the link somewhere, takes attendance in another tool, and uploads the recording to a folder.</p>
+        <p class="rv">Students hunt for the link, join late, and later can&rsquo;t find the recording. The class happened, but the course has <strong>no memory of it</strong>.</p>
+      </section>
+
+      <section class="ch" id="basics" aria-labelledby="h-basics">
+        <p class="kick"><b>01</b> / 09&nbsp;&nbsp;The basics</p>
+        <h2 class="wh" id="h-basics">A classroom that lives <em>inside the course.</em></h2>
+        <p class="rv">Quantum is an enterprise LMS. The Virtual Classroom gives teachers one reliable place to <strong>plan, launch, manage, record and review</strong> live lessons, and gives students one place to find them.</p>
+        <div class="grid g3">
+          <div class="card rv"><span class="n">OWNED</span><h3>End to end</h3><p>The full classroom experience for both teachers and students.</p></div>
+          <div class="card rv"><span class="n">TEAM</span><h3>Inside Quantum delivery</h3><p>Worked with Product, Engineering and QA through build and release.</p></div>
+          <div class="card rv"><span class="n">SYSTEM</span><h3>Shared patterns, WCAG</h3><p>Applied the Quantum UI patterns and accessibility standards to a new workflow.</p></div>
+        </div>
+      </section>
+
+      <section class="ch" id="problem" aria-labelledby="h-problem">
+        <p class="kick"><b>02</b> / 09&nbsp;&nbsp;The problem</p>
+        <h2 class="wh" id="h-problem">Five places to run <em>one class.</em></h2>
+        <p class="rv">Preparation was slow, and there was no reliable history of what happened in each session. Students had the mirror-image problem: no predictable place to see upcoming classes, join on time or find the recording.</p>
+        <div class="demo rv" id="mergeDemo">
+          <p class="demo-k">Try it &middot; where does one class live?</p>
+          <div class="seg" role="group" aria-label="Workflow">
+            <button type="button" data-m="0" aria-pressed="true">Before</button>
+            <button type="button" data-m="1" aria-pressed="false">After</button>
+          </div>
+          <div class="scatter" id="scatter" aria-hidden="true">
+            <div class="rec"><span>Class record</span></div>
+            <span class="chipx" data-a="4%,8%" data-b="calc(50% - 150px),34%">LMS course</span>
+            <span class="chipx" data-a="62%,2%" data-b="calc(50% + 10px),34%">Calendar</span>
+            <span class="chipx" data-a="36%,44%" data-b="calc(50% - 150px),52%">Zoom link</span>
+            <span class="chipx" data-a="2%,78%" data-b="calc(50% + 10px),52%">Attendance</span>
+            <span class="chipx" data-a="60%,74%" data-b="calc(50% - 70px),70%">Recording</span>
+          </div>
+          <p class="scatter-cap" id="scatterCap" aria-live="polite">Before: five tools, five places to look, nothing connected.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card rv"><h3>For teachers</h3><ul><li>Zoom links created and shared by hand</li><li>Scheduling disconnected from course structure</li><li>Attendance and participation hard to manage consistently</li></ul></div>
+          <div class="card rv"><h3>For students</h3><ul><li>No single view of upcoming, live and recorded sessions</li><li>Recordings not connected to the original class</li><li>Joining on time depended on finding the right link</li></ul></div>
+        </div>
+        <p class="quote rv">The live class should feel like part of the course, not a separate link teachers have to manage on the side.</p>
+      </section>
+
+      <section class="ch" id="twist" aria-labelledby="h-twist">
+        <p class="kick"><b>03</b> / 09&nbsp;&nbsp;The reframe</p>
+        <h2 class="wh" id="h-twist">A class isn&rsquo;t a meeting. <em>It&rsquo;s a learning object.</em></h2>
+        <p class="rv">A video meeting starts and ends with the call. A class has a <strong>before, a during and an after</strong>, and all three belong to the course. Once we saw it that way, every later decision got simpler.</p>
+        <div class="demo rv" id="lifeDemo">
+          <p class="demo-k">Try it &middot; follow one class record</p>
+          <div class="life-steps" role="group" aria-label="Class stage">
+            <button type="button" aria-pressed="true" data-s="0"><b>BEFORE</b>Scheduled</button>
+            <button type="button" aria-pressed="false" data-s="1"><b>DURING</b>Live</button>
+            <button type="button" aria-pressed="false" data-s="2"><b>AFTER</b>Processing</button>
+            <button type="button" aria-pressed="false" data-s="3"><b>AFTER</b>Replay ready</button>
+          </div>
+          <div class="rec-card" aria-live="polite">
+            <div class="rec-head"><div><h4>Photosynthesis: light reactions</h4><small>Biology &middot; Unit 3 &middot; Section B</small></div><span class="badge" id="lifeBadge">Scheduled</span></div>
+            <dl class="rec-rows" id="lifeRows"></dl>
+            <div class="rec-act"><span class="btn btn-primary" id="lifeAct" aria-hidden="true">Start class</span></div>
+            <p class="rec-note" id="lifeNote"></p>
+          </div>
+        </div>
+        <p class="note rv">An illustration of the workflow, not the product UI, which is under NDA.</p>
+      </section>
+
+      <section class="ch" id="unit" aria-labelledby="h-unit">
+        <p class="kick"><b>04</b> / 09&nbsp;&nbsp;The class record</p>
+        <h2 class="wh" id="h-unit">Design the class, <em>not the meeting.</em></h2>
+        <p class="rv">Teachers create a session from inside the course, with topic, agenda, time and learners attached. The class gets a home that <strong>outlives the call</strong>.</p>
+        <dl class="dec rv"><div><dt>Why</dt><dd>It removes duplicate setup and gives every class a permanent place in the course.</dd></div><div><dt>The trade-off</dt><dd>Teachers need a little more structure up front than pasting a link.</dd></div></dl>
+      </section>
+
+      <section class="ch" id="join" aria-labelledby="h-join">
+        <p class="kick"><b>05</b> / 09&nbsp;&nbsp;One way in</p>
+        <h2 class="wh" id="h-join">Join becomes <em>one clear action.</em></h2>
+        <p class="rv">Zoom sits inside the session workflow, so teachers and students reach the call from Quantum. Link management disappears for both roles.</p>
+        <p class="big rv">The catch: the experience now depends on the integration.</p>
+        <p class="rv">So failure states were designed as carefully as the happy path: what a teacher sees when the call can&rsquo;t start, and what a student sees when it hasn&rsquo;t started yet.</p>
+        <dl class="dec rv"><div><dt>Why</dt><dd>One entry point removes the most common reason students join late.</dd></div><div><dt>The trade-off</dt><dd>An integration failure is now Quantum&rsquo;s problem to explain, not Zoom&rsquo;s.</dd></div></dl>
+      </section>
+
+      <section class="ch" id="live" aria-labelledby="h-live">
+        <p class="kick"><b>06</b> / 09&nbsp;&nbsp;During class</p>
+        <h2 class="wh" id="h-live">Attendance is teaching, <em>not admin.</em></h2>
+        <p class="rv">Attendance, participant status, announcements and class notes are part of running the class, so follow-up work happens <strong>in the moment</strong> instead of being reconstructed later.</p>
+        <dl class="dec rv"><div><dt>Why</dt><dd>What happened in class is captured by the person who saw it, while they saw it.</dd></div><div><dt>The trade-off</dt><dd>The live view has to hold more without distracting a teacher who is mid-lesson.</dd></div></dl>
+      </section>
+
+      <section class="ch" id="after" aria-labelledby="h-after">
+        <p class="kick"><b>07</b> / 09&nbsp;&nbsp;After class</p>
+        <h2 class="wh" id="h-after">The replay lives <em>where the class did.</em></h2>
+        <p class="rv">Recordings attach to the class that produced them, alongside attendance and notes. Students who missed a lesson find it where they&rsquo;d expect, and teachers keep a <strong>durable learning history</strong>.</p>
+        <dl class="dec rv"><div><dt>Why</dt><dd>Most of a live class&rsquo;s lasting value appears once the call ends.</dd></div><div><dt>The trade-off</dt><dd>Recordings take time to process, so the session needed a clear in-between state.</dd></div></dl>
+      </section>
+
+      <section class="ch" id="system" aria-labelledby="h-system">
+        <p class="kick"><b>08</b> / 09&nbsp;&nbsp;The system</p>
+        <h2 class="wh" id="h-system">One class record replaces <em>five places to look.</em></h2>
+        <div class="flow rv" role="group" aria-label="Before and after workflow comparison">
+          <div><h3>Before</h3><ul><li>LMS course</li><li>Calendar</li><li>Zoom link</li><li>Attendance record</li><li>Recording location</li></ul></div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+          <div class="after"><h3>After: one class record</h3><ul><li><b>Organise</b>topic, agenda, time, learners</li><li><b>Connect</b>launch Zoom from the class</li><li><b>Run</b>attendance, status, notes</li><li><b>Continue</b>recording and replay stay attached</li></ul></div>
+        </div>
+      </section>
+
+      <section class="ch" id="results" aria-labelledby="h-results">
+        <p class="kick"><b>09</b> / 09&nbsp;&nbsp;The results</p>
+        <h2 class="wh" id="h-results">A clearer operating system <em>for live learning.</em></h2>
+        <div class="stats">
+          <div class="stat rv"><div class="num">5&rarr;1</div><p class="lbl">places a teacher manages per class</p><p class="sub">LMS, calendar, Zoom, attendance and recordings became one class record.</p></div>
+          <div class="stat rv"><div class="num">1</div><p class="lbl">view for students</p><p class="sub">Upcoming, live and recorded sessions in one place.</p></div>
+          <div class="stat rv"><div class="num">0</div><p class="lbl">Zoom links to manage</p><p class="sub">Teachers and students join from the class itself.</p></div>
+        </div>
+        <p class="note rv">Under NDA, so these describe the change in the workflow rather than usage numbers.</p>
+      </section>
+
+      <section class="ch" id="learn" aria-labelledby="h-learn">
+        <p class="kick">Learnings</p>
+        <h2 class="wh" id="h-learn">What I took <em>from this.</em></h2>
+        <div class="learn">
+          <div class="rv"><h3>Scope the object before the screens</h3><p>Deciding that the class was the core object made the later decisions about Zoom, attendance and replay much simpler.</p></div>
+          <div class="rv"><h3>Design the after as carefully as the during</h3><p>Most of the lasting value of a live class appears once the call ends, in the record it leaves behind.</p></div>
+          <div class="rv"><h3>What I&rsquo;d measure next</h3><p>Time to set up a class, on-time joins, and how often students return to replays: the signals that would prove the workflow is working.</p></div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="h-more">
+        <p class="kick" id="h-more">More case studies</p>
+        <div class="more-grid">
+          <a href="/dam/"><img src="/images/dam/listing.jpg" alt="" loading="lazy" decoding="async"><div class="mb"><small>Media Library (DAM)</small><h3>Making media reusable without ever breaking live content</h3></div></a>
+          <a href="/#cs-chitralo"><img src="/images/chitralo/cover.jpg" alt="" loading="lazy" decoding="async"><div class="mb"><small>Chitralo</small><h3>Booking a verified photographer the way you book a hotel</h3></div></a>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="h-cta">
+        <h2 id="h-cta">Want to see the screens?</h2>
+        <p>The interface is under NDA, but I&rsquo;m happy to walk through the work in an interview, within what the NDA allows.</p>
+        <div class="row"><a class="btn btn-primary" href="/#contact">Get in touch &rarr;</a><a class="btn btn-outline" href="/#projects">All work</a></div>
+      </section>
+    </main>
+  </div>
+  <footer>&copy; 2026 Omkar Khandalkar</footer>
+
+  <script src="/case-studies/case.js"></script>
+  <script>
+    (function () {
+      /* Scatter to one record */
+      var sc = document.getElementById('scatter'), cap = document.getElementById('scatterCap');
+      var chips = sc.querySelectorAll('.chipx');
+      function place(merged) {
+        sc.classList.toggle('merged', merged);
+        chips.forEach(function (c) {
+          var p = (merged ? c.dataset.b : c.dataset.a).split(/,(?![^(]*\))/);
+          c.style.left = p[0]; c.style.top = p[1];
+        });
+        cap.textContent = merged ? 'After: the same five things, held by one class record in the course.' : 'Before: five tools, five places to look, nothing connected.';
+      }
+      var mBtns = document.querySelectorAll('#mergeDemo [data-m]');
+      mBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          mBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          place(b.dataset.m === '1');
+        });
+      });
+      place(false);
+
+      /* Class lifecycle */
+      var stages = [
+        { badge: 'Scheduled', cls: '', act: 'Start class', rows: [['When', 'Thu, 10:00'], ['Learners', 'Section B &middot; 28'], ['Agenda', '3 items attached']], note: 'Created inside the course. No link to copy anywhere.' },
+        { badge: 'Live', cls: 'live', act: 'Rejoin call', rows: [['Attendance', '26 of 28 present'], ['Announcements', '1 posted'], ['Class notes', 'Taking notes&hellip;']], note: 'Attendance and notes are captured during the lesson, on the same record.' },
+        { badge: 'Processing', cls: '', act: 'Recording processing', rows: [['Attendance', '26 of 28 &middot; saved'], ['Class notes', 'Saved'], ['Recording', 'Processing']], note: 'A clear in-between state, so nobody wonders where the replay went.' },
+        { badge: 'Replay ready', cls: 'ok', act: 'Watch replay', rows: [['Attendance', '26 of 28 &middot; saved'], ['Class notes', 'Saved'], ['Recording', '48 min']], note: 'The replay sits on the class, so absent students find it where they would expect.' }
+      ];
+      var badge = document.getElementById('lifeBadge'), rows = document.getElementById('lifeRows'), act = document.getElementById('lifeAct'), note = document.getElementById('lifeNote');
+      var sBtns = document.querySelectorAll('#lifeDemo [data-s]');
+      function show(i) {
+        var s = stages[i];
+        sBtns.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+        badge.textContent = s.badge; badge.className = 'badge' + (s.cls ? ' ' + s.cls : '');
+        rows.innerHTML = s.rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+        act.textContent = s.act; act.style.opacity = i === 2 ? '.45' : '1';
+        note.textContent = s.note;
+      }
+      sBtns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+      show(0);
+    })();
+  </script>
+</body>
+</html>
