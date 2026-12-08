@@ -21,10 +21,10 @@
   <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CQZBRR0DH8');</script>
   <style>
     /* Scattered tools vs one record */
-    .scatter { position:relative; height:220px; margin-top:1.4rem; }
-    .scatter .chipx { position:absolute; padding:.55rem .95rem; border-radius:100px; border:1px dashed var(--borderS); background:var(--card); color:var(--text2); font-size:.86rem; white-space:nowrap; transition:all .7s var(--ease); }
+    .scatter { position:relative; height:220px; margin:1.4rem auto 0; max-width:440px; }
+    .scatter .chipx { position:absolute; padding:.5rem .9rem; border-radius:100px; border:1px dashed var(--borderS); background:var(--card); color:var(--text2); font-size:.86rem; white-space:nowrap; transition:all .7s var(--ease); }
     .scatter.merged .chipx { border-style:solid; border-color:var(--accent); background:var(--tag-bg); color:var(--text); }
-    .scatter .rec { position:absolute; left:50%; top:50%; width:min(100%,360px); height:200px; transform:translate(-50%,-50%) scale(.96); border-radius:18px; border:1px solid var(--accent); opacity:0; transition:all .6s var(--ease); }
+    .scatter .rec { position:absolute; left:50%; top:50%; width:100%; height:200px; transform:translate(-50%,-50%) scale(.96); border-radius:18px; border:1px solid var(--accent); opacity:0; transition:all .6s var(--ease); }
     .scatter.merged .rec { opacity:1; transform:translate(-50%,-50%); }
     .scatter .rec span { position:absolute; top:-.75rem; left:1rem; background:var(--bg); padding:0 .5rem; font-size:.75rem; color:var(--accent); font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
     .scatter-cap { font-size:.88rem; color:var(--muted); margin:.8rem 0 0; min-height:1.5em; }
@@ -35,7 +35,7 @@
     .life-steps button b { display:block; font-size:.7rem; color:var(--muted); letter-spacing:.06em; margin-bottom:.2rem; }
     .life-steps button[aria-pressed="true"] { border-color:var(--accent); background:var(--tag-bg); color:var(--text); }
     .life-steps button[aria-pressed="true"] b { color:var(--accent); }
-    @media (max-width:560px) { .life-steps { grid-template-columns:1fr 1fr; } }
+    @media (max-width:560px) { .scatter .chipx { font-size:.8rem; padding:.45rem .75rem; } .life-steps { grid-template-columns:1fr 1fr; } }
     .rec-card { border:1px solid var(--borderS); border-radius:16px; padding:1.2rem 1.3rem; background:var(--card); }
     .rec-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
     .rec-head h4 { margin:0; color:var(--text); font-size:1.05rem; }
@@ -124,11 +124,11 @@
           </div>
           <div class="scatter" id="scatter" aria-hidden="true">
             <div class="rec"><span>Class record</span></div>
-            <span class="chipx" data-a="4%,8%" data-b="calc(50% - 150px),34%">LMS course</span>
-            <span class="chipx" data-a="62%,2%" data-b="calc(50% + 10px),34%">Calendar</span>
-            <span class="chipx" data-a="36%,44%" data-b="calc(50% - 150px),52%">Zoom link</span>
-            <span class="chipx" data-a="2%,78%" data-b="calc(50% + 10px),52%">Attendance</span>
-            <span class="chipx" data-a="60%,74%" data-b="calc(50% - 70px),70%">Recording</span>
+            <span class="chipx" data-a="4%,8%" data-b="6%,24%">LMS course</span>
+            <span class="chipx" data-a="62%,2%" data-b="54%,24%">Calendar</span>
+            <span class="chipx" data-a="36%,44%" data-b="6%,44%">Zoom link</span>
+            <span class="chipx" data-a="2%,78%" data-b="54%,44%">Attendance</span>
+            <span class="chipx" data-a="60%,74%" data-b="30%,64%">Recording</span>
           </div>
           <p class="scatter-cap" id="scatterCap" aria-live="polite">Before: five tools, five places to look, nothing connected.</p>
         </div>
