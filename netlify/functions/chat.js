@@ -63,7 +63,7 @@ function getActions(message) {
   } else if (/\bmai\b|website project|next\.js|tailwind/i.test(text)) {
     actions.push({ label: 'Open MAI website', href: 'https://mai-website-nldxkgar8-sakshi1520s-projects.vercel.app/' });
   } else if (/clio|investment assistant|fintech/i.test(text)) {
-    actions.push({ label: 'View Clio case study on Behance', href: 'https://www.behance.net/gallery/231258555/Clio-AI-Investment-Assistant-Feature-Case-Study' });
+    actions.push({ label: 'Read the Clio case study', href: '/clio/' });
   } else if (/tryfit|shopping app|ecommerce/i.test(text)) {
     actions.push({ label: 'View Tryfit case study on Behance', href: 'https://www.behance.net/gallery/209155525/UX-Case-Study-Shopping-App' });
   }

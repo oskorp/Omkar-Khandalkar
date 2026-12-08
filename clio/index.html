@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+  <title>Clio, AI investing co-pilot case study | Omkar Khandalkar</title>
+  <meta name="description" content="Clio is a concept AI co-pilot for an investing app: it notices what matters in your portfolio, explains why in plain language, and drafts a next step you confirm. It never trades on its own." />
+  <link rel="canonical" href="https://omkarkhandalkar.online/clio/" />
+  <meta property="og:title" content="Clio: turning portfolio data into next steps the investor confirms" />
+  <meta property="og:description" content="A concept AI co-pilot for investors. A case study by Omkar Khandalkar." />
+  <meta property="og:image" content="https://omkarkhandalkar.online/images/clio/v2/s2-holdings.png" />
+  <meta property="og:url" content="https://omkarkhandalkar.online/clio/" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" />
+  <link rel="stylesheet" href="/case-studies/case.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CQZBRR0DH8"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CQZBRR0DH8');</script>
+  <style>
+    /* The loop stepper */
+    .loop { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:1.2rem; }
+    .loop button { border:1px solid var(--border); background:var(--card); color:var(--text2); border-radius:12px; padding:.75rem .8rem; font:500 .88rem 'Inter',system-ui,sans-serif; cursor:pointer; text-align:left; position:relative; }
+    .loop button b { display:block; font-size:.7rem; color:var(--muted); letter-spacing:.06em; margin-bottom:.15rem; }
+    .loop button[aria-pressed="true"] { border-color:var(--accent); background:var(--tag-bg); color:var(--text); }
+    .loop button[aria-pressed="true"] b { color:var(--accent); }
+    @media (max-width:560px) { .loop { grid-template-columns:1fr 1fr; } }
+    .loop-body { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:20px; align-items:start; }
+    @media (max-width:760px) { .loop-body { grid-template-columns:1fr; } }
+    .frame { border-radius:12px; overflow:hidden; border:1px solid var(--borderS); background:#121212; }
+    .frame img { width:100%; transition:opacity .25s var(--ease); }
+    .loop-body h4 { margin:0 0 .4rem; color:var(--text); font-size:1.05rem; }
+    .loop-body p { margin:0 0 .8rem; font-size:.94rem; }
+    .loop-body small { color:var(--muted); font-size:.82rem; }
+
+    /* v1 vs v2 */
+    .vs-top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+    .vs-cap { font-size:.9rem; margin:.9rem 0 0; }
+    .vs-cap b { color:var(--text); }
+
+    /* Comparison marks */
+    .m-yes { color:var(--accent); font-weight:600; }
+    .m-part { color:var(--text2); }
+    .m-no { color:var(--muted); }
+    tr.is-clio td { background:var(--tag-bg); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="pill" href="/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>Back</a>
+    <span class="topbar-title">Clio &middot; AI investing co-pilot</span>
+    <button class="pill icon" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+  </header>
+
+  <div class="shell">
+    <nav class="rail" aria-label="Chapters">
+      <p class="rail-kicker">Case study</p>
+      <p class="rail-title">Clio, AI investing co-pilot</p>
+      <ol>
+        <li><a href="#minute"><span>&middot;</span>In a minute</a></li>
+        <li><a href="#basics"><span>01</span>The basics</a></li>
+        <li><a href="#research"><span>02</span>Research</a></li>
+        <li><a href="#who"><span>03</span>Who it&rsquo;s for</a></li>
+        <li><a href="#principles"><span>04</span>Principles</a></li>
+        <li><a href="#loop"><span>05</span>The loop</a></li>
+        <li><a href="#ai"><span>06</span>How the AI works</a></li>
+        <li><a href="#screens"><span>07</span>Screen by screen</a></li>
+        <li><a href="#v1"><span>08</span>What changed</a></li>
+        <li><a href="#edge"><span>09</span>Bad days</a></li>
+        <li><a href="#metrics"><span>10</span>Metrics</a></li>
+        <li><a href="#market"><span>11</span>The market</a></li>
+        <li><a href="#learn"><span>&middot;</span>Learnings</a></li>
+      </ol>
+    </nav>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="t">
+        <p class="eyebrow"><i aria-hidden="true"></i>Case study &middot; Concept redesign &middot; v1 2025, restructured Dec 2026</p>
+        <h1 id="t">Turning portfolio data into next steps the investor confirms</h1>
+        <p class="lede">Clio is an AI co-pilot inside an investing app. It notices what matters in a portfolio, explains why in plain language, and drafts a next step the user confirms. It never trades on its own.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Product Designer, end to end</dd></div>
+          <div><dt>Platform</dt><dd>Investing app, web</dd></div>
+          <div><dt>Type</dt><dd>Self-initiated concept</dd></div>
+          <div><dt>Research</dt><dd>2 interviews, 10-person survey</dd></div>
+        </dl>
+        <p class="nda"><b>Concept.</b> Designed on a Groww-style app for realism. Not affiliated with Groww.</p>
+        <figure class="cover rv"><img src="/images/clio/v2/s2-holdings.png" alt="Holdings screen with a Clio insight card: your mix has drifted from your Balanced profile, with what changed, why it matters and what helps, and four actions" decoding="async" fetchpriority="high"></figure>
+      </section>
+
+      <section class="ch" id="minute" aria-labelledby="h-minute">
+        <p class="kick">Clio, in a minute</p>
+        <h2 class="wh" id="h-minute">Salary lands. &#8377;45,000 sits idle. <em>The app says +0.67%.</em></h2>
+        <p class="big rv">Ananya opens her investing app, sees charts she can&rsquo;t read, and asks herself: &ldquo;Is this good or bad?&rdquo;</p>
+        <p class="rv">She leaves to search YouTube and ask a friend, then puts the money in an FD again. Her goal slips. The app showed her <strong>what she owns, not what to do next</strong>. Clio is designed to win that moment: an explanation she trusts, and a safe first step she controls.</p>
+      </section>
+
+      <section class="ch" id="basics" aria-labelledby="h-basics">
+        <p class="kick"><b>01</b> / 11&nbsp;&nbsp;The basics</p>
+        <h2 class="wh" id="h-basics">Numbers without <em>meaning.</em></h2>
+        <p class="rv">Retail investing apps in India grew fast on self-directed tools: charts, screeners, holdings tables. They are built for people who already know what to do. Most new investors don&rsquo;t.</p>
+        <p class="rv">Users with spare money and real goals either don&rsquo;t invest beyond FDs, or don&rsquo;t act on what their portfolio is telling them. They struggle to know where to invest, how much and when.</p>
+        <p class="big rv">How might we turn a person&rsquo;s own portfolio data into clear, confident next steps, without the app deciding for them?</p>
+      </section>
+
+      <section class="ch" id="research" aria-labelledby="h-research">
+        <p class="kick"><b>02</b> / 11&nbsp;&nbsp;Research</p>
+        <h2 class="wh" id="h-research">Guide me. <em>Don&rsquo;t act for me.</em></h2>
+        <p class="rv">Two in-depth interviews (a cautious investor putting away about 20% of income, an adventurous one at about 60%) and a 10-question survey of 10 investors, from beginners to professional traders.</p>
+        <div class="stats">
+          <div class="stat rv" data-dots="10" data-on="0,1,2,3,4,5,6,7,8,9" data-cols="5">
+            <div class="viz"><div class="dots" aria-hidden="true"></div></div>
+            <div class="num">Data</div>
+            <p class="lbl">without direction</p>
+            <p class="sub">Users see returns and charts but not &ldquo;so what should I do?&rdquo; The top ask was personalised, goal-based guidance.</p>
+          </div>
+          <div class="stat rv" data-dots="2" data-on="0,1" data-cols="2">
+            <div class="viz"><div class="dots" aria-hidden="true"></div></div>
+            <div class="num">2<small>of 2</small></div>
+            <p class="lbl">wanted to approve every action</p>
+            <p class="sub">Even the adventurous investor. Survey respondents were open to AI but strongly preferred manual approval.</p>
+          </div>
+          <div class="stat rv">
+            <div class="viz"><div class="dots" aria-hidden="true"></div></div>
+            <div class="num">No time</div>
+            <p class="lbl">to watch the market</p>
+            <p class="sub">Busy investors want a short summary and a nudge when something needs them, not another dashboard.</p>
+          </div>
+        </div>
+        <p class="note rv">Small and directional on purpose: it generated hypotheses. Usability tests and a pilot are what would validate them.</p>
+      </section>
+
+      <section class="ch" id="who" aria-labelledby="h-who">
+        <p class="kick"><b>03</b> / 11&nbsp;&nbsp;Who it&rsquo;s for</p>
+        <h2 class="wh" id="h-who">One person to design for: <em>Ananya.</em></h2>
+        <div class="grid g3">
+          <div class="card rv"><span class="n">PRIMARY</span><h3>Ananya, 28</h3><p>Salaried; invests about 20% of income, mostly FDs and two mutual funds. Fears losses, can&rsquo;t read charts. Needs a safe, explained first step.</p></div>
+          <div class="card rv"><span class="n">SECONDARY</span><h3>Arjun, 31</h3><p>Invests about 60% of income in stocks and funds. Confident but time-poor. Needs timely summaries and alerts.</p></div>
+          <div class="card rv"><span class="n">OUT OF SCOPE</span><h3>Arnav, 24</h3><p>Doesn&rsquo;t invest yet. Getting a non-investor started is a different problem with different metrics, so he was dropped on purpose.</p></div>
+        </div>
+        <p class="rv" style="margin-top:2rem">Today her lowest point is step 4, <strong>&ldquo;tries to decide&rdquo;</strong>. That&rsquo;s the moment Clio has to win.</p>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Ananya's journey map"><img src="/images/clio/v2/journey-map.png" alt="Journey map of Ananya from payday to a first SIP: today her mood drops to its lowest at step 4, tries to decide; with Clio it rises steadily. Rows show doing, thinking, pain point, Clio moment and what we measure." loading="lazy" decoding="async"></button><figcaption><b>Journey map.</b> Today versus the same six moments with Clio, and what we measure at each.</figcaption></figure></div>
+      </section>
+
+      <section class="ch" id="principles" aria-labelledby="h-principles">
+        <p class="kick"><b>04</b> / 11&nbsp;&nbsp;Principles</p>
+        <h2 class="wh" id="h-principles">Clio drafts. <em>The user holds the pen.</em></h2>
+        <div class="grid g2">
+          <div class="card rv"><span class="n">01</span><h3>Explain before you suggest</h3><p>Every insight shows what changed, why it matters and which data was used.</p></div>
+          <div class="card rv"><span class="n">02</span><h3>The user holds the pen</h3><p>Clio drafts; the user confirms. No order runs without a tap.</p></div>
+          <div class="card rv"><span class="n">03</span><h3>Meet them where they are</h3><p>Insights live on Home and Holdings, not in a separate chatbot.</p></div>
+          <div class="card rv"><span class="n">04</span><h3>Teach in the moment</h3><p>A 60-second lesson attaches to the decision just made.</p></div>
+        </div>
+      </section>
+
+      <section class="ch" id="loop" aria-labelledby="h-loop">
+        <p class="kick"><b>05</b> / 11&nbsp;&nbsp;The loop</p>
+        <h2 class="wh" id="h-loop">Notice. Explain. Decide. <em>Learn.</em></h2>
+        <p class="rv">Clio is a layer over the screens people already use, not a new app or a chatbot. Every insight runs the same loop, and every action ends in a prefilled review the user confirms.</p>
+        <div class="demo rv" id="loopDemo">
+          <p class="demo-k">Try it &middot; walk the loop</p>
+          <div class="loop" role="group" aria-label="Loop step">
+            <button type="button" aria-pressed="true" data-i="0"><b>01</b>Notice</button>
+            <button type="button" aria-pressed="false" data-i="1"><b>02</b>Explain</button>
+            <button type="button" aria-pressed="false" data-i="2"><b>03</b>Decide</button>
+            <button type="button" aria-pressed="false" data-i="3"><b>04</b>Learn</button>
+          </div>
+          <div class="loop-body">
+            <div class="frame"><img id="loopImg" src="/images/clio/v2/s1-home.png" alt="" loading="lazy" decoding="async"></div>
+            <div aria-live="polite"><h4 id="loopH"></h4><p id="loopP"></p><small id="loopS"></small></div>
+          </div>
+        </div>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: user flow"><img src="/images/clio/v2/user-flow.png" alt="User flow: three entry points, the Home daily brief, a Holdings card and a push alert, lead to one insight card; from there Fits me, Not for me or Later." loading="lazy" decoding="async"></button><figcaption><b>User flow.</b> Three ways in, one insight card, three honest ways out: <em>Fits me</em>, <em>Not for me</em> (pick a reason, get fewer nudges like it) and <em>Later</em> (back in tomorrow&rsquo;s brief).</figcaption></figure></div>
+      </section>
+
+      <section class="ch" id="ai" aria-labelledby="h-ai">
+        <p class="kick"><b>06</b> / 11&nbsp;&nbsp;How the AI works</p>
+        <h2 class="wh" id="h-ai">Rules decide whether to speak. <em>The LLM decides how.</em></h2>
+        <p class="rv">That split keeps hallucination risk out of the money decision. Every insight can be traced to a rule and a data point.</p>
+        <div class="grid g2">
+          <div class="card rv"><span class="n">SIGNALS</span><h3>Read-only, with consent</h3><p>Holdings and asset mix, orders and SIP history, idle cash, risk profile and goals, market moves and news.</p></div>
+          <div class="card rv"><span class="n">DETECT</span><h3>Deterministic rules</h3><p>Rules and risk scoring find drift from the risk profile, idle cash, failed SIPs, concentration and goals falling behind. Explainable and testable.</p></div>
+          <div class="card rv"><span class="n">EXPLAIN</span><h3>An LLM writes the why</h3><p>Grounded only in the user&rsquo;s own data and the rule that fired. It does not pick funds or predict prices.</p></div>
+          <div class="card rv"><span class="n">GUARDRAILS</span><h3>Every card is filtered</h3><p>No single-product push, no return predictions, a &ldquo;not investment advice&rdquo; label, a weekly nudge cap and quiet hours.</p></div>
+        </div>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: AI workflow"><img src="/images/clio/v2/ai-workflow.png" alt="AI workflow: signals feed a backend of Detect, Explain and Guardrails; an insight card leads to You decide, with Act, Later or Not for me; Act leads to You confirm, then Learn in context; Not for me feeds back into Detect." loading="lazy" decoding="async"></button><figcaption><b>AI workflow.</b> Dismissal reasons feed back into Detect, so Clio nudges less about what users reject.</figcaption></figure></div>
+      </section>
+
+      <section class="ch" id="screens" aria-labelledby="h-screens">
+        <p class="kick"><b>07</b> / 11&nbsp;&nbsp;Screen by screen</p>
+        <h2 class="wh" id="h-screens">Seven screens, <em>one decision each.</em></h2>
+        <div class="shots">
+          <figure class="shot rv"><button type="button" data-zoom aria-label="Enlarge: S1 Home daily brief"><img src="/images/clio/v2/s1-home.png" alt="S1 Home with a daily brief: today's change in one line and up to three things that need the user" loading="lazy" decoding="async"></button><figcaption><b>S1 Home: daily brief.</b> Today&rsquo;s change in one line and up to 3 things that need you. Capped at 3 to stop alert fatigue.</figcaption></figure>
+          <figure class="shot rv"><button type="button" data-zoom aria-label="Enlarge: S2 Holdings insight"><img src="/images/clio/v2/s2-holdings.png" alt="S2 Holdings with a structured Clio insight card" loading="lazy" decoding="async"></button><figcaption><b>S2 Holdings: Clio insight.</b> What changed, why it matters, what helps, and 4 visible actions. Impact in rupees, not percentages.</figcaption></figure>
+          <figure class="shot rv"><button type="button" data-zoom aria-label="Enlarge: S3 Why am I seeing this"><img src="/images/clio/v2/s3-explain.png" alt="S3 drawer: current mix against target ranges, data used and not used, how sure Clio is, and three options" loading="lazy" decoding="async"></button><figcaption><b>S3 Why am I seeing this?</b> Current mix against the target range, the data used and not used, how sure Clio is, and 3 options.</figcaption></figure>
+          <figure class="shot rv"><button type="button" data-zoom aria-label="Enlarge: S4 Portfolio health"><img src="/images/clio/v2/s4-health.png" alt="S4 Portfolio health: a score, three ranked issues with severity, goal progress and a plain-words chart caption" loading="lazy" decoding="async"></button><figcaption><b>S4 Portfolio health.</b> A score, 3 ranked issues with severity and goal progress. Ranking says what to fix first.</figcaption></figure>
+          <figure class="shot rv"><button type="button" data-zoom aria-label="Enlarge: S5 Compare and review"><img src="/images/clio/v2/s5-review.png" alt="S5 Compare and review: funds filtered by category and risk and a prefilled, editable SIP review" loading="lazy" decoding="async"></button><figcaption><b>S5 Compare &amp; review.</b> Funds filtered by category and risk, then a prefilled SIP review. Clio filters but never ranks one fund.</figcaption></figure>
+          <figure class="shot rv"><button type="button" data-zoom aria-label="Enlarge: S6 Clio alerts"><img src="/images/clio/v2/s6-alerts.png" alt="S6 Clio alerts settings with a weekly cap, quiet hours and I confirm every order locked on" loading="lazy" decoding="async"></button><figcaption><b>S6 Clio alerts.</b> When to tell you, a weekly cap and quiet hours. &ldquo;I confirm every order&rdquo; is locked on.</figcaption></figure>
+          <figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: S7 Learn in context"><img src="/images/clio/v2/s7-learn.png" alt="S7 confirmation followed by a 60-second lesson on the decision just made and picked courses" loading="lazy" decoding="async"></button><figcaption><b>S7 Learn in context.</b> Confirmation, then a 60-second lesson on the decision just made. Learning tied to a real moment, not a catalogue.</figcaption></figure>
+        </div>
+        <p class="note rv">S3 is the screen I&rsquo;m proudest of: trust comes from transparency, so users see the arithmetic and what was <strong>not</strong> used (bank account, messages, contacts).</p>
+      </section>
+
+      <section class="ch" id="v1" aria-labelledby="h-v1">
+        <p class="kick"><b>08</b> / 11&nbsp;&nbsp;What changed from v1</p>
+        <h2 class="wh" id="h-v1">The biggest cut: <em>auto-trading.</em></h2>
+        <p class="rv">v1 had 6 pain points, 3 personas and 5 features, and it was hard to tell what was being solved. v2 has <strong>1 problem, 1 primary persona and 1 loop</strong>. &ldquo;Auto within limits&rdquo; smart trades are gone: research said &ldquo;guide, don&rsquo;t act&rdquo;, and automated orders fall under SEBI&rsquo;s retail algo framework.</p>
+        <div class="demo rv" id="vsDemo">
+          <div class="vs-top">
+            <p class="demo-k" style="margin:0">Try it &middot; compare v1 and v2</p>
+            <div class="seg" role="group" aria-label="Version">
+              <button type="button" data-v="1" aria-pressed="false">v1</button>
+              <button type="button" data-v="2" aria-pressed="true">v2</button>
+            </div>
+          </div>
+          <div class="seg" role="group" aria-label="Screen" style="margin-bottom:1rem">
+            <button type="button" data-p="0" aria-pressed="true">Trading</button>
+            <button type="button" data-p="1" aria-pressed="false">Holdings</button>
+            <button type="button" data-p="2" aria-pressed="false">Home</button>
+          </div>
+          <div class="frame"><img id="vsImg" src="/images/clio/v2/s6-alerts.png" alt="" loading="lazy" decoding="async"></div>
+          <p class="vs-cap" id="vsCap" aria-live="polite"></p>
+        </div>
+        <div class="tw rv"><table><caption>Every change, and why</caption><thead><tr><th scope="col">v1</th><th scope="col">v2</th><th scope="col">Why</th></tr></thead><tbody>
+          <tr><td>6 pain points, 3 personas, 5 features</td><td>1 problem, 1 primary persona, 1 loop</td><td>An interviewer could not tell what was being solved</td></tr>
+          <tr><td>&ldquo;Auto within limits&rdquo; smart trades</td><td>Alerts + prefilled review; the user confirms every order</td><td>Research said &ldquo;guide, don&rsquo;t act&rdquo;; automated orders are a regulated product</td></tr>
+          <tr><td>&ldquo;Switch to hybrid funds&rdquo; one-liner</td><td>Card with what, why, impact and 3 choices</td><td>A suggestion with no reason reads as a sales push</td></tr>
+          <tr><td>Clio names specific products</td><td>Clio filters by category; the user picks</td><td>Naming one product to one person is close to regulated advice</td></tr>
+          <tr><td>Analysis as 3 lines of text</td><td>Ranked issues, severity, goal progress</td><td>Users need to know what to fix first</td></tr>
+          <tr><td>Insights naming stocks not held; risk profile shown two ways</td><td>One consistent data set across screens</td><td>Inconsistent data breaks trust in an AI feature fastest</td></tr>
+          <tr><td>Learn as a separate catalogue</td><td>A lesson attached to the action</td><td>Learning sticks at the moment of decision</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="ch" id="edge" aria-labelledby="h-edge">
+        <p class="kick"><b>09</b> / 11&nbsp;&nbsp;Bad days</p>
+        <h2 class="wh" id="h-edge">Designed for the days <em>things go wrong.</em></h2>
+        <div class="grid g2">
+          <div class="card rv"><span class="n">NEW USER</span><h3>Not enough data</h3><p>Under 30 days of history: no insights. Clio says so and offers to set a goal instead.</p></div>
+          <div class="card rv"><span class="n">CRASH DAY</span><h3>Markets fall hard</h3><p>Nudges about selling are suppressed. Clio shows context (&ldquo;falls like this have happened before&rdquo;) with no call to act.</p></div>
+          <div class="card rv"><span class="n">FATIGUE</span><h3>Three dismissals of one kind</h3><p>That kind of nudge pauses for 30 days.</p></div>
+          <div class="card rv"><span class="n">STALE DATA</span><h3>A fetch fails</h3><p>The card shows &ldquo;last updated&rdquo; and hides actions until the data is fresh.</p></div>
+        </div>
+      </section>
+
+      <section class="ch" id="metrics" aria-labelledby="h-metrics">
+        <p class="kick"><b>10</b> / 11&nbsp;&nbsp;Metrics</p>
+        <h2 class="wh" id="h-metrics">Count the action that <em>lasts 30 days.</em></h2>
+        <p class="big rv">North Star: the share of monthly active investors who act on a Clio insight within 7 days and still hold it 30 days later.</p>
+        <p class="rv">It counts action, not views, and the 30-day hold filters out panic and impulse trades, so the metric can&rsquo;t reward churn. The targets below are <strong>pilot hypotheses, not results</strong>.</p>
+        <div class="tw rv"><table><caption>The funnel</caption><thead><tr><th scope="col">Stage</th><th scope="col">Metric</th><th scope="col">Pilot hypothesis</th></tr></thead><tbody>
+          <tr><td>Reach</td><td>Opt-in rate among eligible users</td><td>30% or more</td></tr>
+          <tr><td>Attention</td><td>Daily brief or insight card open rate</td><td>40% of opted-in users weekly</td></tr>
+          <tr><td>Understanding</td><td>&ldquo;Why am I seeing this?&rdquo; open rate</td><td>25% of card views</td></tr>
+          <tr><td>Intent</td><td>Insight to review-screen rate</td><td>15% of card views</td></tr>
+          <tr><td>Action</td><td>Review to confirm rate</td><td>50% of reviews</td></tr>
+          <tr><td>Outcome</td><td>Idle cash held over 14 days, per user</td><td>Down 30% vs control</td></tr>
+          <tr><td>Outcome</td><td>Users within their risk-profile range</td><td>Up 10 points vs control</td></tr>
+          <tr><td>Learning</td><td>Lesson completion after an action</td><td>35%</td></tr>
+        </tbody></table></div>
+        <div class="grid g2">
+          <div class="card rv"><h3>Guardrails: must not get worse</h3><ul><li><strong>Trust:</strong> &ldquo;Not for me&rdquo; rate, opt-outs, complaints</li><li><strong>Behaviour:</strong> trades per user and F&amp;O activity must not rise because of nudges</li><li><strong>Quality:</strong> insights flagged as wrong data, near zero</li><li><strong>Compliance:</strong> 100% of cards labelled and filtered</li></ul></div>
+          <div class="card rv"><h3>How I&rsquo;d test it</h3><ul><li>Usability test with 6&ndash;8 cautious investors: can they find the why, and do they trust it?</li><li>Opt-in pilot (e.g. 5% of eligible users) against a holdout group</li><li>Read-outs at 2, 4 and 8 weeks; ship wider only if the North Star rises and no guardrail worsens</li><li>Kill or rewrite any insight type whose &ldquo;Not for me&rdquo; rate stays high</li></ul></div>
+        </div>
+      </section>
+
+      <section class="ch" id="market" aria-labelledby="h-market">
+        <p class="kick"><b>11</b> / 11&nbsp;&nbsp;The market</p>
+        <h2 class="wh" id="h-market">Everyone keeps the final tap. <em>So does Clio.</em></h2>
+        <p class="rv">Indian brokers aren&rsquo;t avoiding AI. They stop short of an AI that proactively tells one person what to do with their money and then acts. Personal recommendations are regulated advice, automated orders are a regulated product, liability for AI mistakes is still unclear, and one wrong number costs far more in money than in chat.</p>
+        <div class="tw rv"><table><caption>Who uses AI for this, and where it stops (as of Dec 2026)</caption><thead><tr><th scope="col">Platform</th><th scope="col">Speaks first</th><th scope="col">Drafts orders</th><th scope="col">Trades alone</th></tr></thead><tbody>
+          <tr><td>Groww GR-1</td><td class="m-part">Partly, stock-page cards</td><td class="m-yes">Yes, consent per trade</td><td class="m-no">No</td></tr>
+          <tr><td>Robinhood Cortex (US)</td><td class="m-part">Partly, digests</td><td class="m-part">On request</td><td class="m-no">No</td></tr>
+          <tr><td>Public Alpha (US)</td><td class="m-yes">Yes</td><td class="m-no">Not stated</td><td class="m-no">No</td></tr>
+          <tr><td>INDmoney INDsights</td><td class="m-yes">Yes</td><td class="m-no">No</td><td class="m-no">No</td></tr>
+          <tr><td>Angel One Ask Angel</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-no">No</td></tr>
+          <tr><td>5paisa</td><td class="m-no">No</td><td class="m-part">Via MCP, on command</td><td class="m-no">No</td></tr>
+          <tr><td>Zerodha Kite MCP + Nudge</td><td class="m-part">Risk warnings only</td><td class="m-no">No</td><td class="m-no">No</td></tr>
+          <tr><td>smallcase InvestorAI</td><td class="m-yes">Yes</td><td class="m-yes">Yes, one-click baskets</td><td class="m-no">No</td></tr>
+          <tr class="is-clio"><td>Clio (this concept)</td><td class="m-yes">Yes</td><td class="m-yes">Yes, prefilled review</td><td class="m-no">No</td></tr>
+        </tbody></table></div>
+        <p class="note rv">Based on public product pages and press as of Dec 2026. &ldquo;Not stated&rdquo; means no public description was found.</p>
+        <div class="grid g3">
+          <div class="card rv"><span class="n">GAP 01</span><h3>Proactive, not reactive</h3><p>Clio speaks first about idle cash, drift and failed SIPs. Today&rsquo;s assistants mostly answer when asked.</p></div>
+          <div class="card rv"><span class="n">GAP 02</span><h3>Portfolio and goal level</h3><p>Insights are about the whole mix and a named goal, not a single stock page.</p></div>
+          <div class="card rv"><span class="n">GAP 03</span><h3>Explain-first by design</h3><p>Clio filters categories instead of naming one product, staying on the information side of the advice line.</p></div>
+        </div>
+        <p class="rv" style="margin-top:2rem">I designed Clio in 2025 around consent and explainability. In 2026 Groww shipped GR-1 on the same principles, which <strong>validates the direction</strong>. This redesign pushes further on proactive, goal-linked nudges, and on staying compliant by design.</p>
+      </section>
+
+      <section class="ch" id="learn" aria-labelledby="h-learn">
+        <p class="kick">Learnings</p>
+        <h2 class="wh" id="h-learn">What I took <em>from this.</em></h2>
+        <div class="learn">
+          <div class="rv"><h3>Scope before screens</h3><p>Cutting v1&rsquo;s six pain points to one problem did more for the story than any screen I redrew.</p></div>
+          <div class="rv"><h3>Regulation is a design input</h3><p>Advice and algo rules weren&rsquo;t a blocker to work around; they pointed to the same answer research did: explain, then let the user confirm.</p></div>
+          <div class="rv"><h3>Consistency is trust</h3><p>One mismatched number in an AI feature costs more trust than a missing feature. One data set across every screen.</p></div>
+          <div class="rv"><h3>Test the riskiest assumption first</h3><p>That users trust an explanation enough to act. Next time I&rsquo;d test the why-drawer before building high-fidelity screens.</p></div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="h-more">
+        <p class="kick" id="h-more">More case studies</p>
+        <div class="more-grid">
+          <a href="/dam/"><img src="/images/dam/listing.jpg" alt="" loading="lazy" decoding="async"><div class="mb"><small>Media Library (DAM)</small><h3>Making media reusable without ever breaking live content</h3></div></a>
+          <a href="/vc/"><img src="/images/optimized-webp/lms_cover.webp" alt="" loading="lazy" decoding="async"><div class="mb"><small>Quantum Virtual Classroom</small><h3>Turning a Zoom link into a managed classroom</h3></div></a>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="h-cta">
+        <h2 id="h-cta">Want to talk through Clio?</h2>
+        <p>Happy to walk through the research, the AI workflow and the trade-offs in more depth.</p>
+        <div class="row"><a class="btn btn-primary" href="/#contact">Get in touch &rarr;</a><a class="btn btn-outline" href="https://www.behance.net/gallery/231258555/Clio-AI-Investment-Assistant-Feature-Case-Study" target="_blank" rel="noopener">See v1 on Behance &#8599;</a></div>
+      </section>
+    </main>
+  </div>
+  <footer>&copy; 2026 Omkar Khandalkar</footer>
+
+  <script src="/case-studies/case.js"></script>
+  <script>
+    (function () {
+      /* Dot illustrations */
+      document.querySelectorAll('.stat[data-dots]').forEach(function (s) {
+        var n = +s.dataset.dots, cols = +s.dataset.cols || 8;
+        var on = (s.dataset.on || '').split(',').filter(Boolean).map(Number);
+        var box = s.querySelector('.dots');
+        box.style.gridTemplateColumns = 'repeat(' + cols + ', 10px)';
+        for (var i = 0; i < n; i++) box.appendChild(document.createElement('i'));
+        function light() { on.forEach(function (k, j) { setTimeout(function () { box.children[k].classList.add('on'); }, CS.reduce ? 0 : j * 110); }); }
+        if (s.classList.contains('in')) light(); else s.addEventListener('reveal', light, { once: true });
+      });
+
+      /* Loop stepper */
+      var steps = [
+        { img: 's1-home', alt: 'Home screen with a Clio daily brief', h: 'Notice', p: 'Rules spot what matters: idle cash, drift from the risk profile, a failed SIP, a goal falling behind. Clio speaks first, on Home and Holdings, with up to 3 things a day.', s: 'Screen: S1 Home, daily brief' },
+        { img: 's3-explain', alt: 'Why am I seeing this drawer with target ranges and data used', h: 'Explain', p: 'An LLM writes the why in plain words, grounded only in the user&rsquo;s own data. The drawer shows the arithmetic, the data used and what was not used.', s: 'Screen: S3 Why am I seeing this?' },
+        { img: 's5-review', alt: 'Compare and review screen with a prefilled SIP', h: 'Decide', p: 'Two or three options, never one. Act opens a prefilled, editable review the user confirms. Later and Not for me are first-class choices.', s: 'Screen: S5 Compare &amp; review' },
+        { img: 's7-learn', alt: 'Confirmation followed by a 60-second lesson', h: 'Learn', p: 'A 60-second lesson tied to the decision just made. Dismissal reasons feed back into Detect, so Clio nudges less about what users reject.', s: 'Screen: S7 Learn in context' }
+      ];
+      var img = document.getElementById('loopImg'), H = document.getElementById('loopH'), P = document.getElementById('loopP'), S = document.getElementById('loopS');
+      var lBtns = document.querySelectorAll('#loopDemo [data-i]');
+      function step(i) {
+        var d = steps[i];
+        lBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+        img.src = '/images/clio/v2/' + d.img + '.png'; img.alt = d.alt;
+        H.textContent = d.h; P.innerHTML = d.p; S.innerHTML = d.s;
+      }
+      lBtns.forEach(function (b, i) { b.addEventListener('click', function () { step(i); }); });
+      step(0);
+
+      /* v1 vs v2 */
+      var pairs = [
+        { v1: ['/images/optimized-webp/frame1.webp', 'v1 Setup Smart Trades with Clio, including Auto within limits and a Buy button'], v2: ['/images/clio/v2/s6-alerts.png', 'v2 Clio alerts with I confirm every order locked on'], c1: '<b>v1:</b> &ldquo;Auto within limits&rdquo; let Clio place orders, and the setup button said &ldquo;Buy&rdquo;.', c2: '<b>v2:</b> Alerts, a weekly cap and quiet hours. &ldquo;I confirm every order&rdquo; is locked on.' },
+        { v1: ['/images/optimized-webp/frame2.webp', 'v1 Holdings with a one-line Clio suggestion and a hidden menu'], v2: ['/images/clio/v2/s2-holdings.png', 'v2 Holdings with a structured insight card'], c1: '<b>v1:</b> &ldquo;Switch to hybrid funds&rdquo; as a one-liner, actions hidden behind a menu.', c2: '<b>v2:</b> What changed, why it matters in rupees, what helps, and 4 visible actions.' },
+        { v1: ['/images/optimized-webp/frame.webp', 'v1 Home with a generic Hii Omkar banner'], v2: ['/images/clio/v2/s1-home.png', 'v2 Home with a Clio daily brief'], c1: '<b>v1:</b> A generic &ldquo;Hii Omkar&rdquo; banner with advice nobody could act on.', c2: '<b>v2:</b> Today&rsquo;s change in one line and up to 3 things that need you.' }
+      ];
+      var vImg = document.getElementById('vsImg'), vCap = document.getElementById('vsCap');
+      var vBtns = document.querySelectorAll('#vsDemo [data-v]'), pBtns = document.querySelectorAll('#vsDemo [data-p]');
+      var cur = { v: 2, p: 0 };
+      function render() {
+        var d = pairs[cur.p], k = cur.v === 1 ? d.v1 : d.v2;
+        vImg.src = k[0]; vImg.alt = k[1];
+        vCap.innerHTML = cur.v === 1 ? d.c1 : d.c2;
+        vBtns.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.v === cur.v ? 'true' : 'false'); });
+        pBtns.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.p === cur.p ? 'true' : 'false'); });
+      }
+      vBtns.forEach(function (b) { b.addEventListener('click', function () { cur.v = +b.dataset.v; render(); }); });
+      pBtns.forEach(function (b) { b.addEventListener('click', function () { cur.p = +b.dataset.p; render(); }); });
+      render();
+    })();
+  </script>
+</body>
+</html>
