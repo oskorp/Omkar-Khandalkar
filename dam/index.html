@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+  <title>Media Library (DAM) case study | Omkar Khandalkar</title>
+  <meta name="description" content="How I designed a role-aware digital asset management module for Quantum CMS that makes media reusable without ever breaking live K-12 content. Shipped in one quarter." />
+  <link rel="canonical" href="https://omkarkhandalkar.online/dam/" />
+  <meta property="og:title" content="Making media reusable without ever breaking live content" />
+  <meta property="og:description" content="Media Library, digital asset management for Quantum CMS. A case study by Omkar Khandalkar." />
+  <meta property="og:image" content="https://omkarkhandalkar.online/images/dam/listing.jpg" />
+  <meta property="og:url" content="https://omkarkhandalkar.online/dam/" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" />
+  <link rel="stylesheet" href="/case-studies/case.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CQZBRR0DH8"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CQZBRR0DH8');</script>
+  <style>
+    /* Page-specific demos */
+    .lib { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; }
+    @media (max-width:720px) { .lib { grid-template-columns:1fr; } }
+    .asset { border:1px solid var(--border); border-radius:14px; padding:1rem; background:var(--card); }
+    .asset-thumb { aspect-ratio:16/10; border-radius:10px; background:linear-gradient(135deg, var(--tag-bg), var(--card)); border:1px solid var(--border); display:grid; place-items:center; color:var(--accent); font-size:.8rem; font-weight:600; letter-spacing:.06em; }
+    .asset h4 { margin:.8rem 0 .1rem; color:var(--text); font-size:.95rem; }
+    .asset small { color:var(--muted); font-size:.8rem; }
+    .uses { list-style:none; margin:.6rem 0 1rem; padding:0; display:grid; gap:8px; }
+    .uses li { display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.6rem .8rem; border:1px solid var(--border); border-radius:10px; font-size:.88rem; color:var(--text); transition:opacity .35s var(--ease), transform .35s var(--ease); }
+    .uses li.gone { opacity:0; transform:translateX(12px); }
+    .uses li span small { display:block; color:var(--muted); font-size:.76rem; }
+    .linkbtn { border:0; background:none; color:var(--accent); font:600 .82rem 'Inter',system-ui,sans-serif; cursor:pointer; padding:.2rem .3rem; text-decoration:underline; text-underline-offset:3px; }
+    .used-count { font-size:.82rem; color:var(--muted); margin:0; }
+    .used-count b { color:var(--text); }
+    .status-msg { min-height:1.4em; font-size:.85rem; margin-top:.8rem; color:var(--accent); }
+    .perm { list-style:none; padding:0; margin:1.2rem 0 0; display:flex; flex-wrap:wrap; gap:8px; }
+    .perm li { padding:.5rem .9rem; border-radius:100px; font-size:.85rem; border:1px solid var(--accent); background:var(--tag-bg); color:var(--text); transition:opacity .3s var(--ease), transform .3s var(--ease); }
+    .perm li.off { opacity:0; transform:scale(.9); position:absolute; pointer-events:none; }
+    .brand-tile { margin-top:1.2rem; border-radius:14px; border:1px solid var(--border); padding:1rem; display:flex; align-items:center; gap:1rem; background:var(--card); }
+    .brand-tile .sw { width:44px; height:44px; border-radius:var(--br,8px); background:var(--bc,#2C54CE); transition:all .35s var(--ease); flex:none; }
+    .brand-tile .fake-btn { margin-left:auto; padding:.5rem 1rem; border-radius:var(--br,8px); background:var(--bc,#2C54CE); color:#fff; font-size:.82rem; font-weight:600; transition:all .35s var(--ease); font-family:var(--bf,inherit); }
+    .brand-tile b { display:block; color:var(--text); font-size:.92rem; font-family:var(--bf,inherit); }
+    .brand-tile small { color:var(--muted); font-size:.8rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="pill" href="/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>Back</a>
+    <span class="topbar-title">Media Library &middot; Quantum CMS</span>
+    <button class="pill icon" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+  </header>
+
+  <div class="shell">
+    <nav class="rail" aria-label="Chapters">
+      <p class="rail-kicker">Case study</p>
+      <p class="rail-title">Media Library (DAM)</p>
+      <ol>
+        <li><a href="#minute"><span>&middot;</span>In a minute</a></li>
+        <li><a href="#basics"><span>01</span>The basics</a></li>
+        <li><a href="#problem"><span>02</span>The problem</a></li>
+        <li><a href="#roles"><span>03</span>Who uses it</a></li>
+        <li><a href="#research"><span>04</span>Research</a></li>
+        <li><a href="#hub"><span>05</span>One library</a></li>
+        <li><a href="#delete"><span>06</span>The riskiest flow</a></li>
+        <li><a href="#replace"><span>07</span>Replace</a></li>
+        <li><a href="#access"><span>08</span>Accessibility</a></li>
+        <li><a href="#tokens"><span>09</span>Tokens</a></li>
+        <li><a href="#team"><span>10</span>The team</a></li>
+        <li><a href="#results"><span>11</span>Results</a></li>
+        <li><a href="#learn"><span>&middot;</span>Learnings</a></li>
+      </ol>
+    </nav>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="t">
+        <p class="eyebrow"><i aria-hidden="true"></i>Case study &middot; Quantum Plus CMS &middot; Shipped Oct 2026</p>
+        <h1 id="t">Making media reusable without ever breaking live content</h1>
+        <p class="lede">Every image, video, audio file and document in a K-12 course used to live inside the question it was uploaded to. This is how we gave it one governed home, and turned a feature request into a module the business can sell three ways.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Product Designer</dd></div>
+          <div><dt>Platform</dt><dd>Quantum Plus CMS, web</dd></div>
+          <div><dt>Timeline</dt><dd>Jul&ndash;Oct 2026 &middot; 7 sprints</dd></div>
+          <div><dt>Worked with</dt><dd>PO/BA, co-designer, tech lead, 5 engineers, 2 QA</dd></div>
+        </dl>
+        <figure class="cover rv"><img src="/images/dam/listing.jpg" alt="Media Library listing: folder tree and filters on the left, a grid of media and folders in the middle, and a preview panel with metadata on the right" decoding="async" fetchpriority="high"></figure>
+      </section>
+
+      <section class="ch" id="minute" aria-labelledby="h-minute">
+        <p class="kick">DAM, in a minute</p>
+        <h2 class="wh" id="h-minute">One photo of a volcano, uploaded <em>again and again.</em></h2>
+        <p class="big rv">An author adds it to a quiz. Another adds it to a lesson. A third, to the teacher guide. Each copy has its own alt text, or none.</p>
+        <p class="rv">Then someone replaces the photo in one place, and the others drift. Someone deletes one, and a live assessment quietly loses its image. A <strong>digital asset management</strong> library fixes that: upload once, reuse everywhere, and always know where a file is used before you touch it.</p>
+      </section>
+
+      <section class="ch" id="basics" aria-labelledby="h-basics">
+        <p class="kick"><b>01</b> / 11&nbsp;&nbsp;The basics</p>
+        <h2 class="wh" id="h-basics">A feature request that became <em>a product line.</em></h2>
+        <p class="rv">Quantum is an LMS/CMS for US K-12 publishers. A media library kept coming up in sales, because competitors bundled one. Engineering chose to build it as an <strong>independent module</strong>, which turned a CMS feature into something the business could sell on its own.</p>
+        <p class="rv">I was one of two designers, working with the product owner and BA. I owned the information architecture, every core flow (listing, folders, preview, edit, replace, archive, delete), the role matrix, the accessibility layer and the UX copy, and I signed off every story in design review.</p>
+        <div class="tw rv"><table><caption>One module, three ways to sell it</caption><thead><tr><th scope="col">Edition</th><th scope="col">Buyer</th><th scope="col">What they get</th></tr></thead><tbody><tr><td>Bundled</td><td>Existing Quantum CMS customers</td><td>The library wired into the editor, learning objects, 13 question types, stimuli and teacher guides</td></tr><tr><td>Standalone add-on</td><td>Publishers and districts on other authoring tools</td><td>The same library behind a feature flag, with storage tiers</td></tr><tr><td>White label</td><td>LMS and assessment vendors</td><td>The library re-themed through design tokens and mapped to partner roles</td></tr></tbody></table></div>
+        <p class="note rv">That shaped every screen: each flow had to work without assuming the rest of Quantum, and nothing visual could be hard-coded.</p>
+      </section>
+
+      <section class="ch" id="problem" aria-labelledby="h-problem">
+        <p class="kick"><b>02</b> / 11&nbsp;&nbsp;The problem</p>
+        <h2 class="wh" id="h-problem">Media lived inside content. <em>Nobody could govern it.</em></h2>
+        <p class="rv">Before the library, a file belonged to whatever it was uploaded into. Three things followed from that.</p>
+        <div class="stats">
+          <div class="stat rv" data-dots="16" data-on="0,1,2,3,4,5,6" data-cols="8">
+            <div class="viz"><div class="dots" aria-hidden="true"></div></div>
+            <div class="num">1&rarr;many</div>
+            <p class="lbl">uploads of the same file</p>
+            <p class="sub">The same image was uploaded again for every question, lesson and teacher guide that needed it.</p>
+          </div>
+          <div class="stat rv" data-dots="16" data-bad="2,5,9,13" data-cols="8">
+            <div class="viz"><div class="dots" aria-hidden="true"></div></div>
+            <div class="num">0</div>
+            <p class="lbl">ways to see where a file was used</p>
+            <p class="sub">So replacing or deleting one could silently break a live assessment.</p>
+          </div>
+          <div class="stat rv" data-dots="16" data-cols="8">
+            <div class="viz"><div class="dots" aria-hidden="true"></div></div>
+            <div class="num">4</div>
+            <p class="lbl">curriculum tags missing</p>
+            <p class="sub">No subject, grade, language or standards, so nothing could be found by curriculum.</p>
+          </div>
+        </div>
+        <div class="grid g2">
+          <div class="card rv"><h3>For authors</h3><ul><li>Alt text, captions and transcripts re-entered per use, if at all</li><li>No safe way to replace a file everywhere at once</li><li>Hunting for a file meant remembering where it was first used</li></ul></div>
+          <div class="card rv"><h3>For the business</h3><ul><li>Publishers must prove rights (licence, author, expiry) and accessibility for every asset they sell</li><li>Duplicate uploads inflated storage</li><li>The missing library came up in sales, and it could sell on its own</li></ul></div>
+        </div>
+      </section>
+
+      <section class="ch" id="roles" aria-labelledby="h-roles">
+        <p class="kick"><b>03</b> / 11&nbsp;&nbsp;Who uses it</p>
+        <h2 class="wh" id="h-roles">Four roles. If you can&rsquo;t use it, <em>you don&rsquo;t see it.</em></h2>
+        <p class="rv">Publisher admins, content admins, content editors and reviewers all work in the same library. Actions a role can&rsquo;t use are <strong>hidden, not disabled</strong>: no dead-end buttons, and a simpler screen for the people who do most of the work.</p>
+        <div class="demo rv" id="roleDemo">
+          <p class="demo-k">Try it &middot; pick a role</p>
+          <div class="seg" role="group" aria-label="Role">
+            <button type="button" data-role="4" aria-pressed="true">Publisher admin</button>
+            <button type="button" data-role="3" aria-pressed="false">Content admin</button>
+            <button type="button" data-role="2" aria-pressed="false">Content editor</button>
+            <button type="button" data-role="1" aria-pressed="false">Reviewer</button>
+          </div>
+          <ul class="perm" aria-live="polite">
+            <li data-min="1">Browse</li><li data-min="1">Search &amp; filter</li><li data-min="1">Preview</li><li data-min="1">Download</li>
+            <li data-min="2">Upload</li><li data-min="2">Edit</li><li data-min="2">Move</li><li data-min="2">New folder</li><li data-min="2">Insert into content</li>
+            <li data-min="3">Archive</li><li data-min="3">Unarchive</li><li data-min="3">Delete</li>
+          </ul>
+        </div>
+        <p class="note rv">Publisher admin and content admin share the same library actions. Students and teachers never open the library, but they see its output: images, captions and transcripts inside courses.</p>
+      </section>
+
+      <section class="ch" id="research" aria-labelledby="h-research">
+        <p class="kick"><b>04</b> / 11&nbsp;&nbsp;Research</p>
+        <h2 class="wh" id="h-research">Borrow the mental model authors <em>already have.</em></h2>
+        <p class="rv">Authors already manage files every day. So instead of inventing a pattern, we studied the ones they use, and designed around the platform&rsquo;s limits from day one.</p>
+        <div class="grid g2">
+          <div class="card rv"><span class="n">PATTERNS</span><h3>File Explorer, OneDrive, Google Drive</h3><p>Tree behaviour, folders created where you stand, and OneDrive&rsquo;s grid keyboard model.</p></div>
+          <div class="card rv"><span class="n">CONSTRAINTS</span><h3>Agreed with the tech lead up front</h3><p>100 MB per file, 10 per upload, 20 per bulk edit, 60 per page, and no video frame extraction.</p></div>
+          <div class="card rv"><span class="n">AUDIT</span><h3>Every place media can live</h3><p>13 question types, three learning-object types, stimuli and teacher guides, and what was out of scope.</p></div>
+          <div class="card rv"><span class="n">REVIEWS</span><h3>Before and after every story</h3><p>A mock walkthrough with QA, BA and engineering before build, and a design review after.</p></div>
+        </div>
+        <div class="tw rv"><table><caption>What we learned, and what it changed</caption><thead><tr><th scope="col">Insight</th><th scope="col">Design response</th></tr></thead><tbody><tr><td>Authors think in folders and in curriculum at the same time</td><td>The left panel holds a folder tree and Search and Filters, one open at a time</td></tr><tr><td>The costliest mistake is breaking live content</td><td>&ldquo;Used In&rdquo; is visible everywhere, and it gates replace and delete</td></tr><tr><td>Accessibility data is cheapest to capture once</td><td>Alt text is mandatory at upload; captions and transcripts are stored with the media</td></tr><tr><td>Uploads come in batches of related files</td><td>Properties typed on the first file carry over to the rest</td></tr></tbody></table></div>
+        <p class="note rv">Honest gap: we validated with expert and client reviews, not moderated sessions with authors. That is the first thing I would change.</p>
+      </section>
+
+      <section class="ch" id="hub" aria-labelledby="h-hub">
+        <p class="kick"><b>05</b> / 11&nbsp;&nbsp;One library</p>
+        <h2 class="wh" id="h-hub">One hub that behaves like <em>a file explorer.</em></h2>
+        <p class="rv">Every other surface (preview panel, edit page, archive, delete) is a panel, modal or page that returns to the listing. The editor and learning objects open the <strong>same listing in select-only mode</strong>, so authors learn one library, not three.</p>
+        <p class="rv">&ldquo;Behave like a file explorer&rdquo; became a shared rule that settled most debates before they started.</p>
+        <dl class="dec rv"><div><dt>Why</dt><dd>One familiar model aligned design, engineering and QA faster than any new pattern would have.</dd></div><div><dt>The trade-off</dt><dd>Clicking a folder opens it rather than showing details, so folder information moved into table columns and card counts.</dd></div></dl>
+      </section>
+
+      <section class="ch" id="delete" aria-labelledby="h-delete">
+        <p class="kick"><b>06</b> / 11&nbsp;&nbsp;The riskiest flow</p>
+        <h2 class="wh" id="h-delete">Media in use <em>can&rsquo;t be deleted.</em></h2>
+        <p class="rv">Deleting a file that live content depends on was the one mistake we could not afford. I designed three approaches side by side in Figma and let the team choose with the trade-offs in view.</p>
+        <div class="opts">
+          <div class="opt rv"><span class="chip">Rejected</span><h4>Delete with content</h4><p>One click could remove live assessments.</p></div>
+          <div class="opt rv"><span class="chip">Rejected</span><h4>Manage references in the dialog</h4><p>Powerful, but bulk replace across item types was risky to build and test.</p></div>
+          <div class="opt is-on rv"><span class="chip">Shipped</span><h4>Block and guide</h4><p>List every item using the media with an Edit link. Delete stays disabled until usage is zero.</p></div>
+        </div>
+
+        <div class="demo rv" id="delDemo">
+          <p class="demo-k">Try it &middot; delete a file that&rsquo;s in use</p>
+          <div class="lib">
+            <div class="asset">
+              <div class="asset-thumb" aria-hidden="true">IMAGE</div>
+              <h4>volcano-cross-section.jpg</h4>
+              <small>Grade 6 &middot; Science &middot; MS-ESS2-2</small>
+            </div>
+            <div>
+              <p class="used-count" aria-live="polite">Used in <b id="useN">3</b> items</p>
+              <ul class="uses">
+                <li><span>Hotspot question<small>Unit 4 quiz</small></span><button type="button" class="linkbtn">Edit &amp; remove</button></li>
+                <li><span>Lesson: Plate tectonics<small>Learning object</small></span><button type="button" class="linkbtn">Edit &amp; remove</button></li>
+                <li><span>Teacher guide<small>Chapter 4</small></span><button type="button" class="linkbtn">Edit &amp; remove</button></li>
+              </ul>
+              <button type="button" class="btn btn-danger" id="delBtn" disabled>Delete media</button>
+              <button type="button" class="btn btn-outline" id="delReset" hidden>Reset</button>
+              <p class="status-msg" id="delMsg" role="status"></p>
+            </div>
+          </div>
+        </div>
+        <dl class="dec rv"><div><dt>Why</dt><dd>It can&rsquo;t break content, it reuses existing edit pages, and it gives a clear way to recover.</dd></div><div><dt>The trade-off</dt><dd>Retiring a widely used file takes admins more steps. Archive covers the common case: hidden from new use, untouched where it already lives.</dd></div></dl>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Delete Media dialog"><img src="/images/dam/delete-dialog.jpg" alt="Delete Media dialog listing content that uses the media, with Edit links and a disabled Delete button" loading="lazy" decoding="async"></button><figcaption><b>Delete, blocked.</b> Every item using the media, with Edit and Refresh. Unused media still needs a typed passphrase.</figcaption></figure></div>
+      </section>
+
+      <section class="ch" id="replace" aria-labelledby="h-replace">
+        <p class="kick"><b>07</b> / 11&nbsp;&nbsp;Replace</p>
+        <h2 class="wh" id="h-replace">Replace everywhere, except <em>where geometry matters.</em></h2>
+        <p class="rv">Replacing a file keeps its Media ID, so it updates everywhere it is used, after a warning that it is in use. One exception: <strong>Hotspot and Drag-and-Drop questions</strong>.</p>
+        <p class="big rv">Their answer areas are drawn on the image. A new image would silently invalidate the answer key.</p>
+        <dl class="dec rv"><div><dt>Why</dt><dd>A swap that looks harmless in the library could mark a correct student answer wrong.</dd></div><div><dt>The trade-off</dt><dd>Authors of those question types upload a new asset and re-author the answer areas.</dd></div></dl>
+      </section>
+
+      <section class="ch" id="access" aria-labelledby="h-access">
+        <p class="kick"><b>08</b> / 11&nbsp;&nbsp;Accessibility</p>
+        <h2 class="wh" id="h-access">Capture accessibility <em>once, at upload.</em></h2>
+        <p class="rv">Alt text is required to publish. Values typed on the first file carry over to the rest until you switch files, and Publish validates every file at once, opening the first incomplete one. Metadata entered once travels with the media wherever it is inserted, which is exactly what publishers need to prove compliance.</p>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Add New Media page"><img src="/images/dam/add-media.jpg" alt="Add New Media page: uploaded files on the left, media properties form on the right with an alt-text required error" loading="lazy" decoding="async"></button><figcaption><b>Add New Media.</b> Up to 10 files at once; properties carry over from the first file; missing alt text blocks Publish and is flagged inline.</figcaption></figure></div>
+        <div class="grid g2">
+          <div class="card rv"><h3>Specified as its own layer in Figma</h3><ul><li>OneDrive grid keyboard model: arrows move, Tab reaches the checkbox, Space selects</li><li>Folder tree as a real tree view, with expand and open as separate targets</li><li>Live regions announce upload, processing, archive and delete results</li><li>Every overlay closes with a Close button and Escape</li></ul></div>
+          <div class="card rv"><h3>Five breakpoints, one rule</h3><p>Desktop first, from 1920&nbsp;px down to 320&nbsp;px. The left panel goes from always open, to a push drawer, to an overlay, to full screen. Column count follows the <strong>grid&rsquo;s own width</strong>, not the viewport, so opening the drawer re-flows cards instead of squeezing them.</p></div>
+        </div>
+      </section>
+
+      <section class="ch" id="tokens" aria-labelledby="h-tokens">
+        <p class="kick"><b>09</b> / 11&nbsp;&nbsp;Tokens</p>
+        <h2 class="wh" id="h-tokens">Every visual value is <em>a token.</em></h2>
+        <p class="rv">Built on Quantum&rsquo;s Material 3 based tokens: primary #2C54CE, Noto Sans 12&ndash;20&nbsp;px, 8&nbsp;px card radius, a 4/8&nbsp;px spacing scale. The white-label edition re-brands by <strong>swapping values, not redesigning screens</strong>.</p>
+        <div class="demo rv" id="tokDemo">
+          <p class="demo-k">Try it &middot; swap the brand</p>
+          <div class="seg" role="group" aria-label="Brand">
+            <button type="button" aria-pressed="true" data-c="#2C54CE" data-r="8px" data-f="'Noto Sans',system-ui,sans-serif">Quantum</button>
+            <button type="button" aria-pressed="false" data-c="#B4235A" data-r="18px" data-f="Georgia,serif">Partner A</button>
+            <button type="button" aria-pressed="false" data-c="#1F7A4D" data-r="2px" data-f="'Trebuchet MS',sans-serif">Partner B</button>
+          </div>
+          <div class="brand-tile" id="tile"><span class="sw" aria-hidden="true"></span><span><b>Media Library</b><small>Same screens, new tokens</small></span><span class="fake-btn" aria-hidden="true">Upload</span></div>
+        </div>
+        <dl class="dec rv"><div><dt>Why</dt><dd>A partner gets their brand in days, not a redesign.</dd></div><div><dt>The trade-off</dt><dd>No one-off styling, even where a custom treatment would have looked better.</dd></div></dl>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Media Library colour tokens"><img src="/images/dam/colours.jpg" alt="Colour tokens: primary blue, text greys, outlines, folder yellows, error red and success green" loading="lazy" decoding="async"></button><figcaption><b>Colour tokens.</b> The layer the white-label edition swaps.</figcaption></figure></div>
+      </section>
+
+      <section class="ch" id="team" aria-labelledby="h-team">
+        <p class="kick"><b>10</b> / 11&nbsp;&nbsp;The team</p>
+        <h2 class="wh" id="h-team">433 review comments, turned into <em>six rules.</em></h2>
+        <p class="rv">Every story got a mock walkthrough with QA, BA and engineering before build. Instead of fixing comments one by one, I grouped them into themes and fixed each theme once, as a rule for every later story.</p>
+        <div class="tw rv"><table><thead><tr><th scope="col">Theme</th><th scope="col">Typical feedback</th><th scope="col">The rule that fixed it</th></tr></thead><tbody><tr><td>Terminology</td><td>Asset, media, image and file used for one thing</td><td>One word, Media, everywhere</td></tr><tr><td>Missing states</td><td>No drop-zone hover, loader, empty archive or limit error</td><td>Every story ships default, hover, focus, selected, loading, empty, error and API-failure states</td></tr><tr><td>Destructive actions</td><td>No confirm on Cancel, no retry on failed upload</td><td>Discard Changes prompt, Retry on failed entries, and the three-approach deletion study</td></tr><tr><td>Copy</td><td>Vague limits; file-type errors without the allowed types</td><td>Errors name the allowed types and sizes</td></tr><tr><td>Responsive</td><td>Wrong column counts at 1775 and 1366&nbsp;px</td><td>Columns tied to grid width, and a 1920 case added</td></tr><tr><td>Accessibility</td><td>Nested interactive cards, no close on overlays, unclear tab order</td><td>Close on every overlay, the OneDrive grid model, screen-reader hints</td></tr></tbody></table></div>
+      </section>
+
+      <section class="ch" id="results" aria-labelledby="h-results">
+        <p class="kick"><b>11</b> / 11&nbsp;&nbsp;The results</p>
+        <h2 class="wh" id="h-results">Shipped in one quarter, with <em>a plan to prove it.</em></h2>
+        <div class="stats">
+          <div class="stat rv"><div class="num">36<small>/ 36</small></div><p class="lbl">stories closed and design-reviewed</p><p class="sub">Across 7 sprints, July to October 2026.</p></div>
+          <div class="stat rv"><div class="num">3</div><p class="lbl">ways to sell one module</p><p class="sub">Bundled, standalone add-on and white label.</p></div>
+          <div class="stat rv"><div class="num">60%</div><p class="lbl">north-star target</p><p class="sub">Media insertions that reuse a library asset instead of a new upload.</p></div>
+        </div>
+        <div class="tw rv"><table><caption>Measurement plan</caption><thead><tr><th scope="col">Area</th><th scope="col">Metric</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Adoption</td><td>Weekly active authors using the library</td><td>70% of active authors</td></tr><tr><td>Findability</td><td>Median search-to-insert time</td><td>Under 30&nbsp;s</td></tr><tr><td>Quality</td><td>New images with alt text &middot; videos with captions</td><td>100% &middot; 80%</td></tr><tr><td>Safety</td><td>Content broken by replace or delete</td><td>Zero</td></tr><tr><td>Experience</td><td>SUS after 30 days &middot; first-time task success</td><td>75 &middot; 90%</td></tr></tbody></table></div>
+        <p class="note rv">The module closed in October 2026, so usage numbers are targets with a measurement plan, not results yet.</p>
+      </section>
+
+      <section class="ch" id="learn" aria-labelledby="h-learn">
+        <p class="kick">Learnings</p>
+        <h2 class="wh" id="h-learn">What I took <em>from this.</em></h2>
+        <div class="learn">
+          <div class="rv"><h3>Familiar beats clever</h3><p>One borrowed mental model, the file explorer, did more to align the team than any number of new patterns would have.</p></div>
+          <div class="rv"><h3>Put the options side by side</h3><p>Showing three deletion approaches with their trade-offs made the safe choice easy for engineering, QA and the BA to agree on.</p></div>
+          <div class="rv"><h3>Turn feedback into rules</h3><p>Fixing each comment theme once stopped the same feedback returning on the next story.</p></div>
+          <div class="rv"><h3>What I&rsquo;d do differently</h3><p>Run 5&ndash;6 moderated tests with editors and admins before build, lock terminology and platform limits in week one, and ship analytics events with the UI.</p></div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="h-more">
+        <p class="kick" id="h-more">More case studies</p>
+        <div class="more-grid">
+          <a href="/vc/"><img src="/images/optimized-webp/lms_cover.webp" alt="" loading="lazy" decoding="async"><div class="mb"><small>Quantum Virtual Classroom</small><h3>Turning a Zoom link into a managed classroom</h3></div></a>
+          <a href="/#cs-chitralo"><img src="/images/chitralo/cover.jpg" alt="" loading="lazy" decoding="async"><div class="mb"><small>Chitralo</small><h3>Booking a verified photographer the way you book a hotel</h3></div></a>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="h-cta">
+        <h2 id="h-cta">Want the full case study?</h2>
+        <p>IA, rebuilt screens, the full deletion study, tokens, accessibility specs and the measurement plan in an 11-page PDF.</p>
+        <div class="row"><a class="btn btn-primary" href="/DAM_Case_Study_Omkar_Khandalkar.pdf" target="_blank" rel="noopener">Download PDF &rarr;</a><a class="btn btn-outline" href="/#contact">Get in touch</a></div>
+      </section>
+    </main>
+  </div>
+  <footer>&copy; 2026 Omkar Khandalkar</footer>
+
+  <script src="/case-studies/case.js"></script>
+  <script>
+    (function () {
+      /* Dot illustrations for the problem stats */
+      document.querySelectorAll('.stat[data-dots]').forEach(function (s) {
+        var n = +s.dataset.dots, cols = +s.dataset.cols || 8;
+        var on = (s.dataset.on || '').split(',').filter(Boolean).map(Number);
+        var bad = (s.dataset.bad || '').split(',').filter(Boolean).map(Number);
+        var box = s.querySelector('.dots');
+        box.style.gridTemplateColumns = 'repeat(' + cols + ', 10px)';
+        for (var i = 0; i < n; i++) box.appendChild(document.createElement('i'));
+        function light() {
+          var dots = box.children;
+          on.forEach(function (k, j) { setTimeout(function () { dots[k].classList.add('on'); }, CS.reduce ? 0 : j * 110); });
+          bad.forEach(function (k, j) { setTimeout(function () { dots[k].classList.add('bad'); }, CS.reduce ? 0 : 300 + j * 160); });
+        }
+        if (s.classList.contains('in')) light(); else s.addEventListener('reveal', light, { once: true });
+      });
+
+      /* Role switcher */
+      var roleDemo = document.getElementById('roleDemo');
+      var roleBtns = roleDemo.querySelectorAll('[data-role]');
+      roleBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var lvl = +b.dataset.role;
+          roleBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          var rank = lvl === 4 ? 3 : lvl; /* both admin roles share the full set */
+          roleDemo.querySelectorAll('.perm li').forEach(function (li) { li.classList.toggle('off', +li.dataset.min > rank); });
+        });
+      });
+
+      /* Block and guide delete demo */
+      var del = document.getElementById('delDemo');
+      var items = del.querySelectorAll('.uses li');
+      var n = items.length, useN = document.getElementById('useN');
+      var delBtn = document.getElementById('delBtn'), reset = document.getElementById('delReset'), msg = document.getElementById('delMsg');
+      items.forEach(function (li) {
+        li.querySelector('button').addEventListener('click', function () {
+          li.classList.add('gone'); this.disabled = true; n--;
+          useN.textContent = n;
+          setTimeout(function () { li.hidden = true; }, CS.reduce ? 0 : 350);
+          if (n === 0) { delBtn.disabled = false; msg.textContent = 'No content uses this file now. Delete is unlocked.'; delBtn.focus(); }
+          else msg.textContent = 'Removed from one item. ' + n + ' still use it, so Delete stays locked.';
+        });
+      });
+      delBtn.addEventListener('click', function () {
+        del.querySelector('.asset').style.opacity = '.3';
+        msg.textContent = 'Deleted, and nothing live broke.';
+        delBtn.disabled = true; reset.hidden = false; reset.focus();
+      });
+      reset.addEventListener('click', function () {
+        n = items.length; useN.textContent = n;
+        items.forEach(function (li) { li.hidden = false; li.classList.remove('gone'); li.querySelector('button').disabled = false; });
+        del.querySelector('.asset').style.opacity = '';
+        msg.textContent = ''; reset.hidden = true; delBtn.disabled = true;
+      });
+
+      /* Token swap */
+      var tile = document.getElementById('tile');
+      var tokBtns = document.querySelectorAll('#tokDemo [data-c]');
+      function setTok(b) {
+        tokBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        tile.style.setProperty('--bc', b.dataset.c); tile.style.setProperty('--br', b.dataset.r); tile.style.setProperty('--bf', b.dataset.f);
+      }
+      tokBtns.forEach(function (b) { b.addEventListener('click', function () { setTok(b); }); });
+      setTok(tokBtns[0]);
+    })();
+  </script>
+</body>
+</html>
