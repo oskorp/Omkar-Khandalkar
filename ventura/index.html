@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+  <title>Ventura fund comparison case study | Omkar Khandalkar</title>
+  <meta name="description" content="Three funds, one clear decision. How I designed mutual fund comparison for the Ventura app: one screen, plain words, and no fund ever called best." />
+  <link rel="canonical" href="https://omkarkhandalkar.online/ventura/" />
+  <meta property="og:title" content="Three funds. One clear decision." />
+  <meta property="og:description" content="Designing mutual fund comparison for the Ventura app. An interactive case study by Omkar Khandalkar." />
+  <meta property="og:image" content="https://omkarkhandalkar.online/images/ventura/cover.jpg" />
+  <meta property="og:url" content="https://omkarkhandalkar.online/ventura/" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" />
+  <link rel="stylesheet" href="/case-studies/case.css" />
+  <link rel="stylesheet" href="/ventura/ventura.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CQZBRR0DH8"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CQZBRR0DH8');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="pill" href="/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>Back</a>
+    <span class="topbar-title">Ventura &middot; Fund comparison</span>
+    <button class="pill icon" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+  </header>
+
+  <div class="shell">
+    <nav class="rail" aria-label="Chapters">
+      <p class="rail-kicker">Case study</p>
+      <p class="rail-title">Ventura, fund comparison</p>
+      <ol>
+        <li><a href="#minute"><span>&middot;</span>In a minute</a></li>
+        <li><a href="#scene"><span>01</span>The scene</a></li>
+        <li><a href="#trap"><span>02</span>The 1-year trap</a></li>
+        <li><a href="#who"><span>03</span>Where it breaks</a></li>
+        <li><a href="#matters"><span>04</span>What matters</a></li>
+        <li><a href="#layouts"><span>05</span>Three layouts</a></li>
+        <li><a href="#follow"><span>06</span>Following Riya</a></li>
+        <li><a href="#ba"><span>07</span>Before and after</a></li>
+        <li><a href="#trade"><span>08</span>Trade-offs</a></li>
+        <li><a href="#edge"><span>09</span>Messy moments</a></li>
+        <li><a href="#tell"><span>10</span>Telling people</a></li>
+        <li><a href="#try"><span>11</span>Try it</a></li>
+        <li><a href="#measure"><span>12</span>Measuring it</a></li>
+        <li><a href="#learn"><span>&middot;</span>Learnings</a></li>
+      </ol>
+    </nav>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="t">
+        <p class="eyebrow"><i aria-hidden="true"></i>Concept feature &middot; Ventura mobile app</p>
+        <h1 id="t">Three funds. One clear decision.</h1>
+        <p class="lede">Choosing a mutual fund meant opening three pages and remembering what you saw. This is how I put them on one screen, and let people decide for themselves.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Product design, end to end</dd></div>
+          <div><dt>Platform</dt><dd>Mobile app</dd></div>
+          <div><dt>Type</dt><dd>Concept feature</dd></div>
+          <div><dt>When</dt><dd>December 2026</dd></div>
+        </dl>
+        <p class="nda"><b>Concept.</b>&nbsp;Ventura is an Indian app for stocks and mutual funds. For a hiring task, I designed a way to compare funds in it. It hasn&rsquo;t shipped.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="/ventura/prototype/" target="_blank" rel="noopener">Try the prototype &#8599;</a></div>
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="band b1"></div><div class="band b2"></div><div class="band b3"></div>
+          <div class="fc f0"><i></i><b>HDFC</b><span>15.6%</span><span>0.75%</span><span>13 yrs</span></div>
+          <div class="fc f1"><i></i><b>Nippon</b><span>9.2%</span><span>0.65%</span><span>5 yrs</span></div>
+          <div class="fc f2"><i></i><b>ICICI Pru</b><span>15.0%</span><span>0.84%</span><span>5 yrs</span></div>
+        </div>
+      </section>
+
+      <section class="ch" id="minute" aria-labelledby="h-minute">
+        <p class="kick">The problem, in a minute</p>
+        <h2 class="wh" id="h-minute">Before you read on, <em>try being the user.</em></h2>
+        <p class="big rv">You want to start a SIP. You have three funds in mind, and each one has its own page.</p>
+        <p class="rv">You&rsquo;ll see each page for three seconds. Then one question.</p>
+        <div class="demo game rv" id="game">
+          <div class="g-stage" id="gStage" aria-live="polite">
+            <button class="btn btn-primary" id="gStart" type="button">Show me the funds</button>
+          </div>
+          <div class="g-foot"><div class="g-time" aria-hidden="true"><i></i></div><span id="gNote">Three pages. Three seconds each.</span></div>
+        </div>
+        <p class="rv">That small moment of doubt is what people go through with real money, and real fund pages show 15 numbers or more.</p>
+      </section>
+
+      <section class="ch" id="scene" aria-labelledby="h-scene">
+        <p class="kick"><b>01</b> / 12&nbsp;&nbsp;The scene</p>
+        <h2 class="wh" id="h-scene">One good page. <em>Three times over.</em></h2>
+        <p class="rv">This is the fund page today. On its own it works. The trouble starts when you need to hold it up against another one. Tap the markers.</p>
+        <div class="spots rv" id="spots">
+          <div class="phone"><img src="/images/ventura/before.webp" alt="The existing Ventura fund page, with returns, rating, a chart and scheme details" width="748" height="1668" loading="lazy">
+            <button class="pin" style="left:80%;top:15%" data-i="0" aria-label="Marker 1">1</button>
+            <button class="pin" style="left:22%;top:21.5%" data-i="1" aria-label="Marker 2">2</button>
+            <button class="pin" style="left:74%;top:67%" data-i="2" aria-label="Marker 3">3</button>
+            <button class="pin" style="left:50%;top:95%" data-i="3" aria-label="Marker 4">4</button>
+          </div>
+          <ol class="spot-list">
+            <li><button data-i="0"><b>The return is the loudest thing</b><span>The biggest, greenest number wins, whatever it means.</span></button></li>
+            <li><button data-i="1"><b>Stars feel like an answer</b><span>A rating reads as &ldquo;buy this one&rdquo;, so people stop looking.</span></button></li>
+            <li><button data-i="2"><b>Compared with an average, not your shortlist</b><span>The chart answers a question nobody on this page is asking.</span></button></li>
+            <li><button data-i="3"><b>Numbers below the fold, no meaning</b><span>AUM, NAV, exit load. Jargon with no hint of why it matters.</span></button></li>
+          </ol>
+        </div>
+        <div class="goal rv"><span>The goal</span><p>Help people see where up to three funds really differ, on one screen, so they can choose for themselves.</p></div>
+      </section>
+
+      <section class="ch" id="trap" aria-labelledby="h-trap">
+        <p class="kick"><b>02</b> / 12&nbsp;&nbsp;The 1-year trap</p>
+        <h2 class="wh" id="h-trap">The biggest number <em>keeps moving.</em></h2>
+        <p class="rv">When it gets too hard, people pick the highest 1-year return. Here is why that&rsquo;s a trap. Same three funds, same day. Change the years.</p>
+        <div class="demo rv" id="race">
+          <div class="seg" role="group" aria-label="Return period"><button type="button" data-p="1" aria-pressed="true">1 year</button><button type="button" data-p="3" aria-pressed="false">3 years</button><button type="button" data-p="5" aria-pressed="false">5 years</button></div>
+          <div class="race" id="raceBars"></div>
+          <p class="race-say" id="raceSay" aria-live="polite"></p>
+        </div>
+        <p class="note rv">Yearly returns, Direct Growth plans, as of 10 Dec 2026. Past returns may not repeat.</p>
+        <p class="big rv" style="margin-top:2.4rem">A SIP is a five-year plan. Nobody should choose it with a one-year number.</p>
+      </section>
+
+      <section class="ch" id="who" aria-labelledby="h-who">
+        <p class="kick"><b>03</b> / 12&nbsp;&nbsp;Where it breaks</p>
+        <h2 class="wh" id="h-who">Riya wants a SIP, <em>not a spreadsheet.</em></h2>
+        <p class="rv">I followed one person, Riya, from first look to first SIP. Pick a stage to see what she does and thinks. Then switch on compare.</p>
+        <div class="demo rv" id="jm">
+          <div class="seg" role="group" aria-label="Journey version"><button type="button" data-m="now" aria-pressed="true">Today</button><button type="button" data-m="cmp" aria-pressed="false">With compare</button></div>
+          <div class="jm-wrap"><svg id="jmSvg" viewBox="0 0 720 210" role="img" aria-label="Riya's confidence across six stages. Today it drops sharply at Compare and Decide. With compare it stays high."></svg><div class="jm-tabs" id="jmTabs" role="group" aria-label="Stage"></div></div>
+          <div class="jm-say" id="jmSay" aria-live="polite"></div>
+        </div>
+        <p class="note rv">Riya and her mood line are my working picture, drawn from the brief. They are not user research.</p>
+        <div class="grid g2">
+          <div class="card rv"><span class="n">Groww</span><h3>Hides the numbers</h3><p>Two funds at most. Details sit inside seven closed sections, and there&rsquo;s no way to invest from there.</p></div>
+          <div class="card rv"><span class="n">ET Money</span><h3>Shows all of them</h3><p>Up to four funds in a table that scrolls sideways, so the third one gets cut off.</p></div>
+        </div>
+        <p class="rv" style="margin-top:1.6rem"><strong>The gap in between:</strong> three funds, all in view, with only the numbers that help.</p>
+      </section>
+
+      <section class="ch" id="matters" aria-labelledby="h-matters">
+        <p class="kick"><b>04</b> / 12&nbsp;&nbsp;What matters</p>
+        <h2 class="wh" id="h-matters">A few numbers decide a SIP. <em>The rest can wait.</em></h2>
+        <p class="rv">I put every number through one question: would it change what Riya picks for the next five years? Sort them, then tap any one to see why.</p>
+        <div class="demo rv sort" id="sort">
+          <div class="sort-top"><button class="btn btn-primary" type="button" id="sortBtn">Sort them</button><span id="sortNote">Everything, all at once</span></div>
+          <div class="sort-area" id="sortArea"></div>
+          <p class="sort-why" id="sortWhy" aria-live="polite">Tap a number to see why it landed there.</p>
+        </div>
+      </section>
+
+      <section class="ch" id="layouts" aria-labelledby="h-layouts">
+        <p class="kick"><b>05</b> / 12&nbsp;&nbsp;Three layouts</p>
+        <h2 class="wh" id="h-layouts">Two ideas failed. <em>They failed usefully.</em></h2>
+        <p class="rv">It started on paper: dashboard, mutual funds, slots, pick, compare. Then I tried three ways to lay it out.</p>
+        <div class="lay rv" id="lay">
+          <div class="lay-tabs" role="group" aria-label="Layout">
+            <button type="button" data-k="s" aria-pressed="true"><small>Start</small>On paper</button>
+            <button type="button" data-k="a" aria-pressed="false"><small>Rejected</small>A table</button>
+            <button type="button" data-k="b" aria-pressed="false"><small>Rejected</small>Swipe cards</button>
+            <button type="button" data-k="c" aria-pressed="false"><small>Chosen</small>Slots and sections</button>
+          </div>
+          <div class="lay-body"><div class="phone lay-phone"><img id="layImg" src="/images/ventura/sketch.webp" alt="" loading="lazy"><iframe id="layFrame" title="Chosen layout, live" data-src="/ventura/prototype/?embed=1#cmp3" tabindex="-1"></iframe></div><div class="lay-say" id="laySay" aria-live="polite"></div></div>
+        </div>
+      </section>
+
+      <section class="ch" id="follow" aria-labelledby="h-follow">
+        <p class="kick"><b>06</b> / 12&nbsp;&nbsp;Following Riya</p>
+        <h2 class="wh" id="h-follow">From shortlist to SIP, <em>without a dead end.</em></h2>
+        <p class="rv">Scroll, and the phone follows along. It&rsquo;s the real prototype, not a picture.</p>
+        <div class="story" id="story">
+          <div class="story-phone"><div class="phone live"><iframe id="storyFrame" title="Prototype following the story" data-src="/ventura/prototype/?embed=1#mf" tabindex="-1" aria-hidden="true"></iframe></div></div>
+          <div class="story-steps">
+            <article class="sp" data-go="mf"><span>01 / 08 &nbsp;Find it</span><h3>Right where she&rsquo;s looking</h3><p>&ldquo;Compare funds&rdquo; sits next to &ldquo;Explore all funds&rdquo;. No new tab to learn.</p></article>
+            <article class="sp" data-go="cmp0"><span>02 / 08 &nbsp;Start</span><h3>Three empty slots</h3><p>They say how it works without a word of help. The funds she just viewed are one tap away.</p></article>
+            <article class="sp" data-go="add"><span>03 / 08 &nbsp;Add</span><h3>Only fair matches</h3><p>The list shows flexi-cap funds only. Comparing different kinds of fund would mislead her.</p></article>
+            <article class="sp" data-go="cmp2"><span>04 / 08 &nbsp;Two is enough</span><h3>It already works</h3><p>With two funds she sees an answer. The third slot waits quietly.</p></article>
+            <article class="sp" data-go="cmp3"><span>05 / 08 &nbsp;Compare</span><h3>Same row, same question</h3><p>All three sit side by side on every row. It opens on three years, and says &ldquo;Highest&rdquo; but never &ldquo;best&rdquo;.</p></article>
+            <article class="sp" data-go="term"><span>06 / 08 &nbsp;Understand</span><h3>Jargon, in rupees</h3><p>&ldquo;Expense ratio&rdquo; means little. &ldquo;&#8377;650 to &#8377;840 a year on &#8377;1 lakh&rdquo; means a lot.</p></article>
+            <article class="sp" data-go="pick"><span>07 / 08 &nbsp;Choose</span><h3>Nothing is picked for her</h3><p>An Invest button under each fund would push the first one. So we ask, with every option empty.</p></article>
+            <article class="sp" data-go="done"><span>08 / 08 &nbsp;Invest</span><h3>Nothing to type again</h3><p>The fund, amount and date carry into Ventura&rsquo;s own SIP screen. Her comparison is saved to look back on.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch" id="ba" aria-labelledby="h-ba">
+        <p class="kick"><b>07</b> / 12&nbsp;&nbsp;Before and after</p>
+        <h2 class="wh" id="h-ba">From three pages <em>to one screen.</em></h2>
+        <p class="rv">Drag the handle.</p>
+        <div class="bawrap rv">
+          <div class="phone ba" id="baBox" style="--x:50%">
+            <iframe id="baFrame" title="After: the compare screen" data-src="/ventura/prototype/?embed=1#cmp3" tabindex="-1" aria-hidden="true"></iframe>
+            <img class="ba-old" src="/images/ventura/before.webp" alt="Before: one of three separate fund pages" loading="lazy">
+            <span class="ba-l">Before</span><span class="ba-r">After</span>
+            <div class="ba-line" aria-hidden="true"><i>&lsaquo; &rsaquo;</i></div>
+            <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Reveal before and after">
+          </div>
+          <dl class="ba-nums">
+            <div><dd><s>3</s> 1</dd><dt>screen to compare on</dt></div>
+            <div><dd><s>15+</s> 9</dd><dt>numbers shown up front</dt></div>
+            <div><dd><s>1Y</s> 3Y</dd><dt>return shown first</dt></div>
+            <div><dd>0</dd><dt>funds picked for you</dt></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="ch" id="trade" aria-labelledby="h-trade">
+        <p class="kick"><b>08</b> / 12&nbsp;&nbsp;Trade-offs</p>
+        <h2 class="wh" id="h-trade">Every choice <em>cost something.</em></h2>
+        <p class="rv">Tap a card to see what I gave up for it.</p>
+        <div class="flips" id="flips">
+          <button class="flip rv" type="button" aria-pressed="false"><span class="fr"><b>Three slots, not a table</b><em>On a 360-pixel phone, four columns squeeze names into nothing.</em></span><span class="bk"><small>It cost</small>Fewer numbers fit on the first screen.</span></button>
+          <button class="flip rv" type="button" aria-pressed="false"><span class="fr"><b>Three years first</b><em>It covers good times and bad, and calms the 1-year pull.</em></span><span class="bk"><small>It cost</small>People who want 1 year need one more tap.</span></button>
+          <button class="flip rv" type="button" aria-pressed="false"><span class="fr"><b>Colours name, never judge</b><em>No green or red. Green on one fund quietly says &ldquo;pick me&rdquo;.</em></span><span class="bk"><small>It cost</small>Each colour also needs a letter, for people who can&rsquo;t tell them apart.</span></button>
+          <button class="flip rv" type="button" aria-pressed="false"><span class="fr"><b>Facts, no winner</b><em>&ldquo;Highest&rdquo; is a fact. &ldquo;Best&rdquo; is advice, and the brief rules it out.</em></span><span class="bk"><small>It cost</small>People still have to do the deciding.</span></button>
+          <button class="flip rv" type="button" aria-pressed="false"><span class="fr"><b>Pick the fund last</b><em>One Start SIP button, then choose. No column gets a head start.</em></span><span class="bk"><small>It cost</small>One extra tap before investing.</span></button>
+          <button class="flip rv" type="button" aria-pressed="false"><span class="fr"><b>Keep Ventura&rsquo;s SIP screen</b><em>People already know it. Nothing new to learn at the money step.</em></span><span class="bk"><small>It cost</small>Compare has to hand its details over cleanly.</span></button>
+        </div>
+      </section>
+
+      <section class="ch" id="edge" aria-labelledby="h-edge">
+        <p class="kick"><b>09</b> / 12&nbsp;&nbsp;Messy moments</p>
+        <h2 class="wh" id="h-edge">Real life is <em>never three perfect funds.</em></h2>
+        <p class="rv">Pick a problem and watch how the screen handles it.</p>
+        <div class="split rv" id="edgeBox">
+          <div class="pick" role="group" aria-label="Edge case">
+            <button type="button" data-go="cmp2" aria-pressed="true"><b>Only two funds</b><span>It works. The third slot stays open.</span></button>
+            <button type="button" data-go="undo" aria-pressed="false"><b>Removed by mistake</b><span>Undo brings it back, for five seconds.</span></button>
+            <button type="button" data-go="miss" aria-pressed="false"><b>A fund too new, with a long name</b><span>A dash and the reason. Never a zero. The name trims, so nothing breaks.</span></button>
+            <button type="button" data-go="four" aria-pressed="false"><b>Adding a fourth</b><span>We ask which one to swap. Nothing vanishes on its own.</span></button>
+          </div>
+          <div class="phone live"><iframe id="edgeFrame" title="Prototype showing the edge case" data-src="/ventura/prototype/?embed=1#cmp2"></iframe></div>
+        </div>
+      </section>
+
+      <section class="ch" id="tell" aria-labelledby="h-tell">
+        <p class="kick"><b>10</b> / 12&nbsp;&nbsp;Telling people</p>
+        <h2 class="wh" id="h-tell">People skip pop-ups. <em>So meet them at the tap.</em></h2>
+        <p class="rv">The second half of the task: the feature is live and nobody knows. Everyone&rsquo;s first idea is a pop-up. Close these to see why not.</p>
+        <div class="pops rv" id="pops">
+          <div class="pop p0"><button type="button" aria-label="Close this idea">&times;</button><b>Pop-up when the app opens</b><span>She came to check her portfolio. This is in the way.</span></div>
+          <div class="pop p1"><button type="button" aria-label="Close this idea">&times;</button><b>Banner on the home screen</b><span>It sits among IPO offers. Eyes slide right past.</span></div>
+          <div class="pop p2"><button type="button" aria-label="Close this idea">&times;</button><b>Push to everyone</b><span>Most people aren&rsquo;t choosing a fund today.</span></div>
+          <div class="pops-end"><p>What&rsquo;s left: the one moment she <em>asks</em> for it.</p><button class="btn btn-outline" type="button" id="popsAgain">Bring them back</button></div>
+        </div>
+        <p class="rv" style="margin-top:2.4rem">So it plays once, on her first tap of &ldquo;Compare funds&rdquo;. Three cards slide into line, which is exactly what the feature does. Then she flips 1 year to 5 and sees the order change herself.</p>
+        <div class="split rv">
+          <div class="pick still">
+            <div><b>The wait is the lesson</b><span>The loader shows three funds lining up while the data loads.</span></div>
+            <div><b>Her own funds, already in</b><span>It opens with what she viewed today, not a demo.</span></div>
+            <div><b>Learn by doing</b><span>One flip teaches what a paragraph can&rsquo;t.</span></div>
+            <div><b>Once, then gone</b><span>Skip on the cards. A small &ldquo;?&rdquo; brings it back.</span></div>
+            <button class="btn btn-primary" type="button" id="tellPlay">Play it again</button>
+          </div>
+          <div class="phone live"><iframe id="tellFrame" title="Prototype playing the first-tap introduction" data-src="/ventura/prototype/?embed=1#mf"></iframe></div>
+        </div>
+      </section>
+
+      <section class="ch" id="try" aria-labelledby="h-try">
+        <p class="kick"><b>11</b> / 12&nbsp;&nbsp;Try it</p>
+        <h2 class="wh" id="h-try">Now you <em>be Riya.</em></h2>
+        <p class="rv">Start at the dashboard and get to a SIP. Drag along the chart, pull the sheets down, break things.</p>
+        <div class="split rv">
+          <div class="pick still">
+            <div><b>1. Find Mutual Funds</b><span>It&rsquo;s pulsing on the dashboard.</span></div>
+            <div><b>2. Tap Compare funds</b><span>The first tap plays the introduction.</span></div>
+            <div><b>3. Add a third fund, drag the chart</b><span>See what &#8377;100 became on any date.</span></div>
+            <div><b>4. Start a SIP</b><span>No real money, promise.</span></div>
+            <div class="row" style="display:flex;gap:.7rem;flex-wrap:wrap;border:0"><a class="btn btn-primary" href="/ventura/prototype/" target="_blank" rel="noopener">Open full prototype &#8599;</a><button class="btn btn-outline" type="button" id="tryAgain">Start over</button></div>
+          </div>
+          <div class="phone live"><iframe id="tryFrame" title="Clickable prototype" data-src="/ventura/prototype/?embed=1#home"></iframe></div>
+        </div>
+      </section>
+
+      <section class="ch" id="measure" aria-labelledby="h-measure">
+        <p class="kick"><b>12</b> / 12&nbsp;&nbsp;Measuring it</p>
+        <h2 class="wh" id="h-measure">Better decisions, <em>not just more clicks.</em></h2>
+        <p class="rv">This hasn&rsquo;t shipped, so I have no results to show. If it did, this is what I&rsquo;d watch.</p>
+        <div class="grid g3">
+          <div class="card rv"><span class="n">Is it used?</span><p>People who view two or more funds and then open compare.</p></div>
+          <div class="card rv"><span class="n">Does it help?</span><p>Comparisons that become a SIP within seven days.</p></div>
+          <div class="card rv"><span class="n">Is the choice better?</span><p>Comparisons where people looked past the 1-year return.</p></div>
+        </div>
+        <div class="goal rv"><span>The number I&rsquo;d worry about</span><p>SIPs cancelled within 90 days. If that rises, we only made people faster, not surer.</p></div>
+      </section>
+
+      <section class="ch" id="learn" aria-labelledby="h-learn">
+        <p class="kick">Learnings</p>
+        <h2 class="wh" id="h-learn">What I learned <em>from this.</em></h2>
+        <div class="learn">
+          <div class="rv"><h3>Taking out is the design</h3><p>The hard part was not showing numbers. It was choosing which ones to leave out, and saying why.</p></div>
+          <div class="rv"><h3>Neutral takes work</h3><p>A colour, a star, even the first button can nudge. Staying fair meant checking every small thing.</p></div>
+          <div class="rv"><h3>The right moment beats the loud one</h3><p>A quiet message when someone asks does more than a big one when they don&rsquo;t.</p></div>
+          <div class="rv"><h3>Next, real people</h3><p>I&rsquo;d put this in front of five first-time investors and ask them to pick a fund out loud.</p></div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="h-more">
+        <p class="kick" id="h-more">More case studies</p>
+        <div class="more-grid">
+          <a href="/clio/"><img src="/images/optimized-webp/Clio_cover.webp" alt="" loading="lazy" decoding="async"><div class="mb"><small>Clio, AI investing co-pilot</small><h3>Turning portfolio data into next steps investors confirm</h3></div></a>
+          <a href="/dam/"><img src="/images/dam/listing.jpg" alt="" loading="lazy" decoding="async"><div class="mb"><small>Media Library (DAM)</small><h3>Making media reusable without ever breaking live content</h3></div></a>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="h-cta">
+        <h2 id="h-cta">Want to talk through it?</h2>
+        <p>Happy to walk through the choices, the ones I dropped, and what I&rsquo;d test next.</p>
+        <div class="row"><a class="btn btn-primary" href="/#contact">Get in touch &rarr;</a><a class="btn btn-outline" href="/ventura/prototype/" target="_blank" rel="noopener">Open the prototype &#8599;</a></div>
+      </section>
+    </main>
+  </div>
+  <footer>&copy; 2026 Omkar Khandalkar. Concept work, not affiliated with Ventura.</footer>
+
+  <script src="/case-studies/case.js"></script>
+  <script src="/ventura/ventura.js"></script>
+</body>
+</html>
