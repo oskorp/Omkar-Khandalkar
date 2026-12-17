@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('ok-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
 <script>document.documentElement.classList.add('motion')</script>
 <link rel="stylesheet" href="/v2/site.css">
 <style>
@@ -20,7 +21,7 @@
   .filters button { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--bone-dim); transition: all .25s; }
   .filters button span { opacity: .5; margin-left: 6px; }
   .filters button:hover { color: var(--fg); border-color: var(--fg); }
-  .filters button[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  .filters button[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
   .filters button[aria-pressed="true"] span { opacity: .8; }
 
   .rows { border-top: 1px solid var(--line); margin-bottom: 14vh; }
@@ -30,15 +31,15 @@
     transition: padding .5s var(--ease-out), opacity .4s;
   }
   .row::before { content: ""; position: absolute; inset: 0; background: var(--signal); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease-out); z-index: -1; }
-  .row:hover { padding-inline: 18px; color: var(--ink); }
+  .row:hover { padding-inline: 18px; color: var(--on-signal); }
   .row:hover::before { transform: scaleY(1); }
-  .row:hover .row__meta, .row:hover .row__n, .row:hover .row__sub { color: rgba(11,11,10,.75); }
+  .row:hover .row__meta, .row:hover .row__n, .row:hover .row__sub { color: var(--on-signal); opacity: .8; }
   .row__n { font-family: var(--mono); font-size: 12px; color: var(--bone-dim); }
   .row__title { font-family: var(--serif); font-size: clamp(26px, 3vw, 50px); line-height: 1; letter-spacing: -.01em; margin: 0; }
   .row__sub { font-size: 14px; color: var(--bone-dim); margin-top: 8px; }
   .row__meta { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--bone-dim); line-height: 1.6; }
   .row__meta b { display: block; color: inherit; font-weight: 400; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 14.5px; margin-top: 4px; }
-  .row:hover .row__meta b { color: var(--ink); }
+  .row:hover .row__meta b { color: var(--on-signal); }
   .row__go { font-size: 22px; transition: transform .4s var(--ease-out); justify-self: end; }
   .row:hover .row__go { transform: rotate(-45deg); }
   .row.is-out { display: none; }
@@ -74,6 +75,7 @@
     <li><a href="/#contact"><span>07</span>Contact</a></li>
   </ul>
   <div style="display:flex;gap:8px;align-items:center">
+    <button class="theme-btn" data-theme-toggle aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
     <a class="nav__cta" href="/Omkar_Khandalkar_Resume.pdf">Resume ↗</a>
     <button class="nav__menu" aria-expanded="false" aria-controls="sheet">MENU</button>
   </div>
@@ -102,34 +104,34 @@
   </section>
 
   <div class="rows" id="rows">
-    <a class="row" data-cat="product" href="/vc/" data-img="/images/optimized-webp/lms_cover.webp">
-      <span class="row__n">01</span>
-      <div><h2 class="row__title">Turning a Zoom link into a managed classroom</h2><div class="row__sub">Quantum Virtual Classroom · Senior Product Designer</div></div>
-      <div class="row__meta">Enterprise product · NDA<b>5 disconnected places became 1 class record</b></div>
-      <span class="row__go" aria-hidden="true">→</span>
-    </a>
     <a class="row" data-cat="product" href="/dam/" data-img="/images/dam/listing.jpg">
-      <span class="row__n">02</span>
+      <span class="row__n">01</span>
       <div><h2 class="row__title">Making media reusable without ever breaking live content</h2><div class="row__sub">Media Library, Digital Asset Management for Quantum CMS · Product Designer</div></div>
       <div class="row__meta">Enterprise product · Shipped Oct 2026<b>36 of 36 stories shipped in one quarter</b></div>
       <span class="row__go" aria-hidden="true">→</span>
     </a>
-    <a class="row" data-cat="product" href="/classic/#cs-chitralo" data-img="/images/chitralo/cover.jpg">
-      <span class="row__n">03</span>
-      <div><h2 class="row__title">Booking a verified photographer the way you book a hotel</h2><div class="row__sub">Chitralo · Product Designer and Product Owner</div></div>
-      <div class="row__meta">Working test build · Pre-launch<b>30 of 40 edge cases fully covered</b></div>
+    <a class="row" data-cat="product" href="/vc/" data-img="/images/optimized-webp/lms_cover.webp">
+      <span class="row__n">02</span>
+      <div><h2 class="row__title">Turning a Zoom link into a managed classroom</h2><div class="row__sub">Quantum Virtual Classroom · Senior Product Designer</div></div>
+      <div class="row__meta">Enterprise product · NDA<b>5 disconnected places became 1 class record</b></div>
       <span class="row__go" aria-hidden="true">→</span>
     </a>
     <a class="row" data-cat="concept" href="/clio/" data-img="/images/optimized-webp/Clio_cover.webp">
-      <span class="row__n">04</span>
+      <span class="row__n">03</span>
       <div><h2 class="row__title">Turning portfolio data into next steps investors confirm</h2><div class="row__sub">Clio, AI investing co-pilot · Product Designer</div></div>
       <div class="row__meta">Concept redesign · Restructured Dec 2026<b>Auto-trading cut: the user confirms every order</b></div>
       <span class="row__go" aria-hidden="true">→</span>
     </a>
     <a class="row" data-cat="concept" href="/ventura/" data-img="/images/ventura/cover.jpg">
-      <span class="row__n">05</span>
+      <span class="row__n">04</span>
       <div><h2 class="row__title">Three funds. One clear decision.</h2><div class="row__sub">Ventura mobile app, mutual fund comparison · Product Designer</div></div>
       <div class="row__meta">Concept feature · Ventura<b>3 fund pages became 1 screen, with no fund called best</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="product" href="/classic/#cs-chitralo" data-img="/images/chitralo/cover.jpg">
+      <span class="row__n">05</span>
+      <div><h2 class="row__title">Booking a verified photographer the way you book a hotel</h2><div class="row__sub">Chitralo · Product Designer and Product Owner</div></div>
+      <div class="row__meta">Working test build · Pre-launch<b>30 of 40 edge cases fully covered</b></div>
       <span class="row__go" aria-hidden="true">→</span>
     </a>
     <a class="row" data-cat="build" href="/vastukala/" data-img="https://omkarkhandalkar.online/images/vastukala/cover.jpg">
@@ -216,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const OK = window.OK, R = OK.reduced;
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger); else document.documentElement.classList.remove('motion');
-  OK.initScroll(); OK.initCursor(); OK.initNav(); OK.initReveals();
+  OK.initScroll(); OK.initCursor(); OK.initTheme(); OK.initNav(); OK.initReveals();
 
   const rows = [...document.querySelectorAll('.row')];
   const titles = rows.map((r) => r.querySelector('.row__title'));

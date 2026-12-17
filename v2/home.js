@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   OK.initScroll();
   OK.initCursor();
   OK.initNoiseWords();
+  OK.initTheme();
   OK.initNav();
 
   /* =========================================================
@@ -129,6 +130,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     new IntersectionObserver(([en]) => (visible = en.isIntersecting)).observe(hero);
 
+    let cSig = '#3ddc84', cWave = '238,234,225';
+    const readPalette = () => {
+      const cs = getComputedStyle(hero);
+      cSig = cs.getPropertyValue('--signal').trim() || cSig;
+      cWave = cs.getPropertyValue('--wave').trim() || cWave;
+    };
+    const prev = OK.onPalette;
+    OK.onPalette = () => { prev && prev(); readPalette(); };
+    readPalette();
     const LINES = 5;
     let frame = 0;
     const draw = () => {
@@ -142,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isMain = l === 2;
         ctx.beginPath();
         ctx.lineWidth = isMain ? 1.6 : 1;
-        ctx.strokeStyle = isMain ? 'rgba(255,74,28,.9)' : `rgba(238,234,225,${0.07 + l * 0.02})`;
+        ctx.strokeStyle = isMain ? cSig : `rgba(${cWave},${0.09 + l * 0.025})`;
         const off = (l - 2) * 16;
         for (let x = 0; x <= W; x += 3) {
           const u = x / W;
@@ -170,11 +180,13 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================= */
   const tuner = document.getElementById('work');
   if (tuner) {
-    const STATIONS = [91.2, 98.6, 104.8];
+    const stationBtns = [...tuner.querySelectorAll('.station')];
+    const STATIONS = stationBtns.map((b) => parseFloat(b.dataset.freq));
+    const names = stationBtns.map((b) => b.dataset.name);
+    const N = STATIONS.length;
     const F0 = 88, F1 = 108;
     const imgs = [...tuner.querySelectorAll('.screen__img')];
     const projs = [...tuner.querySelectorAll('.proj')];
-    const stationBtns = [...tuner.querySelectorAll('.station')];
     const needle = document.getElementById('needle');
     const freqEl = document.getElementById('freq');
     const tag = document.getElementById('screenTag');
@@ -183,25 +195,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const screen = document.getElementById('screen');
     const tv = document.getElementById('tvNoise');
     const paintTv = makeNoise(tv, 160, 100);
-    const names = ['QUANTUM VC', 'MEDIA LIBRARY', 'CHITRALO'];
 
     // position station buttons on the band from their frequencies
     stationBtns.forEach((b, i) => (b.style.left = ((STATIONS[i] - F0) / (F1 - F0)) * 100 + '%'));
 
-    // Scroll progress → frequency, with plateaus so each station holds.
-    const SEG = [ // [progress start, progress end, freq start, freq end]
-      [0.00, 0.08, 88.6, STATIONS[0]],
-      [0.08, 0.27, STATIONS[0], STATIONS[0]],
-      [0.27, 0.42, STATIONS[0], STATIONS[1]],
-      [0.42, 0.61, STATIONS[1], STATIONS[1]],
-      [0.61, 0.76, STATIONS[1], STATIONS[2]],
-      [0.76, 1.00, STATIONS[2], STATIONS[2]],
-    ];
-    const HOLD = [0.175, 0.515, 0.88];
+    // Scroll progress → frequency: a short lead-in, then hold / sweep / hold … so each station locks.
+    const LEAD = 0.06, SWEEP = 0.12, HOLDLEN = (1 - LEAD - SWEEP * (N - 1)) / N;
+    const SEG = [[0, LEAD, 88.6, STATIONS[0]]];
+    const HOLD = [];
+    let p0 = LEAD;
+    STATIONS.forEach((f, i) => {
+      SEG.push([p0, p0 + HOLDLEN, f, f]); HOLD.push(p0 + HOLDLEN / 2); p0 += HOLDLEN;
+      if (i < N - 1) { SEG.push([p0, p0 + SWEEP, f, STATIONS[i + 1]]); p0 += SWEEP; }
+    });
     const ease = (x) => x * x * (3 - 2 * x);
     const progToFreq = (p) => {
       for (const [a, b, fa, fb] of SEG) if (p <= b) return fa + (fb - fa) * ease((p - a) / (b - a || 1));
-      return STATIONS[2];
+      return STATIONS[N - 1];
     };
 
     let current = -1, strength = 0, freq = F0, inView = false, lastTitleTick = 0;
@@ -252,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const st = ScrollTrigger.create({
         trigger: tuner,
         start: 'top top',
-        end: () => '+=' + innerHeight * (isMobile ? 2.4 : 3),
+        end: () => '+=' + innerHeight * (isMobile ? 0.8 : 1) * N,
         pin: true,
         anticipatePin: 1,
         scrub: true,
@@ -270,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // keyboard: arrows while tuner focused
       tuner.addEventListener('keydown', (e) => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const n = Math.max(0, Math.min(2, current + (e.key === 'ArrowRight' ? 1 : -1)));
+        const n = Math.max(0, Math.min(N - 1, current + (e.key === 'ArrowRight' ? 1 : -1)));
         stationBtns[n].click();
       });
     } else {

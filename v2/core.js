@@ -169,8 +169,8 @@
         const id = '#' + sections[idx].id;
         chLinks.forEach((a) => a.classList.toggle('is-on', a.getAttribute('href') === id));
         if (freqEl) OK.scramble(freqEl, `CH 0${idx + 1} · ${sections[idx].dataset.chName || ''}`, { duration: 500 });
-        const light = sections[idx].hasAttribute('data-light');
-        document.body.classList.toggle('is-light', light);
+        document.body.classList.toggle('is-flip', sections[idx].hasAttribute('data-flip'));
+        OK.onPalette && OK.onPalette();
       }
       const y = scrollY;
       if (nav) nav.classList.toggle('is-hidden', y > lastY && y > innerHeight * 0.8 && !document.querySelector('.sheet.is-open'));
@@ -178,6 +178,30 @@
     };
     addEventListener('scroll', update, { passive: true });
     update();
+  };
+
+  /* ---------- theme: dark / light, remembered ---------- */
+  OK.initTheme = function () {
+    const btns = document.querySelectorAll('[data-theme-toggle]');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const apply = (t, save) => {
+      root.dataset.theme = t;
+      if (save) { try { localStorage.setItem('ok-theme', t); } catch (e) {} }
+      if (meta) meta.content = t === 'light' ? '#f0eee7' : '#0b0b0a';
+      btns.forEach((b) => {
+        b.setAttribute('aria-pressed', String(t === 'light'));
+        const l = b.querySelector('span');
+        if (l) l.textContent = t === 'light' ? 'Light' : 'Dark';
+        b.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      });
+      OK.onPalette && OK.onPalette();
+    };
+    apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+    btns.forEach((b) => b.addEventListener('click', () => apply(root.dataset.theme === 'light' ? 'dark' : 'light', true)));
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      let saved = null; try { saved = localStorage.getItem('ok-theme'); } catch (er) {}
+      if (!saved) apply(e.matches ? 'light' : 'dark');
+    });
   };
 
   /* ---------- reveal: masked lines ---------- */

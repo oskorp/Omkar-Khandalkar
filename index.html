@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('ok-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
 <script>document.documentElement.classList.add('motion');try{if(sessionStorage.getItem('ok-booted'))document.documentElement.classList.add('booted-before')}catch(e){}</script>
 <link rel="stylesheet" href="/v2/site.css">
 </head>
@@ -46,6 +47,7 @@
     <li><a data-ch href="#contact"><span>07</span>Contact</a></li>
   </ul>
   <div style="display:flex;gap:8px;align-items:center">
+    <button class="theme-btn" data-theme-toggle aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
     <a class="nav__cta" href="/Omkar_Khandalkar_Resume.pdf" data-cursor="PDF">Resume ↗</a>
     <button class="nav__menu" aria-expanded="false" aria-controls="sheet">CHANNELS</button>
   </div>
@@ -115,7 +117,7 @@
 <section class="tuner wrap" id="work" data-ch-name="WORK" aria-label="Selected work">
   <div class="tuner__head">
     <div>
-      <div class="eyebrow"><b>02</b>Selected work · 3 of 11 signals</div>
+      <div class="eyebrow"><b>02</b>Selected work · 4 of 11 signals</div>
       <h2 class="h-l" style="margin-top:14px">Tune in to the <em>case studies</em></h2>
     </div>
     <div class="tuner__lock" aria-live="polite"><i></i><span id="lockText">SEARCHING…</span></div>
@@ -123,9 +125,10 @@
 
   <div class="tuner__stage">
     <div class="screen" id="screen">
-      <img class="screen__img" src="/images/optimized-webp/lms_cover.webp" alt="Quantum Virtual Classroom cover" data-i="0">
-      <img class="screen__img" src="/images/dam/listing.jpg" alt="Media Library listing screen" data-i="1" loading="lazy">
-      <img class="screen__img" src="/images/chitralo/cover.jpg" alt="Chitralo cover" data-i="2" loading="lazy">
+      <img class="screen__img" src="/images/dam/listing.jpg" alt="Media Library listing screen" data-i="0">
+      <img class="screen__img" src="/images/optimized-webp/lms_cover.webp" alt="Quantum Virtual Classroom cover" data-i="1" loading="lazy">
+      <img class="screen__img" src="/images/optimized-webp/Clio_cover.webp" alt="Clio cover" data-i="2" loading="lazy">
+      <img class="screen__img" src="/images/ventura/cover.jpg" alt="Ventura fund comparison cover" data-i="3" loading="lazy">
       <canvas id="tvNoise" aria-hidden="true"></canvas>
       <span class="screen__tag" id="screenTag">NO SIGNAL</span>
       <span class="screen__ch" id="screenCh" aria-hidden="true">--</span>
@@ -133,14 +136,6 @@
 
     <div class="tuner__info">
       <article class="proj" data-i="0">
-        <div class="proj__meta">Enterprise product · NDA</div>
-        <h3 class="proj__title" data-title="Turning a Zoom link into a managed classroom">Turning a Zoom link into a managed classroom</h3>
-        <p class="proj__name">Quantum Virtual Classroom · Senior Product Designer</p>
-        <p class="proj__desc">One place for teachers to plan, launch, record and review live classes inside an enterprise LMS.</p>
-        <div class="proj__metric"><span>RESULT</span>5 disconnected places became 1 class record</div>
-        <div class="proj__links"><a class="btn btn--signal" href="/vc/" data-cursor="READ">Read case study →</a></div>
-      </article>
-      <article class="proj" data-i="1">
         <div class="proj__meta">Enterprise product · Shipped Oct 2026</div>
         <h3 class="proj__title" data-title="Making media reusable without ever breaking live content">Making media reusable without ever breaking live content</h3>
         <p class="proj__name">Media Library, Digital Asset Management for Quantum CMS · Product Designer</p>
@@ -148,13 +143,29 @@
         <div class="proj__metric"><span>RESULT</span>36 of 36 stories shipped in one quarter</div>
         <div class="proj__links"><a class="btn btn--signal" href="/dam/" data-cursor="READ">Read case study →</a><a class="btn" href="/DAM_Case_Study_Omkar_Khandalkar.pdf">PDF case study ↗</a></div>
       </article>
+      <article class="proj" data-i="1">
+        <div class="proj__meta">Enterprise product · NDA</div>
+        <h3 class="proj__title" data-title="Turning a Zoom link into a managed classroom">Turning a Zoom link into a managed classroom</h3>
+        <p class="proj__name">Quantum Virtual Classroom · Senior Product Designer</p>
+        <p class="proj__desc">One place for teachers to plan, launch, record and review live classes inside an enterprise LMS.</p>
+        <div class="proj__metric"><span>RESULT</span>5 disconnected places became 1 class record</div>
+        <div class="proj__links"><a class="btn btn--signal" href="/vc/" data-cursor="READ">Read case study →</a></div>
+      </article>
       <article class="proj" data-i="2">
-        <div class="proj__meta">Working test build · Pre-launch</div>
-        <h3 class="proj__title" data-title="Booking a verified photographer the way you book a hotel">Booking a verified photographer the way you book a hotel</h3>
-        <p class="proj__name">Chitralo · Product Designer and Product Owner</p>
-        <p class="proj__desc">A mobile-first marketplace for booking verified photographers and videographers in India, with milestone escrow and moderated trust.</p>
-        <div class="proj__metric"><span>RESULT</span>30 of 40 edge cases fully covered</div>
-        <div class="proj__links"><a class="btn btn--signal" href="/classic/#cs-chitralo" data-cursor="READ">Read case study →</a><a class="btn" href="https://frame-marketplace-pyd5.onrender.com/">Open Chitralo ↗</a></div>
+        <div class="proj__meta">Concept redesign · Restructured Dec 2026</div>
+        <h3 class="proj__title" data-title="Turning portfolio data into next steps investors confirm">Turning portfolio data into next steps investors confirm</h3>
+        <p class="proj__name">Clio, AI investing co-pilot · Product Designer</p>
+        <p class="proj__desc">An AI layer that notices what matters in a portfolio, explains why in plain language, and drafts a next step the user confirms.</p>
+        <div class="proj__metric"><span>RESULT</span>Auto-trading cut: the user confirms every order</div>
+        <div class="proj__links"><a class="btn btn--signal" href="/clio/" data-cursor="READ">Read case study →</a></div>
+      </article>
+      <article class="proj" data-i="3">
+        <div class="proj__meta">Concept feature · Ventura</div>
+        <h3 class="proj__title" data-title="Three funds. One clear decision.">Three funds. One clear decision.</h3>
+        <p class="proj__name">Ventura mobile app, mutual fund comparison · Product Designer</p>
+        <p class="proj__desc">A concept feature for Ventura, the Indian investing app. One screen to see where up to three mutual funds really differ, so people can choose for themselves.</p>
+        <div class="proj__metric"><span>RESULT</span>3 fund pages became 1 screen, with no fund called best</div>
+        <div class="proj__links"><a class="btn btn--signal" href="/ventura/" data-cursor="READ">Read case study →</a><a class="btn" href="/ventura/prototype/">Try the prototype ↗</a></div>
       </article>
     </div>
   </div>
@@ -163,17 +174,18 @@
     <div class="band__labels"><span>88.0 MHz</span><span>SCROLL TO TUNE · OR TAP A STATION</span><span>108.0 MHz</span></div>
     <div class="band__ruler">
       <div class="band__ticks"></div>
-      <button class="station" data-i="0" style="left:13%">91.2<em>QUANTUM VC</em></button>
-      <button class="station" data-i="1" style="left:50%">98.6<em>MEDIA LIBRARY</em></button>
-      <button class="station" data-i="2" style="left:83%">104.8<em>CHITRALO</em></button>
+      <button class="station" data-i="0" data-freq="90.6" data-name="MEDIA LIBRARY">90.6<em>MEDIA LIBRARY</em></button>
+      <button class="station" data-i="1" data-freq="95.4" data-name="QUANTUM VC">95.4<em>QUANTUM VC</em></button>
+      <button class="station" data-i="2" data-freq="100.8" data-name="CLIO">100.8<em>CLIO</em></button>
+      <button class="station" data-i="3" data-freq="105.6" data-name="VENTURA">105.6<em>VENTURA</em></button>
       <div class="needle" id="needle"><span class="band__freq" id="freq">88.0</span></div>
     </div>
   </div>
 </section>
 
-<a class="archive-cta" href="/work/" aria-label="See all 11 projects" data-cursor="OPEN">
-  <div class="archive-cta__row" id="mq1"><span>Clio</span><span>Ventura</span><span>Vastukala</span><span>Tryfit</span><span>Amazon Assure</span><span>CodeVault</span><span>AccessIQ</span><span>MAI Labs</span><span>Clio</span><span>Ventura</span><span>Vastukala</span><span>Tryfit</span><span>Amazon Assure</span><span>CodeVault</span><span>AccessIQ</span><span>MAI Labs</span></div>
-  <div class="archive-cta__row alt" id="mq2"><span>Omkar’s Mumbai</span><span>Omkario</span><span>Sahyadri Climbing</span><span>AI investing co-pilot</span><span>Fund comparison</span><span>WCAG 2.2 guide</span><span>Omkar’s Mumbai</span><span>Omkario</span><span>Sahyadri Climbing</span><span>AI investing co-pilot</span><span>Fund comparison</span><span>WCAG 2.2 guide</span></div>
+<a class="archive-cta" href="/work/" aria-label="See all projects" data-cursor="OPEN">
+  <div class="archive-cta__row" id="mq1"><span>Chitralo</span><span>Vastukala</span><span>Tryfit</span><span>Amazon Assure</span><span>CodeVault</span><span>AccessIQ</span><span>MAI Labs</span><span>Chitralo</span><span>Vastukala</span><span>Tryfit</span><span>Amazon Assure</span><span>CodeVault</span><span>AccessIQ</span><span>MAI Labs</span></div>
+  <div class="archive-cta__row alt" id="mq2"><span>Omkar’s Mumbai</span><span>Omkario</span><span>Sahyadri Climbing</span><span>Photographer marketplace</span><span>3D interior visualiser</span><span>WCAG 2.2 guide</span><span>Omkar’s Mumbai</span><span>Omkario</span><span>Sahyadri Climbing</span><span>Photographer marketplace</span><span>3D interior visualiser</span><span>WCAG 2.2 guide</span></div>
   <span class="archive-cta__label">ALL PROJECTS<br>+ PLAYGROUND ↗</span>
 </a>
 
@@ -296,7 +308,7 @@
 </section>
 
 <!-- ============ 06 BEYOND DESIGN (light) ============ -->
-<section class="chapter wrap" id="offair" data-ch-name="BEYOND" data-light>
+<section class="chapter wrap" id="offair" data-ch-name="BEYOND" data-flip>
   <div class="eyebrow"><b>06</b>Beyond design · Off air</div>
   <h2 class="h-xl" style="margin-top:26px" data-reveal="lines">Teaching, building,<br><em>showing up</em></h2>
   <div class="meters" id="meters">
