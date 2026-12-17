@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All projects | Omkar Khandalkar</title>
+<meta name="description" content="Every case study, concept, build and game by product designer Omkar Khandalkar.">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('motion')</script>
+<link rel="stylesheet" href="/v2/site.css">
+<style>
+  .arc-head { padding-top: calc(var(--nav-h) + 9vh); padding-bottom: 6vh; }
+  .arc-head .h-xl { margin-top: 24px; }
+  .arc-head .h-xl .scr { font-size: .7em; color: var(--signal); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .filters button { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--bone-dim); transition: all .25s; }
+  .filters button span { opacity: .5; margin-left: 6px; }
+  .filters button:hover { color: var(--fg); border-color: var(--fg); }
+  .filters button[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  .filters button[aria-pressed="true"] span { opacity: .8; }
+
+  .rows { border-top: 1px solid var(--line); margin-bottom: 14vh; }
+  .row {
+    position: relative; display: grid; grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1fr) 40px;
+    gap: 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line);
+    transition: padding .5s var(--ease-out), opacity .4s;
+  }
+  .row::before { content: ""; position: absolute; inset: 0; background: var(--signal); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease-out); z-index: -1; }
+  .row:hover { padding-inline: 18px; color: var(--ink); }
+  .row:hover::before { transform: scaleY(1); }
+  .row:hover .row__meta, .row:hover .row__n, .row:hover .row__sub { color: rgba(11,11,10,.75); }
+  .row__n { font-family: var(--mono); font-size: 12px; color: var(--bone-dim); }
+  .row__title { font-family: var(--serif); font-size: clamp(26px, 3vw, 50px); line-height: 1; letter-spacing: -.01em; margin: 0; }
+  .row__sub { font-size: 14px; color: var(--bone-dim); margin-top: 8px; }
+  .row__meta { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--bone-dim); line-height: 1.6; }
+  .row__meta b { display: block; color: inherit; font-weight: 400; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 14.5px; margin-top: 4px; }
+  .row:hover .row__meta b { color: var(--ink); }
+  .row__go { font-size: 22px; transition: transform .4s var(--ease-out); justify-self: end; }
+  .row:hover .row__go { transform: rotate(-45deg); }
+  .row.is-out { display: none; }
+  .row__extra { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+  .row__extra a { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-decoration: underline; text-underline-offset: 3px; position: relative; z-index: 2; }
+
+  .peek { position: fixed; left: 0; top: 0; width: clamp(260px, 26vw, 420px); aspect-ratio: 16/10; z-index: 50; pointer-events: none; border-radius: 8px; overflow: hidden; opacity: 0; transform: translate(-50%, -50%) scale(.85); transition: opacity .25s, transform .4s var(--ease-out); box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
+  .peek.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .peek img { transition: transform .3s var(--ease-out), filter .3s; }
+  .peek.glitch img { transform: translateX(10px) skewX(-6deg); filter: hue-rotate(120deg) saturate(3) contrast(1.4); }
+  .peek__ph { position: absolute; inset: 0; display: grid; place-items: center; background: var(--ink-3); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--bone-dim); }
+  .peek, .peek.is-on { translate: 38% 0; }
+  .peek__ph[hidden], .peek img[hidden] { display: none; }
+  @media (hover: none), (max-width: 900px) { .peek { display: none; } }
+  @media (max-width: 900px) {
+    .row { grid-template-columns: 40px 1fr 28px; gap: 14px; }
+    .row__meta { grid-column: 2 / 3; }
+    .row__go { grid-row: 1; grid-column: 3; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav__logo" href="/" aria-label="Omkar Khandalkar, home"><b>OK<i>.</i></b><span class="nav__freq" aria-hidden="true">ARCHIVE</span></a>
+  <ul class="nav__channels">
+    <li><a href="/#work"><span>02</span>Work</a></li>
+    <li><a href="/#about"><span>03</span>About</a></li>
+    <li><a href="/#path"><span>04</span>Experience</a></li>
+    <li><a href="/#stack"><span>05</span>Skills</a></li>
+    <li><a href="/#contact"><span>07</span>Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a class="nav__cta" href="/Omkar_Khandalkar_Resume.pdf">Resume ↗</a>
+    <button class="nav__menu" aria-expanded="false" aria-controls="sheet">MENU</button>
+  </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <button class="sheet__close">CLOSE ✕</button>
+  <a href="/"><span>01</span>Home</a>
+  <a href="/#work"><span>02</span>Work</a>
+  <a href="/#about"><span>03</span>About</a>
+  <a href="/#path"><span>04</span>Experience</a>
+  <a href="/#contact"><span>07</span>Contact</a>
+</div>
+
+<main class="wrap">
+  <section class="arc-head">
+    <a class="mono dim" href="/">← Back home</a>
+    <h1 class="h-xl">The <span class="scr" data-reveal="decode">ARCHIVE</span><br><em>every signal</em></h1>
+    <p class="lede" style="margin-top:26px">Product work first. Each one covers the problem, my role, the decisions and trade-offs, and what actually changed.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button aria-pressed="true" data-f="all">All<span></span></button>
+      <button aria-pressed="false" data-f="product">Product work<span></span></button>
+      <button aria-pressed="false" data-f="concept">Concepts<span></span></button>
+      <button aria-pressed="false" data-f="build">Design and build<span></span></button>
+      <button aria-pressed="false" data-f="play">Playground<span></span></button>
+    </div>
+  </section>
+
+  <div class="rows" id="rows">
+    <a class="row" data-cat="product" href="/vc/" data-img="/images/optimized-webp/lms_cover.webp">
+      <span class="row__n">01</span>
+      <div><h2 class="row__title">Turning a Zoom link into a managed classroom</h2><div class="row__sub">Quantum Virtual Classroom · Senior Product Designer</div></div>
+      <div class="row__meta">Enterprise product · NDA<b>5 disconnected places became 1 class record</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="product" href="/dam/" data-img="/images/dam/listing.jpg">
+      <span class="row__n">02</span>
+      <div><h2 class="row__title">Making media reusable without ever breaking live content</h2><div class="row__sub">Media Library, Digital Asset Management for Quantum CMS · Product Designer</div></div>
+      <div class="row__meta">Enterprise product · Shipped Oct 2026<b>36 of 36 stories shipped in one quarter</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="product" href="/classic/#cs-chitralo" data-img="/images/chitralo/cover.jpg">
+      <span class="row__n">03</span>
+      <div><h2 class="row__title">Booking a verified photographer the way you book a hotel</h2><div class="row__sub">Chitralo · Product Designer and Product Owner</div></div>
+      <div class="row__meta">Working test build · Pre-launch<b>30 of 40 edge cases fully covered</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="concept" href="/clio/" data-img="/images/optimized-webp/Clio_cover.webp">
+      <span class="row__n">04</span>
+      <div><h2 class="row__title">Turning portfolio data into next steps investors confirm</h2><div class="row__sub">Clio, AI investing co-pilot · Product Designer</div></div>
+      <div class="row__meta">Concept redesign · Restructured Dec 2026<b>Auto-trading cut: the user confirms every order</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="concept" href="/ventura/" data-img="/images/ventura/cover.jpg">
+      <span class="row__n">05</span>
+      <div><h2 class="row__title">Three funds. One clear decision.</h2><div class="row__sub">Ventura mobile app, mutual fund comparison · Product Designer</div></div>
+      <div class="row__meta">Concept feature · Ventura<b>3 fund pages became 1 screen, with no fund called best</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="build" href="/vastukala/" data-img="https://omkarkhandalkar.online/images/vastukala/cover.jpg">
+      <span class="row__n">06</span>
+      <div><h2 class="row__title">See your home before it’s built.</h2><div class="row__sub">Vastukala, 3D interior visualiser</div></div>
+      <div class="row__meta">Personal project<b>3 styles, 27 renders and 12 360° views from one procedural scene</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="concept" href="/classic/#cs-tryfit" data-img="/images/optimized-webp/tryfit_cover.webp">
+      <span class="row__n">07</span>
+      <div><h2 class="row__title">Bringing the confidence of a trial room to online fashion</h2><div class="row__sub">Tryfit Shopping App · UX Designer and Researcher</div></div>
+      <div class="row__meta">Concept project<b>90% of survey participants liked the concept</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="concept" href="/classic/#cs-assure" data-img="">
+      <span class="row__n">08</span>
+      <div><h2 class="row__title">Amazon Assure</h2><div class="row__sub">Reducing post-purchase anxiety with clearer tracking and simpler returns.</div></div>
+      <div class="row__meta">Concept project, not affiliated with Amazon<b>Returns went from 5 steps to 2</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="concept" href="/classic/#cs-codevault" data-img="">
+      <span class="row__n">09</span>
+      <div><h2 class="row__title">CodeVault</h2><div class="row__sub">Interview prep designed around 15-minute windows.</div></div>
+      <div class="row__meta">Concept project<b>Usability test participants rated their confidence 4.6 out of 5</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="build" href="/classic/#cs-accessiq" data-img="/images/optimized-webp/accessiq_cover.webp">
+      <span class="row__n">10</span>
+      <div><h2 class="row__title">Making all of WCAG 2.2 readable for the people who have to apply it</h2><div class="row__sub">AccessIQ WCAG Guide · Designer and developer</div></div>
+      <div class="row__meta">Live tool<b>83 criteria, designed and built end to end</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="build" href="/classic/#cs-mai" data-img="/images/optimized-webp/mai_cover.webp">
+      <span class="row__n">11</span>
+      <div><h2 class="row__title">Rebuilding a company site the team could finally own</h2><div class="row__sub">MAI Labs Company Website · UI Developer and Consultant</div></div>
+      <div class="row__meta">Client build<b>Lighthouse performance rose from 41 to 94</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="play" href="/omkars-mumbai/" data-img="/images/optimized-webp/omkars-mumbai_cover.webp">
+      <span class="row__n">G1</span>
+      <div><h2 class="row__title">Omkar’s Mumbai</h2><div class="row__sub">My career, as a small game</div></div>
+      <div class="row__meta">Playground<b>3D island, Three.js</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="play" href="/omkario/" data-img="/images/optimized-webp/omkario_cover.webp">
+      <span class="row__n">G2</span>
+      <div><h2 class="row__title">Omkario</h2><div class="row__sub">My career, as a small game</div></div>
+      <div class="row__meta">Playground<b>8-bit platformer, Canvas</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+    <a class="row" data-cat="play" href="/sahyadriclimbing/" data-img="/images/optimized-webp/sahyadriclimbing_cover.webp">
+      <span class="row__n">G3</span>
+      <div><h2 class="row__title">Sahyadri Climbing</h2><div class="row__sub">My career, as a small game</div></div>
+      <div class="row__meta">Playground<b>Hill-climb driving, Canvas</b></div>
+      <span class="row__go" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <a class="archive-cta" href="/#contact" style="text-align:center">
+    <div class="h-l">Hiring a <em>product designer?</em></div>
+    <div class="mono dim" style="margin-top:18px">oomkarsk6@gmail.com →</div>
+  </a>
+</main>
+
+<footer class="foot wrap">
+  <span>Omkar Khandalkar — Designed and built in Mumbai.</span>
+  <nav>
+    <a href="https://www.linkedin.com/in/omkarkhandalkar/">LinkedIn</a>
+    <a href="https://www.behance.net/omkark3">Behance</a>
+    <a href="https://www.instagram.com/hey.omyya/">Instagram</a>
+    <a href="https://www.youtube.com/@omkarskhandalkar">YouTube</a>
+    <a href="/classic/">Classic site</a>
+  </nav>
+</footer>
+
+<div class="peek" id="peek" aria-hidden="true"><img alt=""><div class="peek__ph" hidden>NO PREVIEW · CASE STUDY</div></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script defer src="/v2/core.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const OK = window.OK, R = OK.reduced;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger); else document.documentElement.classList.remove('motion');
+  OK.initScroll(); OK.initCursor(); OK.initNav(); OK.initReveals();
+
+  const rows = [...document.querySelectorAll('.row')];
+  const titles = rows.map((r) => r.querySelector('.row__title'));
+  titles.forEach((t) => (t.dataset.text = t.textContent));
+
+  // filters with counts
+  const btns = [...document.querySelectorAll('.filters button')];
+  btns.forEach((b) => { const f = b.dataset.f; b.querySelector('span').textContent = f === 'all' ? rows.length : rows.filter((r) => r.dataset.cat === f).length; });
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f;
+    let k = 0;
+    rows.forEach((r, i) => {
+      const show = f === 'all' || r.dataset.cat === f;
+      r.classList.toggle('is-out', !show);
+      if (show) { k++; if (!R) setTimeout(() => OK.scramble(titles[i], titles[i].dataset.text, { duration: 550 }), k * 45); }
+    });
+    hasGsap && ScrollTrigger.refresh();
+  }));
+
+  // row entrance
+  if (hasGsap && !R) rows.forEach((r) => gsap.from(r, { y: 40, autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: r, start: 'top 94%', once: true } }));
+
+  // hover: decode title + floating preview that glitches on change
+  const peek = document.getElementById('peek'), pimg = peek.querySelector('img'), ph = peek.querySelector('.peek__ph');
+  let px = 0, py = 0, tx = 0, ty = 0, cur = '';
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  (function loop() { px += (tx - px) * 0.14; py += (ty - py) * 0.14; peek.style.left = px + 'px'; peek.style.top = py + 'px'; requestAnimationFrame(loop); })();
+  rows.forEach((r, i) => {
+    r.addEventListener('mouseenter', () => {
+      if (!R) OK.scramble(titles[i], titles[i].dataset.text, { duration: 420 });
+      const src = r.dataset.img;
+      if (src !== cur) {
+        cur = src;
+        ph.hidden = !!src; pimg.hidden = !src;
+        if (src) pimg.src = src;
+        peek.classList.add('glitch'); setTimeout(() => peek.classList.remove('glitch'), 160);
+      }
+      peek.classList.add('is-on');
+    });
+    r.addEventListener('mouseleave', () => peek.classList.remove('is-on'));
+  });
+});
+</script>
+</body>
+</html>
