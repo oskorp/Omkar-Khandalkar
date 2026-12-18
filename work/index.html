@@ -75,8 +75,8 @@
     <li><a href="/#contact"><span>07</span>Contact</a></li>
   </ul>
   <div style="display:flex;gap:8px;align-items:center">
-    <button class="theme-btn" data-theme-toggle aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
-    <a class="nav__cta" href="/Omkar_Khandalkar_Resume.pdf">Resume ↗</a>
+    <button class="theme-btn" data-theme-toggle aria-pressed="false" data-magnetic><i aria-hidden="true"></i><span>Dark</span></button>
+    <a class="nav__cta" data-magnetic href="/Omkar_Khandalkar_Resume.pdf">Resume ↗</a>
     <button class="nav__menu" aria-expanded="false" aria-controls="sheet">MENU</button>
   </div>
 </header>
@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const OK = window.OK, R = OK.reduced;
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger); else document.documentElement.classList.remove('motion');
-  OK.initScroll(); OK.initCursor(); OK.initTheme(); OK.initNav(); OK.initReveals();
+  OK.initScroll(); OK.initCursor(); OK.initTheme(); OK.initNav(); OK.initFollow(); OK.initReveals();
 
   const rows = [...document.querySelectorAll('.row')];
   const titles = rows.map((r) => r.querySelector('.row__title'));

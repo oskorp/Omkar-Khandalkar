@@ -22,16 +22,21 @@
 <div class="grain" aria-hidden="true"></div>
 
 <!-- ============ BOOT ============ -->
-<div class="boot" id="boot" aria-hidden="true">
+<div class="boot" id="boot">
   <div class="boot__half boot__half--t"></div><div class="boot__half boot__half--b"></div>
-  <canvas id="bootNoise"></canvas>
+  <canvas id="bootNoise" aria-hidden="true"></canvas>
   <div class="boot__inner">
     <div class="boot__name" id="bootName">OMKAR KHANDALKAR</div>
     <div class="boot__log" id="bootLog">SCANNING 88.0 MHz</div>
-    <div class="boot__bar"><i id="bootBar"></i></div>
+    <div class="boot__bar" aria-hidden="true"><i id="bootBar"></i></div>
+    <div class="boot__gate" id="bootGate" role="group" aria-label="Sound" hidden>
+      <button class="boot__tune" autofocus><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Tune in with sound</button>
+      <button class="boot__silent" data-silent>Continue silently</button>
+      <p>Click anywhere or press Enter for sound · plays only while this tab is open</p>
+    </div>
   </div>
   <div class="boot__line" id="bootLine"></div>
-  <div class="boot__skip">CLICK OR PRESS ANY KEY TO SKIP</div>
+  <div class="boot__skip" aria-hidden="true">CLICK OR PRESS ANY KEY TO SKIP</div>
 </div>
 
 <!-- ============ NAV ============ -->
@@ -47,8 +52,9 @@
     <li><a data-ch href="#contact"><span>07</span>Contact</a></li>
   </ul>
   <div style="display:flex;gap:8px;align-items:center">
-    <button class="theme-btn" data-theme-toggle aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
-    <a class="nav__cta" href="/Omkar_Khandalkar_Resume.pdf" data-cursor="PDF">Resume ↗</a>
+    <button class="sound-btn" data-sound-toggle aria-pressed="false" aria-label="Turn sound on" data-magnetic><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-btn__l">Sound</span></button>
+    <button class="theme-btn" data-theme-toggle aria-pressed="false" data-magnetic><i aria-hidden="true"></i><span>Dark</span></button>
+    <a class="nav__cta" data-magnetic href="/Omkar_Khandalkar_Resume.pdf" data-cursor="PDF">Resume ↗</a>
     <button class="nav__menu" aria-expanded="false" aria-controls="sheet">CHANNELS</button>
   </div>
 </header>
@@ -89,7 +95,7 @@
       </h1>
     </div>
     <figure class="hero__monitor" style="margin:0">
-      <div class="monitor"><img src="/images/optimized-webp/profile.webp" alt="Portrait of Omkar Khandalkar" width="420" height="525"></div>
+      <div class="monitor" data-tilt><img src="/images/optimized-webp/profile.webp" alt="Portrait of Omkar Khandalkar" width="420" height="525"></div>
       <figcaption class="monitor__cap"><b>Omkar Khandalkar</b>Senior Product Designer<br>Mumbai, IN</figcaption>
     </figure>
   </div>
@@ -98,7 +104,7 @@
     <div>
       <p class="lede">Senior Product Designer at <strong>Zeus Learning</strong>, leading UX and visual design for Quantum, an enterprise LMS and CMS. I focus on research-led workflows, accessible interfaces and systems engineers can build.</p>
       <div class="hero__ctas">
-        <a class="btn btn--signal" href="#work">View case studies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn btn--signal" data-magnetic href="#work">View case studies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         <a class="btn" href="/Omkar_Khandalkar_Resume.pdf">Download resume</a>
         <a class="btn" href="https://www.linkedin.com/in/omkarkhandalkar/" aria-label="LinkedIn">in</a>
         <a class="btn" href="https://www.behance.net/omkark3" aria-label="Behance">Bē</a>
@@ -124,7 +130,8 @@
   </div>
 
   <div class="tuner__stage">
-    <div class="screen" id="screen">
+    <div class="screen" id="screen" data-tilt="4">
+      <div class="reticle" id="reticle" aria-hidden="true"><i class="reticle__h"></i><i class="reticle__v"></i><b class="reticle__box"></b><span class="reticle__ro" id="reticleRo">X 000 · Y 000</span></div>
       <img class="screen__img" src="/images/dam/listing.jpg" alt="Media Library listing screen" data-i="0">
       <img class="screen__img" src="/images/optimized-webp/lms_cover.webp" alt="Quantum Virtual Classroom cover" data-i="1" loading="lazy">
       <img class="screen__img" src="/images/optimized-webp/Clio_cover.webp" alt="Clio cover" data-i="2" loading="lazy">
@@ -141,7 +148,7 @@
         <p class="proj__name">Media Library, Digital Asset Management for Quantum CMS · Product Designer</p>
         <p class="proj__desc">A role-aware digital asset management module for K-12 publishers, sold bundled, as an add-on or white-labelled.</p>
         <div class="proj__metric"><span>RESULT</span>36 of 36 stories shipped in one quarter</div>
-        <div class="proj__links"><a class="btn btn--signal" href="/dam/" data-cursor="READ">Read case study →</a><a class="btn" href="/DAM_Case_Study_Omkar_Khandalkar.pdf">PDF case study ↗</a></div>
+        <div class="proj__links"><a class="btn btn--signal" data-magnetic href="/dam/" data-cursor="READ">Read case study →</a><a class="btn" href="/DAM_Case_Study_Omkar_Khandalkar.pdf">PDF case study ↗</a></div>
       </article>
       <article class="proj" data-i="1">
         <div class="proj__meta">Enterprise product · NDA</div>
@@ -149,7 +156,7 @@
         <p class="proj__name">Quantum Virtual Classroom · Senior Product Designer</p>
         <p class="proj__desc">One place for teachers to plan, launch, record and review live classes inside an enterprise LMS.</p>
         <div class="proj__metric"><span>RESULT</span>5 disconnected places became 1 class record</div>
-        <div class="proj__links"><a class="btn btn--signal" href="/vc/" data-cursor="READ">Read case study →</a></div>
+        <div class="proj__links"><a class="btn btn--signal" data-magnetic href="/vc/" data-cursor="READ">Read case study →</a></div>
       </article>
       <article class="proj" data-i="2">
         <div class="proj__meta">Concept redesign · Restructured Dec 2026</div>
@@ -157,7 +164,7 @@
         <p class="proj__name">Clio, AI investing co-pilot · Product Designer</p>
         <p class="proj__desc">An AI layer that notices what matters in a portfolio, explains why in plain language, and drafts a next step the user confirms.</p>
         <div class="proj__metric"><span>RESULT</span>Auto-trading cut: the user confirms every order</div>
-        <div class="proj__links"><a class="btn btn--signal" href="/clio/" data-cursor="READ">Read case study →</a></div>
+        <div class="proj__links"><a class="btn btn--signal" data-magnetic href="/clio/" data-cursor="READ">Read case study →</a></div>
       </article>
       <article class="proj" data-i="3">
         <div class="proj__meta">Concept feature · Ventura</div>
@@ -165,7 +172,7 @@
         <p class="proj__name">Ventura mobile app, mutual fund comparison · Product Designer</p>
         <p class="proj__desc">A concept feature for Ventura, the Indian investing app. One screen to see where up to three mutual funds really differ, so people can choose for themselves.</p>
         <div class="proj__metric"><span>RESULT</span>3 fund pages became 1 screen, with no fund called best</div>
-        <div class="proj__links"><a class="btn btn--signal" href="/ventura/" data-cursor="READ">Read case study →</a><a class="btn" href="/ventura/prototype/">Try the prototype ↗</a></div>
+        <div class="proj__links"><a class="btn btn--signal" data-magnetic href="/ventura/" data-cursor="READ">Read case study →</a><a class="btn" href="/ventura/prototype/">Try the prototype ↗</a></div>
       </article>
     </div>
   </div>
@@ -186,7 +193,7 @@
 <a class="archive-cta" href="/work/" aria-label="See all projects" data-cursor="OPEN">
   <div class="archive-cta__row" id="mq1"><span>Chitralo</span><span>Vastukala</span><span>Tryfit</span><span>Amazon Assure</span><span>CodeVault</span><span>AccessIQ</span><span>MAI Labs</span><span>Chitralo</span><span>Vastukala</span><span>Tryfit</span><span>Amazon Assure</span><span>CodeVault</span><span>AccessIQ</span><span>MAI Labs</span></div>
   <div class="archive-cta__row alt" id="mq2"><span>Omkar’s Mumbai</span><span>Omkario</span><span>Sahyadri Climbing</span><span>Photographer marketplace</span><span>3D interior visualiser</span><span>WCAG 2.2 guide</span><span>Omkar’s Mumbai</span><span>Omkario</span><span>Sahyadri Climbing</span><span>Photographer marketplace</span><span>3D interior visualiser</span><span>WCAG 2.2 guide</span></div>
-  <span class="archive-cta__label">ALL PROJECTS<br>+ PLAYGROUND ↗</span>
+  <span class="archive-cta__label" data-follow>ALL PROJECTS<br>+ PLAYGROUND ↗</span>
 </a>
 
 <!-- ============ 03 ABOUT ============ -->
@@ -201,7 +208,7 @@
     </div>
     <div>
       <div class="mono dim" style="margin-bottom:14px">How I work</div>
-      <div class="modules" data-reveal>
+      <div class="modules" data-reveal data-spot>
         <div class="module"><span class="module__n">MOD.01</span><h3>Research-led UX</h3><p>Interviews, journey maps and usability tests that turn messy workflows into clear product decisions.</p></div>
         <div class="module"><span class="module__n">MOD.02</span><h3>Design systems</h3><p>Scalable UI patterns and a centralised style guide built on Angular Material for Quantum.</p></div>
         <div class="module"><span class="module__n">MOD.03</span><h3>Accessibility</h3><p>WCAG-aware design, with heuristic evaluations every sprint. Treated as product quality, not a checklist.</p></div>
@@ -293,7 +300,7 @@
   <div class="eyebrow"><b>05</b>Skills and tools</div>
   <h2 class="h-l" style="margin-top:22px" data-reveal="lines">Six chips,<br><em>one board</em></h2>
   <p class="lede">Hover a chip to send current through it.</p>
-  <div class="board" id="board">
+  <div class="board" id="board" data-spot>
     <svg class="board__svg" id="boardSvg" aria-hidden="true"></svg>
     <div class="board__grid">
       <button class="chip" data-chip="0"><span class="chip__id">U1 · PD<i></i></span><h3>Product design</h3><span class="chip__items"><span>End-to-end product design</span><span>Enterprise UX</span><span>Interaction design</span><span>Information architecture</span><span>Responsive design</span></span></button>
@@ -356,7 +363,7 @@
     <h3>Beyond the desk</h3>
     <p>The best designers never stop learning and never stop giving back. Here’s where I put that belief into practice.</p>
   </div>
-  <div class="community">
+  <div class="community" data-spot-each=".cm">
     <article class="cm"><div class="cm__img" data-rotate><img src="/images/optimized-webp/codeos-1.webp" alt="CodeOS bootcamp" loading="lazy"><img src="/images/optimized-webp/codeos-2.webp" alt="" loading="lazy"><img src="/images/optimized-webp/codeos-3.webp" alt="" loading="lazy"></div>
       <div class="cm__body"><span class="cm__when">Workshop · 2021 – 2024</span><h4>CodeOS Skill Development Bootcamps</h4><p>Mentoring sessions, workshops, and educational programs for underserved students, empowering them with digital skills and career guidance.</p><div class="cm__chips"><span>1000+ Students</span><span>25+ Workshops/Bootcamps</span></div></div></article>
     <article class="cm"><div class="cm__img" data-rotate><img src="/images/optimized-webp/csr-1.webp" alt="Kotak Education Foundation session" loading="lazy"><img src="/images/optimized-webp/csr-2.webp" alt="" loading="lazy"><img src="/images/optimized-webp/csr-3.webp" alt="" loading="lazy"></div>
@@ -383,9 +390,9 @@
   <div class="eyebrow"><b>07</b>Get in touch</div>
   <h2 class="h-xl" style="margin-top:26px" data-reveal="lines">Hiring a<br><em>product designer?</em></h2>
   <p class="lede" style="margin-top:28px">I’m open to product design roles where the problems are complex and the craft matters. Email is the quickest way to reach me, or you can <a href="/Omkar_Khandalkar_Resume.pdf" style="text-decoration:underline;color:var(--fg)">download my resume</a>.</p>
-  <div><a class="transmit__mail" href="mailto:oomkarsk6@gmail.com" data-cursor="SEND" id="mail">oomkarsk6@gmail.com</a></div>
+  <div><a class="transmit__mail" data-magnetic="0.18" href="mailto:oomkarsk6@gmail.com" data-cursor="SEND" id="mail">oomkarsk6@gmail.com</a></div>
   <div class="transmit__row">
-    <a class="btn btn--signal" href="mailto:oomkarsk6@gmail.com">Write an email →</a>
+    <a class="btn btn--signal" data-magnetic href="mailto:oomkarsk6@gmail.com">Write an email →</a>
     <button class="btn" id="copyMail">Copy address</button>
     <span class="copy-toast" id="copyToast" role="status">COPIED TO CLIPBOARD</span>
   </div>
@@ -414,6 +421,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script defer src="/v2/core.js"></script>
+<script defer src="/v2/sound.js"></script>
 <script defer src="/v2/home.js"></script>
 </body>
 </html>

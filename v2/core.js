@@ -180,6 +180,56 @@
     update();
   };
 
+  /* ---------- UI that follows the cursor ---------- */
+  OK.initFollow = function () {
+    if (!finePointer || reduced) return;
+    // magnetic: element leans toward the cursor
+    document.querySelectorAll('[data-magnetic]').forEach((el) => {
+      const k = parseFloat(el.dataset.magnetic) || 0.32;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.classList.add('is-pulling');
+        el.style.translate = `${(e.clientX - r.left - r.width / 2) * k}px ${(e.clientY - r.top - r.height / 2) * k}px`;
+      });
+      el.addEventListener('pointerleave', () => { el.classList.remove('is-pulling'); el.style.translate = ''; });
+    });
+    // tilt: surface turns to face the cursor
+    document.querySelectorAll('[data-tilt]').forEach((el) => {
+      const deg = parseFloat(el.dataset.tilt) || 9;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.classList.add('is-tilting');
+        el.style.transform = `perspective(900px) rotateX(${-y * deg}deg) rotateY(${x * deg}deg)`;
+      });
+      el.addEventListener('pointerleave', () => { el.classList.remove('is-tilting'); el.style.transform = ''; });
+    });
+    // spotlight: a glow that tracks the cursor across a surface
+    const spot = (el, e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', e.clientX - r.left + 'px');
+      el.style.setProperty('--my', e.clientY - r.top + 'px');
+    };
+    document.querySelectorAll('[data-spot]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => spot(el, e));
+      el.addEventListener('pointerleave', () => { el.style.removeProperty('--mx'); el.style.removeProperty('--my'); });
+    });
+    document.querySelectorAll('[data-spot-each]').forEach((wrap) => {
+      const items = wrap.querySelectorAll(wrap.dataset.spotEach);
+      wrap.addEventListener('pointermove', (e) => items.forEach((it) => spot(it, e)));
+      wrap.addEventListener('pointerleave', () => items.forEach((it) => { it.style.removeProperty('--mx'); it.style.removeProperty('--my'); }));
+    });
+    // follower: element chases the cursor inside its parent
+    document.querySelectorAll('[data-follow]').forEach((el) => {
+      const host = el.parentElement;
+      host.addEventListener('pointermove', (e) => {
+        const r = host.getBoundingClientRect();
+        el.style.translate = `${e.clientX - r.left - r.width / 2}px ${e.clientY - r.top - r.height / 2}px`;
+      });
+      host.addEventListener('pointerleave', () => (el.style.translate = ''));
+    });
+  };
+
   /* ---------- theme: dark / light, remembered ---------- */
   OK.initTheme = function () {
     const btns = document.querySelectorAll('[data-theme-toggle]');

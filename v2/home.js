@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   OK.initNoiseWords();
   OK.initTheme();
   OK.initNav();
+  OK.initFollow();
 
   /* =========================================================
      Static noise painter (shared by boot and TV)
@@ -52,6 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.fromTo('.hero__bottom > *, .status, .hero__monitor', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.06, ease: 'expo.out', delay: 0.25 });
   };
 
+  const S = OK.sound;
+  OK.initSoundToggle && OK.initSoundToggle();
+
   if (!boot || R || !hasGsap) {
     boot && boot.remove();
     runHeroIn();
@@ -68,39 +72,92 @@ document.addEventListener('DOMContentLoaded', () => {
     const logEl = document.getElementById('bootLog');
     const bar = document.getElementById('bootBar');
     const line = document.getElementById('bootLine');
+    const gate = document.getElementById('bootGate');
+    const skipHint = boot.querySelector('.boot__skip');
+    let tl = null, done = false;
 
-    let done = false;
     const finish = () => {
       if (done) return; done = true;
-      tl.kill();
+      tl && tl.kill();
+      S && S.lock();
       const out = gsap.timeline({ onComplete: () => { alive = false; boot.remove(); OK.lenis && OK.lenis.start(); ScrollTrigger.refresh(); } });
-      out.to('.boot__inner, .boot__skip', { autoAlpha: 0, duration: 0.18 })
+      out.to('.boot__inner, .boot__skip, .boot__gate', { autoAlpha: 0, duration: 0.18 })
          .to(bc, { autoAlpha: 0, duration: 0.22 }, 0)
          .set(line, { opacity: 1 })
          .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: 'expo.out' })
+         .add(() => S && S.powerOn())
          .set(boot, { background: 'transparent' })
          .to('.boot__half--t', { yPercent: -100, duration: 0.85, ease: 'expo.inOut' })
          .to('.boot__half--b', { yPercent: 100, duration: 0.85, ease: 'expo.inOut' }, '<')
          .to(line, { scaleY: 30, opacity: 0, duration: 0.45, ease: 'expo.out' }, '<')
          .add(runHeroIn, '<0.15');
     };
+    const armSkip = () => ['click', 'keydown', 'wheel', 'touchstart'].forEach((ev) => addEventListener(ev, finish, { once: true, passive: true }));
 
-    const tl = gsap.timeline({ onComplete: finish });
-    if (fast) {
-      tl.to(bar, { scaleX: 1, duration: 0.5, ease: 'power2.inOut' })
-        .add(() => { logEl.textContent = 'SIGNAL LOCKED'; noiseAmt = 0.15; });
-      OK.scramble(nameEl, 'OMKAR KHANDALKAR', { duration: 450 });
-    } else {
-      const logs = ['SCANNING 88.0 MHz', 'SCANNING 96.4 MHz', 'SIGNAL FOUND · 104.8', 'DECODING…', 'COMPLEX → SIMPLE'];
-      tl.to(bar, { scaleX: 1, duration: 1.7, ease: 'power2.inOut' }, 0);
-      logs.forEach((l, i) => tl.add(() => OK.scramble(logEl, l, { duration: 260 }), i * 0.33));
-      tl.add(() => OK.scramble(nameEl, 'OMKAR KHANDALKAR', { duration: 1200 }), 0.25);
-      tl.to({ v: 0.55 }, { v: 0.08, duration: 1.4, ease: 'power2.in', onUpdate() { noiseAmt = this.targets()[0].v; } }, 0.35);
-      tl.to({}, { duration: 0.15 });
-    }
-    // Hide hero until reveal
+    // the scan itself; sound rides along if it is on
+    const runScan = (short) => {
+      tl = gsap.timeline({ onComplete: finish });
+      if (short) {
+        S && S.boot(0.6);
+        tl.to(bar, { scaleX: 1, duration: 0.5, ease: 'power2.inOut' })
+          .add(() => { logEl.textContent = 'SIGNAL LOCKED'; noiseAmt = 0.15; });
+        OK.scramble(nameEl, 'OMKAR KHANDALKAR', { duration: 450 });
+      } else {
+        S && S.boot(1.85);
+        const logs = ['SCANNING 88.0 MHz', 'SCANNING 96.4 MHz', 'SIGNAL FOUND · 104.8', 'DECODING…', 'COMPLEX → SIMPLE'];
+        tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: 'power2.inOut' }, 0);
+        logs.forEach((l, i) => tl.add(() => OK.scramble(logEl, l, { duration: 260 }), i * 0.33));
+        tl.add(() => OK.scramble(nameEl, 'OMKAR KHANDALKAR', { duration: 1200 }), 0.25);
+        tl.to({ v: 0.55 }, { v: 0.08, duration: 1.4, ease: 'power2.in', onUpdate() { noiseAmt = this.targets()[0].v; } }, 0.35);
+        tl.to({}, { duration: 0.15 });
+      }
+      setTimeout(armSkip, 60);
+    };
+
     gsap.set('.hero__title .line, .hero__bottom > *, .status, .hero__monitor', { autoAlpha: 0 });
-    ['click', 'keydown', 'wheel', 'touchstart'].forEach((ev) => addEventListener(ev, finish, { once: true, passive: true }));
+
+    // Decide about sound. Browsers only allow audio after a click or key press,
+    // so on a first visit we ask once; afterwards we remember the answer.
+    const pref = S ? S.pref() : 'off';
+    const begin = () => {
+      if (!S || !S.supported || pref === 'off') return runScan(fast);
+      if (S.probe()) { S.enable(false).then(() => runScan(fast)); return; }
+      if (fast) return runScan(true); // repeat visit in this session: stay quick and quiet
+      // first visit: hold on "signal found" and ask
+      logEl.textContent = 'SIGNAL FOUND';
+      OK.scramble(nameEl, 'OMKAR KHANDALKAR', { duration: 900 });
+      gsap.to(bar, { scaleX: 0.35, duration: 0.8, ease: 'power2.out' });
+      noiseAmt = 0.4;
+      skipHint.style.visibility = 'hidden';
+      gate.hidden = false;
+      gsap.fromTo(gate, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'expo.out' });
+      let decided = false;
+      const decide = async (withSound) => {
+        if (decided) return; decided = true;
+        clearTimeout(auto);
+        removeEventListener('keydown', onKey);
+        boot.removeEventListener('click', onBootClick);
+        if (withSound) await S.enable(true);
+        gsap.to(gate, { autoAlpha: 0, duration: 0.2 });
+        skipHint.style.visibility = '';
+        runScan(false);
+      };
+      const onKey = (e) => { if (e.key === 'Escape') decide(false); else decide(true); };
+      const onBootClick = (e) => { if (!e.target.closest('[data-silent]')) decide(true); };
+      gate.querySelector('[data-silent]').addEventListener('click', (e) => { e.stopPropagation(); decide(false); });
+      addEventListener('keydown', onKey);
+      boot.addEventListener('click', onBootClick);
+      addEventListener('wheel', () => decide(false), { once: true, passive: true });
+      const auto = setTimeout(() => decide(false), 6000);
+    };
+
+    // never start (or make noise) in a background tab: wait until it is shown
+    if (document.visibilityState === 'visible') begin();
+    else document.addEventListener('visibilitychange', function once() {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', once);
+      begin();
+    });
   }
 
   /* =========================================================
@@ -214,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return STATIONS[N - 1];
     };
 
-    let current = -1, strength = 0, freq = F0, inView = false, lastTitleTick = 0;
+    let current = -1, strength = 0, freq = F0, inView = false, lastTitleTick = 0, wasLocked = false;
     const titles = projs.map((p) => p.querySelector('.proj__title'));
 
     const setFreq = (f) => {
@@ -227,6 +284,9 @@ document.addEventListener('DOMContentLoaded', () => {
       strength = Math.max(0, 1 - dist / 2.2);
       const locked = dist < 0.15;
       tuner.classList.toggle('is-locked', locked);
+      if (S && Math.abs(f - (setFreq.last || f)) > 0.001) S.tuner(strength);
+      if (S && locked && !wasLocked && setFreq.last != null) S.lock();
+      wasLocked = locked; setFreq.last = f;
       if (best !== current) {
         current = best;
         imgs.forEach((im, i) => im.classList.toggle('is-on', i === best));
@@ -248,6 +308,16 @@ document.addEventListener('DOMContentLoaded', () => {
       imgs[best].style.filter = `saturate(${1 - loss * 0.8}) contrast(${1 + loss * 0.6}) hue-rotate(${loss * 40}deg)`;
       screen.style.setProperty('--scan', (0.15 + loss * 0.6).toFixed(2));
     };
+
+    const reticle = document.getElementById('reticle');
+    const reticleRo = document.getElementById('reticleRo');
+    if (reticle && OK.finePointer && !R) screen.addEventListener('pointermove', (e) => {
+      const r = screen.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      reticle.style.setProperty('--rx', x + 'px');
+      reticle.style.setProperty('--ry', y + 'px');
+      reticleRo.textContent = `X ${String(Math.round(x)).padStart(3, '0')} · Y ${String(Math.round(y)).padStart(3, '0')} · ${freq.toFixed(1)}`;
+    });
 
     (function tvLoop() {
       requestAnimationFrame(tvLoop);
