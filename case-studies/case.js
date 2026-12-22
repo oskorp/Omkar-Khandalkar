@@ -18,8 +18,11 @@
       themeBtn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
     }
   }
-  applyTheme(lightQ.matches ? 'light' : 'dark');
-  lightQ.addEventListener('change', function () { applyTheme(lightQ.matches ? 'light' : 'dark'); });
+  /* A page can keep its own brand theme with data-theme-lock on <html>. */
+  if (!html.hasAttribute('data-theme-lock')) {
+    applyTheme(lightQ.matches ? 'light' : 'dark');
+    lightQ.addEventListener('change', function () { applyTheme(lightQ.matches ? 'light' : 'dark'); });
+  }
   if (themeBtn) themeBtn.addEventListener('click', function () {
     applyTheme(html.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
   });

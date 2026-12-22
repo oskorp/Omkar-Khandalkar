@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ventura compare v2 artboards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+<style>
+:root{--ink:#191442;--or:#FF844B;--rust:#A8421A;--t1:#282828;--t2:#6B6874;--t3:#8D8A95;--st:#E0DFE7;--peach:#FFF1EA;--lav:#E2DEFF;--mist:#F1F0FA;--s2:#F8F8FA;--A:#DE9348;--B:#755DE7;--C:#3F78D8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 Inter,sans-serif;color:var(--t1);background:#fff;width:390px}
+.scr{display:none;width:390px;position:relative;background:#fff;flex-direction:column}
+.scr.on{display:flex}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 15px Inter;color:var(--ink)}
+.sb i{font-style:normal;letter-spacing:2px;font-size:11px}
+.tb{height:52px;display:flex;align-items:center;gap:14px;padding:0 18px;color:var(--ink)}
+.tb h1{font:600 17px Sora,Inter;flex:1}
+.tb .r{display:flex;gap:16px}
+h2{font:600 15px Sora,Inter;color:var(--ink)}
+.pad{padding:0 18px}
+/* fund page */
+.fh{display:flex;gap:12px;align-items:center;padding:8px 18px 0}
+.lg{width:44px;height:44px;border-radius:12px;border:1px solid var(--st);display:grid;place-items:center;font:700 13px Inter;color:#fff;flex:none}
+.fh b{font:600 16px Sora,Inter;color:var(--ink);display:block;line-height:1.3}
+.fh small{color:var(--t2);font-size:12px}
+.ret{padding:16px 18px 0;display:flex;align-items:baseline;gap:8px}
+.ret b{font:700 26px Sora,Inter;color:var(--ink)}
+.ret span{color:var(--t2);font-size:12.5px}
+.chart{margin:12px 18px 0;height:120px;border-radius:12px;background:linear-gradient(180deg,rgba(255,132,75,.12),rgba(255,132,75,0));position:relative;overflow:hidden}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--or);stroke-width:2}
+.pills{display:flex;gap:8px;padding:12px 18px 0}
+.pills span{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--st);color:var(--t2)}
+.pills span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nudge{margin:18px 18px 0;border-radius:16px;background:var(--mist);padding:14px 14px 14px 16px;display:flex;gap:12px;align-items:center}
+.stack{position:relative;width:54px;height:44px;flex:none}
+.stack i{position:absolute;width:30px;height:38px;border-radius:7px;border:2px solid #fff;top:3px}
+.stack i:nth-child(1){left:0;background:var(--A);transform:rotate(-8deg)}
+.stack i:nth-child(2){left:12px;background:var(--B)}
+.stack i:nth-child(3){left:24px;background:var(--C);transform:rotate(8deg)}
+.nudge p{flex:1;font-size:13px;color:var(--t2)}
+.nudge p b{display:block;color:var(--ink);font-weight:600;font-size:13.5px}
+.nudge .x{color:var(--t3);align-self:flex-start}
+.nudge .go{font:600 13px Inter;color:var(--rust);white-space:nowrap;display:flex;align-items:center;gap:2px}
+.facts{margin:18px 18px 0;border:1px solid var(--st);border-radius:14px}
+.facts div{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--st);font-size:13px}
+.facts div:last-child{border:0}
+.facts span{color:var(--t2)}
+.facts b{font-weight:600;color:var(--ink)}
+.foot{margin-top:auto;padding:12px 18px 26px;display:flex;gap:10px;border-top:1px solid var(--st);background:#fff}
+.btn{height:48px;border-radius:12px;font:600 14.5px Inter;display:flex;align-items:center;justify-content:center;gap:8px;flex:1;border:0}
+.btn.p{background:var(--ink);color:#fff}
+.btn.s{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.off{background:var(--st);color:var(--t3)}
+.note{font-size:11.5px;color:var(--t3);text-align:center;padding:0 18px 8px}
+/* list */
+.cat{display:flex;gap:8px;padding:4px 18px 12px;overflow:hidden}
+.cat span{font-size:12.5px;padding:6px 12px;border-radius:20px;background:var(--s2);color:var(--t2);white-space:nowrap}
+.cat span.on{background:var(--peach);color:var(--rust);font-weight:600}
+.row{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--st)}
+.row .lg{width:40px;height:40px;border-radius:10px}
+.row div{flex:1;min-width:0}
+.row b{font-weight:600;color:var(--ink);font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--t2);font-size:12px}
+.row .v{text-align:right;flex:none;margin-right:2px}
+.row .v b{font-family:Sora}
+.add{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--st);display:grid;place-items:center;color:var(--ink);flex:none;font:700 11px Inter}
+.add.in{border:0;color:#fff}
+.tray{margin:auto 12px 22px;background:var(--ink);border-radius:18px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:10px;color:#fff;box-shadow:0 14px 30px rgba(25,20,66,.28)}
+.tray .chips{display:flex;gap:6px;flex:1}
+.tray .c{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 12px Inter}
+.tray .c.e{border:1.5px dashed #5C5788;color:#8D88B8}
+.tray small{display:block;color:#B9B5D9;font-size:11.5px}
+.tray .go{background:var(--or);color:var(--ink);border-radius:11px;padding:10px 14px;font:600 13.5px Inter}
+/* compare */
+.cf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 18px 0}
+.cf div{border:1px solid var(--st);border-radius:12px;padding:10px;position:relative}
+.cf b{font:600 12.5px/1.3 Inter;color:var(--ink);display:block;height:33px;overflow:hidden}
+.L{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;color:#fff;font:700 10.5px Inter;margin-bottom:6px}
+.cf .x{position:absolute;top:8px;right:8px;width:14px;height:14px;color:var(--t3)}
+.meta{font-size:11.5px;color:var(--t3);padding:10px 18px 0}
+.q{margin:14px 18px 0;border:1px solid var(--st);border-radius:16px;padding:16px}
+.qh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.qh small{color:var(--t2);font-size:12px;display:block;margin-top:2px}
+.seg{display:flex;background:var(--s2);border-radius:9px;padding:3px;flex:none}
+.seg span{font:600 11.5px Inter;padding:4px 9px;border-radius:7px;color:var(--t2)}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bars{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:18px 1fr 70px;gap:10px;align-items:center}
+.bar .L{margin:0}
+.bar .t{height:10px;border-radius:6px;background:var(--s2);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px}
+.bar b{font:600 14px Sora,Inter;color:var(--ink);text-align:right}
+.bar b small{font:500 11px Inter;color:var(--t3)}
+.say{margin-top:12px;background:var(--peach);border-radius:10px;padding:9px 12px;font-size:12.5px;color:#5B2A12}
+.say b{font-weight:600}
+.same{margin-top:10px;display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--t2)}
+.rm{width:64px;height:34px;position:relative;flex:none}
+.rm svg{width:64px;height:34px;stroke-width:6;stroke-linecap:butt}
+.more{margin:14px 18px 0;border:1px solid var(--st);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--ink)}
+.more small{font-weight:400;color:var(--t2);display:block;font-size:12px}
+.disc{font-size:11px;color:var(--t3);padding:14px 18px 6px;line-height:1.5}
+/* sheet */
+.dim{position:absolute;inset:0;background:rgba(25,20,66,.42)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px 26px}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--st);margin:0 auto 14px}
+.sheet h2{font-size:17px}
+.sheet .sub{color:var(--t2);font-size:12.5px;margin:4px 0 14px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--st);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.opt.on{border-color:var(--ink);background:var(--mist)}
+.rad{width:20px;height:20px;border-radius:50%;border:1.5px solid #B9B6C4;flex:none}
+.opt.on .rad{border:6px solid var(--ink)}
+.opt div{flex:1}
+.opt b{font-weight:600;color:var(--ink);font-size:13.5px;display:block}
+.opt small{color:var(--t2);font-size:12px}
+.amt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.amt label{font-size:12px;color:var(--t2);display:block;margin-bottom:6px}
+.amt div div{height:46px;border:1px solid var(--st);border-radius:12px;display:flex;align-items:center;padding:0 12px;font:600 15px Inter;color:var(--ink)}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+</svg>
+
+<template id="sbT"><div class="sb">9:41<i>●●● ▮</i></div></template>
+
+<!-- 1 Fund page with contextual nudge (Part B) -->
+<section class="scr" id="v1" style="height:844px">
+  <div data-t="sbT"></div>
+  <div class="tb"><svg><use href="#back"/></svg><h1></h1><div class="r"><svg><use href="#search"/></svg><svg><use href="#mark"/></svg></div></div>
+  <div class="fh"><span class="lg" style="background:#D7282F">NI</span><div><b>Nippon India Flexi Cap Fund</b><small>Flexi Cap · Direct · Growth</small></div></div>
+  <div class="ret"><b>9.2%</b><span>a year, over 3 years</span></div>
+  <div class="chart"><svg viewBox="0 0 354 120" preserveAspectRatio="none"><path d="M0 100 L30 92 L60 96 L90 80 L120 84 L150 70 L180 76 L210 60 L240 66 L270 50 L300 56 L330 40 L354 44"/></svg></div>
+  <div class="pills"><span>1Y</span><span class="on">3Y</span><span>5Y</span><span>All</span></div>
+  <div class="nudge"><div class="stack"><i></i><i></i><i></i></div><p><b>3rd flexi-cap fund today</b>See all three on one screen.</p><span class="go">Compare<svg style="width:16px;height:16px"><use href="#r"/></svg></span><svg class="x" style="width:16px;height:16px"><use href="#x"/></svg></div>
+  <div class="facts"><div><span>Expense ratio</span><b>0.65% a year</b></div><div><span>Exit load</span><b>1% if sold within 1 year</b></div><div><span>Minimum SIP</span><b>₹100</b></div><div><span>Risk</span><b>Very High</b></div></div>
+  <div class="foot" style="margin-top:auto"><button class="btn s">+ Compare</button><button class="btn p">Start SIP</button></div>
+</section>
+
+<!-- 2 Add funds + tray -->
+<section class="scr" id="v2" style="height:844px;background:#fff">
+  <div data-t="sbT"></div>
+  <div class="tb"><svg><use href="#back"/></svg><h1>Add a fund to compare</h1></div>
+  <div class="pad" style="padding-bottom:12px"><div style="height:44px;border-radius:12px;background:var(--s2);display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--t3)"><svg style="width:18px;height:18px"><use href="#search"/></svg>Search flexi-cap funds</div></div>
+  <div class="cat"><span class="on">Flexi Cap only</span><span>Viewed today</span><span>In your watchlist</span></div>
+  <p class="meta" style="padding:0 18px 4px">Only flexi-cap funds, so you compare like with like.</p>
+  <div class="row"><span class="lg" style="background:#fff;border:1px solid var(--st);color:#004C8F">H</span><div><b>HDFC Flexi Cap Fund</b><small>Viewed today</small></div><div class="v"><b>15.6%</b><small style="display:block">3Y a year</small></div><span class="add in" style="background:var(--A)">A</span></div>
+  <div class="row"><span class="lg" style="background:#D7282F">NI</span><div><b>Nippon India Flexi Cap Fund</b><small>Viewed today</small></div><div class="v"><b>9.2%</b><small style="display:block">3Y a year</small></div><span class="add in" style="background:var(--B)">B</span></div>
+  <div class="row"><span class="lg" style="background:#fff;border:1px solid var(--st);color:#AE282E">i</span><div><b>ICICI Prudential Flexi Cap Fund</b><small>Viewed today</small></div><div class="v"><b>15.0%</b><small style="display:block">3Y a year</small></div><span class="add"><svg style="width:16px;height:16px"><use href="#plus"/></svg></span></div>
+  <div class="row"><span class="lg" style="background:#2F6B4F">PP</span><div><b>Parag Parikh Flexi Cap Fund</b><small>Flexi Cap</small></div><div class="v"><b>17.1%</b><small style="display:block">3Y a year</small></div><span class="add"><svg style="width:16px;height:16px"><use href="#plus"/></svg></span></div>
+  <div class="row"><span class="lg" style="background:#6B4F9C">ML</span><div><b>Meridian Long Term Opportunities Flexi Cap Fund</b><small>New fund · under 3 years</small></div><div class="v"><b>–</b><small style="display:block">3Y a year</small></div><span class="add"><svg style="width:16px;height:16px"><use href="#plus"/></svg></span></div>
+  <div class="tray"><div class="chips"><span class="c" style="background:var(--A)">A</span><span class="c" style="background:var(--B)">B</span><span class="c e">+</span></div><div style="flex:1.4"><b style="font-size:13.5px">2 of 3 added</b><small>Two is enough to compare</small></div><span class="go">Compare</span></div>
+</section>
+
+<!-- 3 Compare (long) -->
+<section class="scr" id="v3" style="height:1290px">
+  <div data-t="sbT"></div>
+  <div class="tb"><svg><use href="#back"/></svg><h1>Compare funds</h1><div class="r"><svg><use href="#info"/></svg></div></div>
+  <div class="cf">
+    <div><span class="L" style="background:var(--A)">A</span><b>HDFC Flexi Cap Fund</b><svg class="x"><use href="#x"/></svg></div>
+    <div><span class="L" style="background:var(--B)">B</span><b>Nippon India Flexi Cap Fund</b><svg class="x"><use href="#x"/></svg></div>
+    <div><span class="L" style="background:var(--C)">C</span><b>ICICI Prudential Flexi Cap Fund</b><svg class="x"><use href="#x"/></svg></div>
+  </div>
+  <p class="meta">All Flexi Cap · Direct Growth · Data as of 10 Dec 2026</p>
+
+  <div class="q">
+    <div class="qh"><div><h2>What has it earned?</h2><small>Average growth each year</small></div><div class="seg"><span>1Y</span><span class="on">3Y</span><span>5Y</span></div></div>
+    <div class="bars">
+      <div class="bar"><span class="L" style="background:var(--A)">A</span><span class="t"><i style="width:94%;background:var(--A)"></i></span><b>15.6%</b></div>
+      <div class="bar"><span class="L" style="background:var(--B)">B</span><span class="t"><i style="width:55%;background:var(--B)"></i></span><b>9.2%</b></div>
+      <div class="bar"><span class="L" style="background:var(--C)">C</span><span class="t"><i style="width:90%;background:var(--C)"></i></span><b>15.0%</b></div>
+    </div>
+    <p class="say"><b>₹5,000 a month for 3 years</b> (₹1.8 L in total) would have grown to about ₹2.27 L in A, ₹2.07 L in B and ₹2.25 L in C. Past returns, not a promise.</p>
+  </div>
+
+  <div class="q">
+    <div class="qh"><div><h2>What does it cost you?</h2><small>Yearly fee on every ₹1 lakh invested</small></div></div>
+    <div class="bars">
+      <div class="bar"><span class="L" style="background:var(--A)">A</span><span class="t"><i style="width:89%;background:var(--A)"></i></span><b>₹750</b></div>
+      <div class="bar"><span class="L" style="background:var(--B)">B</span><span class="t"><i style="width:77%;background:var(--B)"></i></span><b>₹650</b></div>
+      <div class="bar"><span class="L" style="background:var(--C)">C</span><span class="t"><i style="width:100%;background:var(--C)"></i></span><b>₹840</b></div>
+    </div>
+    <p class="say">It comes out of your returns, so you never see a bill. Shown as a % on fund pages: 0.75%, 0.65%, 0.84%.</p>
+  </div>
+
+  <div class="q">
+    <div class="qh"><div><h2>What if you need money early?</h2><small>Fee for selling soon after investing</small></div></div>
+    <div class="bars" style="gap:8px">
+      <div class="bar" style="grid-template-columns:18px 1fr"><span class="L" style="background:var(--A)">A</span><span style="font-size:13px;color:var(--ink)">1% if sold within <b style="font:600 13px Inter">1 year</b></span></div>
+      <div class="bar" style="grid-template-columns:18px 1fr"><span class="L" style="background:var(--B)">B</span><span style="font-size:13px;color:var(--ink)">1% if sold within <b style="font:600 13px Inter">1 year</b></span></div>
+      <div class="bar" style="grid-template-columns:18px 1fr"><span class="L" style="background:var(--C)">C</span><span style="font-size:13px;color:var(--ink)">1% if sold within <b style="font:600 13px Inter">1 month</b></span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="qh"><div><h2>How bumpy is the ride?</h2><small>SEBI risk level</small></div></div>
+    <div class="same"><span class="rm"><svg viewBox="0 0 64 34"><path d="M6 32a26 26 0 0 1 9-19.6" stroke="#4CAF7A"/><path d="M16.5 11.4A26 26 0 0 1 31 6" stroke="#C6D94A"/><path d="M33 6a26 26 0 0 1 14.5 5.4" stroke="#F2B84B"/><path d="M49 12.4A26 26 0 0 1 58 32" stroke="#E0533D"/><path d="M32 32 50 16" stroke="var(--ink)" stroke-width="2.5"/></svg></span><span><b style="color:var(--ink);font-weight:600">Very High for all three.</b> Normal for flexi-cap funds: they hold mostly shares, so values can swing a lot year to year.</span></div>
+  </div>
+
+  <div class="more"><div>More details<small>Fund size, fund age, minimum SIP, manager</small></div><svg><use href="#down"/></svg></div>
+  <p class="disc">Ventura shows these facts side by side and does not recommend a fund. Mutual fund investments are subject to market risks, read all scheme related documents carefully. Past returns do not guarantee future returns.</p>
+  <div class="foot" style="margin-top:auto;flex-direction:column;gap:6px"><p class="note" style="padding:0">You choose the fund on the next step</p><div style="display:flex;gap:10px"><button class="btn s">One-time</button><button class="btn p">Start SIP</button></div></div>
+</section>
+
+<!-- 4 Choose fund sheet -->
+<section class="scr" id="v4" style="height:844px">
+  <div data-t="sbT"></div>
+  <div class="tb"><svg><use href="#back"/></svg><h1>Compare funds</h1></div>
+  <div class="cf">
+    <div><span class="L" style="background:var(--A)">A</span><b>HDFC Flexi Cap Fund</b></div>
+    <div><span class="L" style="background:var(--B)">B</span><b>Nippon India Flexi Cap Fund</b></div>
+    <div><span class="L" style="background:var(--C)">C</span><b>ICICI Prudential Flexi Cap Fund</b></div>
+  </div>
+  <div class="q"><div class="qh"><h2>What has it earned?</h2></div><div class="bars"><div class="bar"><span class="L" style="background:var(--A)">A</span><span class="t"><i style="width:94%;background:var(--A)"></i></span><b>15.6%</b></div><div class="bar"><span class="L" style="background:var(--B)">B</span><span class="t"><i style="width:55%;background:var(--B)"></i></span><b>9.2%</b></div></div></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2>Which fund for your SIP?</h2>
+    <p class="sub">Nothing is picked for you. Your comparison stays saved.</p>
+    <div class="opt on"><span class="rad"></span><div><b>HDFC Flexi Cap Fund</b><small>15.6% a year over 3Y · ₹750 fee per ₹1 L</small></div><span class="L" style="background:var(--A);margin:0">A</span></div>
+    <div class="opt"><span class="rad"></span><div><b>Nippon India Flexi Cap Fund</b><small>9.2% a year over 3Y · ₹650 fee per ₹1 L</small></div><span class="L" style="background:var(--B);margin:0">B</span></div>
+    <div class="opt"><span class="rad"></span><div><b>ICICI Prudential Flexi Cap Fund</b><small>15.0% a year over 3Y · ₹840 fee per ₹1 L</small></div><span class="L" style="background:var(--C);margin:0">C</span></div>
+    <div class="amt"><div><label>Monthly amount</label><div>₹5,000</div></div><div><label>SIP date</label><div>5th of month</div></div></div>
+    <button class="btn p" style="width:100%">Continue to pay</button>
+    <p class="note" style="padding:10px 0 0">Pause or cancel your SIP any time from Orders</p>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('[data-t]').forEach(el=>el.replaceWith(document.getElementById(el.dataset.t).content.cloneNode(true)));
+document.getElementById((location.hash||'#v1').slice(1)).classList.add('on');
+</script>
+</body>
+</html>

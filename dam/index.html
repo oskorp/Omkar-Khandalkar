@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://omkarkhandalkar.online/dam/" />
   <meta property="og:title" content="Making media reusable without ever breaking live content" />
   <meta property="og:description" content="Media Library, digital asset management for Quantum CMS. A case study by Omkar Khandalkar." />
-  <meta property="og:image" content="https://omkarkhandalkar.online/images/dam/listing.jpg" />
+  <meta property="og:image" content="https://omkarkhandalkar.online/images/dam/v2/s1.png" />
   <meta property="og:url" content="https://omkarkhandalkar.online/dam/" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
@@ -43,6 +43,8 @@
     .brand-tile .fake-btn { margin-left:auto; padding:.5rem 1rem; border-radius:var(--br,8px); background:var(--bc,#2C54CE); color:#fff; font-size:.82rem; font-weight:600; transition:all .35s var(--ease); font-family:var(--bf,inherit); }
     .brand-tile b { display:block; color:var(--text); font-size:.92rem; font-family:var(--bf,inherit); }
     .brand-tile small { color:var(--muted); font-size:.8rem; }
+    .ba-fig { margin:1rem 0 .6rem; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#fff; aspect-ratio:1440/900; }
+    .ba-fig img { width:100%; height:100%; object-fit:contain; object-position:left top; display:block; }
   </style>
 </head>
 <body>
@@ -71,6 +73,7 @@
         <li><a href="#tokens"><span>09</span>Tokens</a></li>
         <li><a href="#team"><span>10</span>The team</a></li>
         <li><a href="#results"><span>11</span>Results</a></li>
+        <li><a href="#refresh"><span>12</span>The refresh</a></li>
         <li><a href="#learn"><span>&middot;</span>Learnings</a></li>
       </ol>
     </nav>
@@ -86,7 +89,7 @@
           <div><dt>Timeline</dt><dd>Jul&ndash;Oct 2026 &middot; 7 sprints</dd></div>
           <div><dt>Worked with</dt><dd>PO/BA, co-designer, tech lead, 5 engineers, 2 QA</dd></div>
         </dl>
-        <figure class="cover rv"><img src="/images/dam/listing.jpg" alt="Media Library listing: folder tree and filters on the left, a grid of media and folders in the middle, and a preview panel with metadata on the right" decoding="async" fetchpriority="high"></figure>
+        <figure class="cover rv"><img src="/images/dam/v2/s1.png" alt="Refreshed Media Library: one top bar with search and Add media, saved views and folders on the left, a grid of media with usage counts, and a details panel showing where the selected image is used" decoding="async" fetchpriority="high"></figure>
       </section>
 
       <section class="ch" id="minute" aria-labelledby="h-minute">
@@ -97,7 +100,7 @@
       </section>
 
       <section class="ch" id="basics" aria-labelledby="h-basics">
-        <p class="kick"><b>01</b> / 11&nbsp;&nbsp;The basics</p>
+        <p class="kick"><b>01</b> / 12&nbsp;&nbsp;The basics</p>
         <h2 class="wh" id="h-basics">A feature request that became <em>a product line.</em></h2>
         <p class="rv">Quantum is an LMS/CMS for US K-12 publishers. A media library kept coming up in sales, because competitors bundled one. Engineering chose to build it as an <strong>independent module</strong>, which turned a CMS feature into something the business could sell on its own.</p>
         <p class="rv">I was one of two designers, working with the product owner and BA. I owned the information architecture, every core flow (listing, folders, preview, edit, replace, archive, delete), the role matrix, the accessibility layer and the UX copy, and I signed off every story in design review.</p>
@@ -106,7 +109,7 @@
       </section>
 
       <section class="ch" id="problem" aria-labelledby="h-problem">
-        <p class="kick"><b>02</b> / 11&nbsp;&nbsp;The problem</p>
+        <p class="kick"><b>02</b> / 12&nbsp;&nbsp;The problem</p>
         <h2 class="wh" id="h-problem">Media lived inside content. <em>Nobody could govern it.</em></h2>
         <p class="rv">Before the library, a file belonged to whatever it was uploaded into. Three things followed from that.</p>
         <div class="stats">
@@ -136,7 +139,7 @@
       </section>
 
       <section class="ch" id="roles" aria-labelledby="h-roles">
-        <p class="kick"><b>03</b> / 11&nbsp;&nbsp;Who uses it</p>
+        <p class="kick"><b>03</b> / 12&nbsp;&nbsp;Who uses it</p>
         <h2 class="wh" id="h-roles">Four roles. If you can&rsquo;t use it, <em>you don&rsquo;t see it.</em></h2>
         <p class="rv">Publisher admins, content admins, content editors and reviewers all work in the same library. Actions a role can&rsquo;t use are <strong>hidden, not disabled</strong>: no dead-end buttons, and a simpler screen for the people who do most of the work.</p>
         <div class="demo rv" id="roleDemo">
@@ -157,7 +160,7 @@
       </section>
 
       <section class="ch" id="research" aria-labelledby="h-research">
-        <p class="kick"><b>04</b> / 11&nbsp;&nbsp;Research</p>
+        <p class="kick"><b>04</b> / 12&nbsp;&nbsp;Research</p>
         <h2 class="wh" id="h-research">Borrow the mental model authors <em>already have.</em></h2>
         <p class="rv">Authors already manage files every day. So instead of inventing a pattern, we studied the ones they use, and designed around the platform&rsquo;s limits from day one.</p>
         <div class="grid g2">
@@ -171,7 +174,7 @@
       </section>
 
       <section class="ch" id="hub" aria-labelledby="h-hub">
-        <p class="kick"><b>05</b> / 11&nbsp;&nbsp;One library</p>
+        <p class="kick"><b>05</b> / 12&nbsp;&nbsp;One library</p>
         <h2 class="wh" id="h-hub">One hub that behaves like <em>a file explorer.</em></h2>
         <p class="rv">Every other surface (preview panel, edit page, archive, delete) is a panel, modal or page that returns to the listing. The editor and learning objects open the <strong>same listing in select-only mode</strong>, so authors learn one library, not three.</p>
         <p class="rv">&ldquo;Behave like a file explorer&rdquo; became a shared rule that settled most debates before they started.</p>
@@ -179,7 +182,7 @@
       </section>
 
       <section class="ch" id="delete" aria-labelledby="h-delete">
-        <p class="kick"><b>06</b> / 11&nbsp;&nbsp;The riskiest flow</p>
+        <p class="kick"><b>06</b> / 12&nbsp;&nbsp;The riskiest flow</p>
         <h2 class="wh" id="h-delete">Media in use <em>can&rsquo;t be deleted.</em></h2>
         <p class="rv">Deleting a file that live content depends on was the one mistake we could not afford. I designed three approaches side by side in Figma and let the team choose with the trade-offs in view.</p>
         <div class="opts">
@@ -210,11 +213,11 @@
           </div>
         </div>
         <dl class="dec rv"><div><dt>Why</dt><dd>It can&rsquo;t break content, it reuses existing edit pages, and it gives a clear way to recover.</dd></div><div><dt>The trade-off</dt><dd>Retiring a widely used file takes admins more steps. Archive covers the common case: hidden from new use, untouched where it already lives.</dd></div></dl>
-        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Delete Media dialog"><img src="/images/dam/delete-dialog.jpg" alt="Delete Media dialog listing content that uses the media, with Edit links and a disabled Delete button" loading="lazy" decoding="async"></button><figcaption><b>Delete, blocked.</b> Every item using the media, with Edit and Refresh. Unused media still needs a typed passphrase.</figcaption></figure></div>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Delete Media dialog"><img src="/images/dam/v2/s4.png" alt="Delete dialog for an image used in 4 places: the 4 items with Open links, and two choices, Replace it everywhere or remove it yourself" loading="lazy" decoding="async"></button><figcaption><b>Delete, blocked, refreshed.</b> Every item using the file, each one link away. The refresh adds a second way out: replace it everywhere in one step. Hotspot and Drag-and-Drop questions are still listed apart, because their answer areas need re-authoring.</figcaption></figure></div>
       </section>
 
       <section class="ch" id="replace" aria-labelledby="h-replace">
-        <p class="kick"><b>07</b> / 11&nbsp;&nbsp;Replace</p>
+        <p class="kick"><b>07</b> / 12&nbsp;&nbsp;Replace</p>
         <h2 class="wh" id="h-replace">Replace everywhere, except <em>where geometry matters.</em></h2>
         <p class="rv">Replacing a file keeps its Media ID, so it updates everywhere it is used, after a warning that it is in use. One exception: <strong>Hotspot and Drag-and-Drop questions</strong>.</p>
         <p class="big rv">Their answer areas are drawn on the image. A new image would silently invalidate the answer key.</p>
@@ -222,10 +225,10 @@
       </section>
 
       <section class="ch" id="access" aria-labelledby="h-access">
-        <p class="kick"><b>08</b> / 11&nbsp;&nbsp;Accessibility</p>
+        <p class="kick"><b>08</b> / 12&nbsp;&nbsp;Accessibility</p>
         <h2 class="wh" id="h-access">Capture accessibility <em>once, at upload.</em></h2>
         <p class="rv">Alt text is required to publish. Values typed on the first file carry over to the rest until you switch files, and Publish validates every file at once, opening the first incomplete one. Metadata entered once travels with the media wherever it is inserted, which is exactly what publishers need to prove compliance.</p>
-        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Add New Media page"><img src="/images/dam/add-media.jpg" alt="Add New Media page: uploaded files on the left, media properties form on the right with an alt-text required error" loading="lazy" decoding="async"></button><figcaption><b>Add New Media.</b> Up to 10 files at once; properties carry over from the first file; missing alt text blocks Publish and is flagged inline.</figcaption></figure></div>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Add New Media page"><img src="/images/dam/v2/s3.png" alt="Add media page: three files with their status, a warning that one may already be in the library, and a properties form with suggested alt text" loading="lazy" decoding="async"></button><figcaption><b>Add media.</b> Up to 10 files at once, properties shared across them with one switch, and missing alt text flagged on the file itself. The refresh adds a duplicate check and a suggested alt text the author confirms.</figcaption></figure></div>
         <div class="grid g2">
           <div class="card rv"><h3>Specified as its own layer in Figma</h3><ul><li>OneDrive grid keyboard model: arrows move, Tab reaches the checkbox, Space selects</li><li>Folder tree as a real tree view, with expand and open as separate targets</li><li>Live regions announce upload, processing, archive and delete results</li><li>Every overlay closes with a Close button and Escape</li></ul></div>
           <div class="card rv"><h3>Five breakpoints, one rule</h3><p>Desktop first, from 1920&nbsp;px down to 320&nbsp;px. The left panel goes from always open, to a push drawer, to an overlay, to full screen. Column count follows the <strong>grid&rsquo;s own width</strong>, not the viewport, so opening the drawer re-flows cards instead of squeezing them.</p></div>
@@ -233,7 +236,7 @@
       </section>
 
       <section class="ch" id="tokens" aria-labelledby="h-tokens">
-        <p class="kick"><b>09</b> / 11&nbsp;&nbsp;Tokens</p>
+        <p class="kick"><b>09</b> / 12&nbsp;&nbsp;Tokens</p>
         <h2 class="wh" id="h-tokens">Every visual value is <em>a token.</em></h2>
         <p class="rv">Built on Quantum&rsquo;s Material 3 based tokens: primary #2C54CE, Noto Sans 12&ndash;20&nbsp;px, 8&nbsp;px card radius, a 4/8&nbsp;px spacing scale. The white-label edition re-brands by <strong>swapping values, not redesigning screens</strong>.</p>
         <div class="demo rv" id="tokDemo">
@@ -250,14 +253,14 @@
       </section>
 
       <section class="ch" id="team" aria-labelledby="h-team">
-        <p class="kick"><b>10</b> / 11&nbsp;&nbsp;The team</p>
+        <p class="kick"><b>10</b> / 12&nbsp;&nbsp;The team</p>
         <h2 class="wh" id="h-team">433 review comments, turned into <em>six rules.</em></h2>
         <p class="rv">Every story got a mock walkthrough with QA, BA and engineering before build. Instead of fixing comments one by one, I grouped them into themes and fixed each theme once, as a rule for every later story.</p>
         <div class="tw rv"><table><thead><tr><th scope="col">Theme</th><th scope="col">Typical feedback</th><th scope="col">The rule that fixed it</th></tr></thead><tbody><tr><td>Terminology</td><td>Asset, media, image and file used for one thing</td><td>One word, Media, everywhere</td></tr><tr><td>Missing states</td><td>No drop-zone hover, loader, empty archive or limit error</td><td>Every story ships default, hover, focus, selected, loading, empty, error and API-failure states</td></tr><tr><td>Destructive actions</td><td>No confirm on Cancel, no retry on failed upload</td><td>Discard Changes prompt, Retry on failed entries, and the three-approach deletion study</td></tr><tr><td>Copy</td><td>Vague limits; file-type errors without the allowed types</td><td>Errors name the allowed types and sizes</td></tr><tr><td>Responsive</td><td>Wrong column counts at 1775 and 1366&nbsp;px</td><td>Columns tied to grid width, and a 1920 case added</td></tr><tr><td>Accessibility</td><td>Nested interactive cards, no close on overlays, unclear tab order</td><td>Close on every overlay, the OneDrive grid model, screen-reader hints</td></tr></tbody></table></div>
       </section>
 
       <section class="ch" id="results" aria-labelledby="h-results">
-        <p class="kick"><b>11</b> / 11&nbsp;&nbsp;The results</p>
+        <p class="kick"><b>11</b> / 12&nbsp;&nbsp;The results</p>
         <h2 class="wh" id="h-results">Shipped in one quarter, with <em>a plan to prove it.</em></h2>
         <div class="stats">
           <div class="stat rv"><div class="num">36<small>/ 36</small></div><p class="lbl">stories closed and design-reviewed</p><p class="sub">Across 7 sprints, July to October 2026.</p></div>
@@ -266,6 +269,25 @@
         </div>
         <div class="tw rv"><table><caption>Measurement plan</caption><thead><tr><th scope="col">Area</th><th scope="col">Metric</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Adoption</td><td>Weekly active authors using the library</td><td>70% of active authors</td></tr><tr><td>Findability</td><td>Median search-to-insert time</td><td>Under 30&nbsp;s</td></tr><tr><td>Quality</td><td>New images with alt text &middot; videos with captions</td><td>100% &middot; 80%</td></tr><tr><td>Safety</td><td>Content broken by replace or delete</td><td>Zero</td></tr><tr><td>Experience</td><td>SUS after 30 days &middot; first-time task success</td><td>75 &middot; 90%</td></tr></tbody></table></div>
         <p class="note rv">The module closed in October 2026, so usage numbers are targets with a measurement plan, not results yet.</p>
+      </section>
+
+      <section class="ch" id="refresh" aria-labelledby="h-refresh">
+        <p class="kick"><b>12</b> / 12&nbsp;&nbsp;The refresh</p>
+        <h2 class="wh" id="h-refresh">Same library, <em>half the chrome.</em></h2>
+        <p class="rv">After launch I went back to the screens with one question: what does an author look at that isn&rsquo;t their media? The answer was two stacked bars, a page header and a lot of blue. I kept the layout people had learned, and took the rest out.</p>
+        <div class="demo rv" id="baDemo">
+          <p class="demo-k">Compare &middot; shipped and refreshed</p>
+          <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="false" data-v="old">Shipped, Oct 2026</button><button type="button" aria-pressed="true" data-v="new">Refreshed</button></div>
+          <figure class="ba-fig"><img id="baImg" src="/images/dam/v2/s1.png" alt="Refreshed Media Library listing" loading="lazy" decoding="async"></figure>
+          <p class="status-msg" id="baMsg" role="status">One top bar, green on white, Poppins. Usage shows on every card.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card rv"><h3>What changed visually</h3><ul><li><strong>Two navbars became one.</strong> Product menu, search, Add media and the account share a single 64&nbsp;px bar. The page title moved into the content, next to the folder it names.</li><li><strong>Green accent on white.</strong> Colour is kept for actions and states, so a green button is always the next step.</li><li><strong>Poppins</strong> in three weights, for a calmer, rounder read at 13&nbsp;px.</li></ul></div>
+          <div class="card rv"><h3>What I added</h3><ul><li><strong>Saved views:</strong> Not used anywhere, Expiring soon, Missing alt text. The clean-up jobs admins asked for, one click away.</li><li><strong>&ldquo;Used in&rdquo; on every card</strong>, so risk is visible before anyone opens a menu.</li><li><strong>Bulk actions</strong> in a floating bar: move, tag, download, archive.</li><li><strong>Replace everywhere</strong> from the delete dialog, and a 30-day restore window in Archive.</li><li><strong>Duplicate check and suggested alt text</strong> at upload. The author always confirms the text.</li></ul></div>
+        </div>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: table view with bulk actions"><img src="/images/dam/v2/s2.png" alt="Table view of the Not used anywhere view with three files selected and a floating bar to move, tag, download or archive them" loading="lazy" decoding="async"></button><figcaption><b>Not used anywhere.</b> 128 files nothing points to. Select, archive, done: nothing can break.</figcaption></figure></div>
+        <dl class="dec rv"><div><dt>Why</dt><dd>Authors spend their day in this screen. Every pixel of chrome is a pixel not showing their media.</dd></div><div><dt>The trade-off</dt><dd>Suggested alt text saves time but can be wrong. It is always shown as a suggestion, never published without the author seeing it.</dd></div></dl>
+        <p class="note rv">This refresh is a concept I designed after launch. It has not shipped yet.</p>
       </section>
 
       <section class="ch" id="learn" aria-labelledby="h-learn">
@@ -298,6 +320,10 @@
 
   <script src="/case-studies/case.js"></script>
   <script>
+    (function(){ var d=document.getElementById('baDemo'); if(!d) return; var img=document.getElementById('baImg'), msg=document.getElementById('baMsg');
+      var V={old:['/images/dam/listing.jpg','Shipped Media Library listing','Two bars on top, a page header, and blue on everything clickable.'],new:['/images/dam/v2/s1.png','Refreshed Media Library listing','One top bar, green on white, Poppins. Usage shows on every card.']};
+      d.querySelectorAll('[data-v]').forEach(function(b){ b.addEventListener('click',function(){ d.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); var v=V[b.dataset.v]; img.src=v[0]; img.alt=v[1]; msg.textContent=v[2]; }); });
+    })();
     (function () {
       /* Dot illustrations for the problem stats */
       document.querySelectorAll('.stat[data-dots]').forEach(function (s) {
