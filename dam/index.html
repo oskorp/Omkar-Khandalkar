@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://omkarkhandalkar.online/dam/" />
   <meta property="og:title" content="Making media reusable without ever breaking live content" />
   <meta property="og:description" content="Media Library, digital asset management for Quantum CMS. A case study by Omkar Khandalkar." />
-  <meta property="og:image" content="https://omkarkhandalkar.online/images/dam/v2/s1.png" />
+  <meta property="og:image" content="https://omkarkhandalkar.online/images/dam/v2/cover.jpg" />
   <meta property="og:url" content="https://omkarkhandalkar.online/dam/" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
@@ -31,7 +31,10 @@
     .uses li { display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.6rem .8rem; border:1px solid var(--border); border-radius:10px; font-size:.88rem; color:var(--text); transition:opacity .35s var(--ease), transform .35s var(--ease); }
     .uses li.gone { opacity:0; transform:translateX(12px); }
     .uses li span small { display:block; color:var(--muted); font-size:.76rem; }
-    .linkbtn { border:0; background:none; color:var(--accent); font:600 .82rem 'Inter',system-ui,sans-serif; cursor:pointer; padding:.2rem .3rem; text-decoration:underline; text-underline-offset:3px; }
+    .linkbtn { border:0; background:none; color:var(--accent); font:600 .82rem 'Inter',system-ui,sans-serif; cursor:pointer; min-height:36px; padding:0 .9rem; border:1px solid var(--borderS); border-radius:100px; white-space:nowrap; flex:none; }
+    .linkbtn:hover { border-color:var(--accent); }
+    .del-row { display:flex; gap:.7rem; flex-wrap:wrap; }
+    .del-row .btn { flex:1 1 0; }
     .used-count { font-size:.82rem; color:var(--muted); margin:0; }
     .used-count b { color:var(--text); }
     .status-msg { min-height:1.4em; font-size:.85rem; margin-top:.8rem; color:var(--accent); }
@@ -89,7 +92,7 @@
           <div><dt>Timeline</dt><dd>Jul&ndash;Oct 2026 &middot; 7 sprints</dd></div>
           <div><dt>Worked with</dt><dd>PO/BA, co-designer, tech lead, 5 engineers, 2 QA</dd></div>
         </dl>
-        <figure class="cover rv"><img src="/images/dam/v2/s1.png" alt="Refreshed Media Library: one top bar with search and Add media, saved views and folders on the left, a grid of media with usage counts, and a details panel showing where the selected image is used" decoding="async" fetchpriority="high"></figure>
+        <figure class="cover rv"><img src="/images/dam/v2/cover.jpg" alt="Laptop showing the refreshed Media Library: one top bar, saved views and folders on the left, a media grid with usage counts, and a details panel" width="1600" height="1000" decoding="async" fetchpriority="high"></figure>
       </section>
 
       <section class="ch" id="minute" aria-labelledby="h-minute">
@@ -206,8 +209,7 @@
                 <li><span>Lesson: Plate tectonics<small>Learning object</small></span><button type="button" class="linkbtn">Edit &amp; remove</button></li>
                 <li><span>Teacher guide<small>Chapter 4</small></span><button type="button" class="linkbtn">Edit &amp; remove</button></li>
               </ul>
-              <button type="button" class="btn btn-danger" id="delBtn" disabled>Delete media</button>
-              <button type="button" class="btn btn-outline" id="delReset" hidden>Reset</button>
+              <div class="del-row"><button type="button" class="btn btn-danger" id="delBtn" disabled>Delete media</button><button type="button" class="btn btn-outline" id="delReset" hidden>Reset</button></div>
               <p class="status-msg" id="delMsg" role="status"></p>
             </div>
           </div>
@@ -283,7 +285,7 @@
         </div>
         <div class="grid g2">
           <div class="card rv"><h3>What changed visually</h3><ul><li><strong>Two navbars became one.</strong> Product menu, search, Add media and the account share a single 64&nbsp;px bar. The page title moved into the content, next to the folder it names.</li><li><strong>Green accent on white.</strong> Colour is kept for actions and states, so a green button is always the next step.</li><li><strong>Poppins</strong> in three weights, for a calmer, rounder read at 13&nbsp;px.</li></ul></div>
-          <div class="card rv"><h3>What I added</h3><ul><li><strong>Saved views:</strong> Not used anywhere, Expiring soon, Missing alt text. The clean-up jobs admins asked for, one click away.</li><li><strong>&ldquo;Used in&rdquo; on every card</strong>, so risk is visible before anyone opens a menu.</li><li><strong>Bulk actions</strong> in a floating bar: move, tag, download, archive.</li><li><strong>Replace everywhere</strong> from the delete dialog, and a 30-day restore window in Archive.</li><li><strong>Duplicate check and suggested alt text</strong> at upload. The author always confirms the text.</li></ul></div>
+          <div class="card rv"><h3>What I added</h3><ul><li><strong>Saved views:</strong> Not used anywhere, Expiring soon, Missing alt text. Routine clean-up, one click away.</li><li><strong>&ldquo;Used in&rdquo; on every card</strong>, so risk is visible before anyone opens a menu.</li><li><strong>Bulk actions</strong> in a floating bar: move, tag, download, archive.</li><li><strong>Replace everywhere</strong> from the delete dialog, and a 30-day restore window in Archive.</li><li><strong>Duplicate check and suggested alt text</strong> at upload. The author always confirms the text.</li></ul></div>
         </div>
         <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: table view with bulk actions"><img src="/images/dam/v2/s2.png" alt="Table view of the Not used anywhere view with three files selected and a floating bar to move, tag, download or archive them" loading="lazy" decoding="async"></button><figcaption><b>Not used anywhere.</b> 128 files nothing points to. Select, archive, done: nothing can break.</figcaption></figure></div>
         <dl class="dec rv"><div><dt>Why</dt><dd>Authors spend their day in this screen. Every pixel of chrome is a pixel not showing their media.</dd></div><div><dt>The trade-off</dt><dd>Suggested alt text saves time but can be wrong. It is always shown as a suggestion, never published without the author seeing it.</dd></div></dl>

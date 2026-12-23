@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://omkarkhandalkar.online/ventura/" />
   <meta property="og:title" content="Three funds. One clear decision." />
   <meta property="og:description" content="Designing mutual fund comparison for the Ventura app. An interactive case study by Omkar Khandalkar." />
-  <meta property="og:image" content="https://omkarkhandalkar.online/images/ventura/cover.jpg" />
+  <meta property="og:image" content="https://omkarkhandalkar.online/images/ventura/v2-cover.jpg" />
   <meta property="og:url" content="https://omkarkhandalkar.online/ventura/" />
   <meta name="theme-color" content="#191442" />
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
@@ -34,6 +34,7 @@
       <p class="rail-kicker">Case study</p>
       <p class="rail-title">Ventura, fund comparison</p>
       <ol>
+        <li><a href="#brief"><span>&middot;</span>The brief</a></li>
         <li><a href="#minute"><span>&middot;</span>In a minute</a></li>
         <li><a href="#scene"><span>01</span>The scene</a></li>
         <li><a href="#trap"><span>02</span>The 1-year trap</a></li>
@@ -65,7 +66,20 @@
         </dl>
         <p class="nda"><b>Concept.</b>&nbsp;Ventura is an Indian app for stocks and mutual funds. For a hiring task, I designed a way to compare funds in it. It hasn&rsquo;t shipped.</p>
         <div class="hero-cta"><a class="btn btn-primary" href="/ventura/prototype/" target="_blank" rel="noopener">Try the prototype &#8599;</a></div>
-        <div class="tw rv brief"><table><caption>The brief, and where each part is answered</caption><thead><tr><th scope="col">Ventura asked</th><th scope="col">My answer, in one line</th><th scope="col">Read</th></tr></thead><tbody>
+        <figure class="cover rv"><img src="/images/ventura/v2-cover.jpg" alt="Laptop showing the Ventura compare prototype, with a phone in front showing the simplified compare screen" width="1600" height="1000" decoding="async" fetchpriority="high"></figure>
+      </section>
+
+      <section class="ch" id="brief" aria-labelledby="h-brief">
+        <p class="kick">The brief</p>
+        <h2 class="wh" id="h-brief">What Ventura asked, <em>and what I made.</em></h2>
+        <p class="rv">Two linked parts. <strong>Part A:</strong> help people compare up to three mutual funds and choose for themselves. <strong>Part B:</strong> tell existing users the feature exists, without another pop-up.</p>
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="band b1"></div><div class="band b2"></div><div class="band b3"></div>
+          <div class="fc f0"><i></i><b>HDFC</b><span>15.6%</span><span>0.75%</span><span>13 yrs</span></div>
+          <div class="fc f1"><i></i><b>Nippon</b><span>9.2%</span><span>0.65%</span><span>5 yrs</span></div>
+          <div class="fc f2"><i></i><b>ICICI Pru</b><span>15.0%</span><span>0.84%</span><span>5 yrs</span></div>
+        </div>
+        <div class="tw rv brief"><table><caption>Each part, and where I answer it</caption><thead><tr><th scope="col">Ventura asked</th><th scope="col">My answer, in one line</th><th scope="col">Read</th></tr></thead><tbody>
           <tr><td>Map the journey</td><td>Fund page &rarr; add up to 3 &rarr; compare &rarr; pick &rarr; Ventura&rsquo;s own SIP screen</td><td><a href="#follow">06</a></td></tr>
           <tr><td>Decide what matters</td><td>4 questions up front, the other numbers one tap away, fees in rupees</td><td><a href="#matters">04</a></td></tr>
           <tr><td>Design the comparison screen</td><td>One question per card, the same A&nbsp;B&nbsp;C order on every row</td><td><a href="#simple">08</a></td></tr>
@@ -74,13 +88,6 @@
           <tr><td>Edge cases</td><td>2 funds work, long names trim, missing data says why</td><td><a href="#edge">10</a></td></tr>
           <tr><td>Part B: announce it</td><td>No pop-up. A quiet card on the 3rd flexi-cap fund she opens</td><td><a href="#tell">11</a></td></tr>
         </tbody></table></div>
-
-        <div class="stage" id="stage" aria-hidden="true">
-          <div class="band b1"></div><div class="band b2"></div><div class="band b3"></div>
-          <div class="fc f0"><i></i><b>HDFC</b><span>15.6%</span><span>0.75%</span><span>13 yrs</span></div>
-          <div class="fc f1"><i></i><b>Nippon</b><span>9.2%</span><span>0.65%</span><span>5 yrs</span></div>
-          <div class="fc f2"><i></i><b>ICICI Pru</b><span>15.0%</span><span>0.84%</span><span>5 yrs</span></div>
-        </div>
       </section>
 
       <section class="ch" id="minute" aria-labelledby="h-minute">
@@ -218,25 +225,33 @@
         <p class="kick"><b>08</b> / 13&nbsp;&nbsp;Simpler, again</p>
         <h2 class="wh" id="h-simple">A second pass, <em>with less to read.</em></h2>
         <p class="rv">The first version worked, but it asked a lot: a chart, a table of nine rows and a row of tabs, all on one screen. So I asked what Riya is really trying to find out, and found four questions. Each one got a card, and nothing else.</p>
-        <div class="vt-phones">
-          <figure class="vt-ph rv"><img src="/images/ventura/v2-1.png" alt="Fund page for Nippon India Flexi Cap, with a small card saying this is the 3rd flexi-cap fund viewed today and a Compare link" loading="lazy" decoding="async" width="390" height="844"><figcaption><b>1 &middot; The nudge</b>Only on the 3rd flexi-cap fund she opens. One line, one link, a close button. This is Part B.</figcaption></figure>
-          <figure class="vt-ph rv"><img src="/images/ventura/v2-2.png" alt="Add a fund screen listing flexi-cap funds, two already added as A and B, and a dark tray saying 2 of 3 added with a Compare button" loading="lazy" decoding="async" width="390" height="844"><figcaption><b>2 &middot; Add</b>Flexi-cap only, funds she viewed today first. The tray says two is already enough.</figcaption></figure>
-          <figure class="vt-ph rv"><img src="/images/ventura/v2-4.png" alt="Bottom sheet asking which fund for your SIP, with the three funds as options and amount and date fields" loading="lazy" decoding="async" width="390" height="844"><figcaption><b>4 &middot; Choose</b>One Start SIP button, then she picks. No column gets an Invest button of its own.</figcaption></figure>
+        <div class="vt-row rv">
+          <figure class="shot vt-ph"><button type="button" data-zoom aria-label="Enlarge: screen 1"><img src="/images/ventura/v2-1.png" alt="Fund page for Nippon India Flexi Cap, with a small card saying you viewed 3 flexi-cap funds and a Compare all 3 button" loading="lazy" decoding="async" width="390" height="844"></button><figcaption><b>1 &middot; The nudge</b>Only on the third flexi-cap fund she opens. One line, one button, easy to close.</figcaption></figure>
+          <figure class="shot vt-ph"><button type="button" data-zoom aria-label="Enlarge: screen 2"><img src="/images/ventura/v2-2.png" alt="Add a fund screen listing flexi-cap funds, two already added as A and B, and a tray saying 2 of 3 added with a Compare button" loading="lazy" decoding="async" width="390" height="844"></button><figcaption><b>2 &middot; Add</b>Flexi-cap only, today&rsquo;s funds first. The tray says two is already enough.</figcaption></figure>
         </div>
-        <div class="vt-long rv">
-          <figure class="vt-ph"><img src="/images/ventura/v2-3.png" alt="Compare screen with four cards: what has it earned, what does it cost you, what if you need money early, and how bumpy is the ride" loading="lazy" decoding="async" width="390" height="1290"></figure>
+        <div class="vt-row rv">
+          <figure class="shot vt-ph"><button type="button" data-zoom aria-label="Enlarge: screen 3"><img src="/images/ventura/v2-3.png" alt="Compare screen with four cards: what has it earned, what does it cost you, what if you need money early, and how bumpy is the ride" loading="lazy" decoding="async" width="390" height="1290"></button></figure>
           <div>
             <p class="demo-k">3 &middot; Compare</p>
             <h3>Four questions, in her words</h3>
             <ol class="vt-q">
-              <li><b>What has it earned?</b>Average yearly return, 3 years first. One line turns it into rupees: what &#8377;5,000 a month would have become.</li>
-              <li><b>What does it cost you?</b>Expense ratio shown as &#8377;650 to &#8377;840 a year on &#8377;1 lakh. The percentage stays, in small print.</li>
-              <li><b>What if you need money early?</b>Exit load in a sentence, not a code like &ldquo;1% &lt; 1 yr&rdquo;.</li>
+              <li><b>What has it earned?</b>Yearly return, 3 years first, then the same thing in rupees.</li>
+              <li><b>What does it cost you?</b>&#8377;650 to &#8377;840 a year on &#8377;1 lakh, not just a percentage.</li>
+              <li><b>What if you need money early?</b>The exit fee, in a sentence.</li>
               <li><b>How bumpy is the ride?</b>The SEBI risk level, said once, because all three share it.</li>
             </ol>
-            <dl class="dec"><div><dt>What I cut</dt><dd>The chart, the table and the tabs. Fund size, age and minimum SIP moved under &ldquo;More details&rdquo;.</dd></div><div><dt>The trade-off</dt><dd>Fewer numbers at a glance. People who want everything need one tap. Bars make the gap easy to see, so they share one scale and start at zero.</dd></div></dl>
           </div>
         </div>
+        <div class="vt-row rv">
+          <figure class="shot vt-ph"><button type="button" data-zoom aria-label="Enlarge: screen 4"><img src="/images/ventura/v2-4.png" alt="Bottom sheet asking which fund for your SIP, with three funds, none selected, and amount and date fields" loading="lazy" decoding="async" width="390" height="844"></button></figure>
+          <div>
+            <p class="demo-k">4 &middot; Choose</p>
+            <h3>She picks, not the app</h3>
+            <p>One Start SIP button leads here. All three options start empty, and the button stays off until she chooses.</p>
+            <dl class="dec vt-dec"><div><dt>What I cut</dt><dd>The chart, the table and the tabs. Fund size, age and minimum SIP moved under &ldquo;More details&rdquo;.</dd></div><div><dt>The trade-off</dt><dd>Fewer numbers at a glance. People who want everything need one more tap.</dd></div></dl>
+          </div>
+        </div>
+        <p class="note rv">These four screens are a design pass on top of the prototype. The clickable prototype still shows the first version.</p>
       </section>
 
       <section class="ch" id="trade" aria-labelledby="h-trade">
@@ -334,7 +349,7 @@
         <p class="kick" id="h-more">More case studies</p>
         <div class="more-grid">
           <a href="/clio/"><img src="/images/optimized-webp/Clio_cover.webp" alt="" loading="lazy" decoding="async"><div class="mb"><small>Clio, AI investing co-pilot</small><h3>Turning portfolio data into next steps investors confirm</h3></div></a>
-          <a href="/dam/"><img src="/images/dam/v2/s1.png" alt="" loading="lazy" decoding="async"><div class="mb"><small>Media Library (DAM)</small><h3>Making media reusable without ever breaking live content</h3></div></a>
+          <a href="/dam/"><img src="/images/dam/v2/cover.jpg" alt="" loading="lazy" decoding="async"><div class="mb"><small>Media Library (DAM)</small><h3>Making media reusable without ever breaking live content</h3></div></a>
         </div>
       </section>
 

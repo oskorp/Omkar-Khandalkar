@@ -92,7 +92,8 @@ button{font:inherit;color:inherit;border:0;background:none}
 .tbl th{font:500 11.5px Poppins;color:var(--t3);text-align:left;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
 .tbl td{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--t2);white-space:nowrap}
 .tbl tr.sel td{background:var(--g50)}
-.tbl td.n{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:500}
+.tbl td.n{color:var(--ink);font-weight:500}
+.tbl td.n .mini{display:inline-grid;vertical-align:middle;margin-right:12px}
 .mini{width:44px;height:32px;border-radius:6px;background-repeat:no-repeat;background-color:#F2F4F7;flex:none;display:grid;place-items:center;font:600 9px Poppins;color:#fff}
 .box1{display:inline-block;vertical-align:middle;width:18px;height:18px;border-radius:5px;border:1.5px solid #D0D5DD;flex:none}
 tr.sel .box1,.box1.on{background:var(--g);border-color:var(--g)}
@@ -238,7 +239,7 @@ tr.sel .box1,.box1.on{background:var(--g);border-color:var(--g)}
       <div class="crumb">All folders<svg><use href="#right"/></svg>Physics<svg><use href="#right"/></svg><b>Force and Motion</b></div>
       <div class="head"><h1>Force and Motion</h1><p>2 folders, 10 files</p>
         <div class="act"><button class="btn s sm"><svg><use href="#folder"/></svg>New folder</button><div class="seg"><i class="on"><svg><use href="#gridi"/></svg></i><i><svg><use href="#list"/></svg></i></div></div></div>
-      <div class="chips"><span class="chip">Type: <b>Image, Video</b><svg><use href="#x"/></svg></span><span class="chip">Subject: <b>Life Sciences</b><svg><use href="#x"/></svg></span><span class="chip add"><svg><use href="#plus"/></svg>Add filter</span><span class="chip clr">Clear all</span><span style="margin-left:auto;color:var(--t3);font-size:12.5px;display:flex;gap:6px;align-items:center">Sort: <b style="color:var(--ink);font-weight:500">Last edited</b><svg><use href="#down"/></svg></span></div>
+      <div class="chips"><span class="chip">Status: <b>Published</b><svg><use href="#x"/></svg></span><span class="chip">Grade: <b>6, 7, 8</b><svg><use href="#x"/></svg></span><span class="chip add"><svg><use href="#plus"/></svg>Add filter</span><span class="chip clr">Clear all</span><span style="margin-left:auto;color:var(--t3);font-size:12.5px;display:flex;gap:6px;align-items:center">Sort: <b style="color:var(--ink);font-weight:500">Last edited</b><svg><use href="#down"/></svg></span></div>
       <div class="grid">
         <div class="card"><div class="th"><div class="folder"></div></div><div class="cardb"><b>Newton's Laws</b><small>Folder · 12 items</small></div></div>
         <div class="card"><div class="th"><div class="folder"></div></div><div class="cardb"><b>Work and Energy</b><small>Folder · 7 items</small></div></div>
@@ -284,8 +285,11 @@ tr.sel .box1,.box1.on{background:var(--g);border-color:var(--g)}
         <tr><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="rain"></span>Rainforest old.jpeg</td><td>Image</td><td>0</td><td>Life Sciences</td><td>2.2 MB</td><td>30 Nov 2024</td><td><span class="pill ok">Published</span></td></tr>
         <tr><td><span class="box1"></span></td><td class="n"><span class="mini" style="background:#6941C6">MP4</span>Mitosis draft.mp4</td><td>Video</td><td>0</td><td>Life Sciences</td><td>48 MB</td><td>21 Oct 2024</td><td><span class="pill ok">Published</span></td></tr>
         <tr><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="snow"></span>Glacier v2.png</td><td>Image</td><td>0</td><td>Earth and Space</td><td>3.4 MB</td><td>04 Sep 2024</td><td><span class="pill ok">Published</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="nebula"></span>Star Nursery.png</td><td>Image</td><td>0</td><td>Earth and Space</td><td>3.8 MB</td><td>22 Aug 2024</td><td><span class="pill ok">Published</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" style="background:#B42318">PDF</span>Lab Safety 2023.pdf</td><td>PDF</td><td>0</td><td>Life Sciences</td><td>1.1 MB</td><td>11 Jul 2024</td><td><span class="pill ok">Published</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="ocean"></span>Coral draft.png</td><td>Image</td><td>0</td><td>Life Sciences</td><td>2.6 MB</td><td>03 Jun 2024</td><td><span class="pill ok">Published</span></td></tr>
       </table></div>
-      <div class="pager"><span>Showing 1–7 of 128</span><span>Unused files can be archived safely: nothing breaks</span></div>
+      <div class="pager"><span>Showing 1–10 of 128</span><span>Unused files can be archived safely: nothing breaks</span></div>
     </main>
   </div>
   <div class="bar"><b>3 selected</b><button><svg><use href="#move"/></svg>Move</button><button><svg><use href="#tagi"/></svg>Edit tags</button><button><svg><use href="#dl"/></svg>Download</button><i></i><button class="hl"><svg><use href="#arch"/></svg>Archive 3</button><button><svg><use href="#x"/></svg></button></div>
@@ -294,7 +298,7 @@ tr.sel .box1,.box1.on{background:var(--g);border-color:var(--g)}
 <!-- 3. Add media -->
 <section class="scr" id="s3">
   <header class="flow"><span class="ic" style="border:1px solid var(--line)"><svg><use href="#back"/></svg></span><h1>Add media</h1><span class="st">to <b style="color:var(--ink);font-weight:500">Life Sciences / Biology</b></span>
-    <div class="act"><small>Draft saved just now</small><button class="btn s">Cancel</button><button class="btn p">Publish 2 files</button></div></header>
+    <div class="act"><small>Draft saved just now</small><button class="btn s">Cancel</button><button class="btn p">Publish 1 ready file</button></div></header>
   <div class="body">
     <aside class="files">
       <h5>Files <span>3 of 10</span></h5>
@@ -317,7 +321,8 @@ tr.sel .box1,.box1.on{background:var(--g);border-color:var(--g)}
         <div class="ai"><svg><use href="#star"/></svg><p><b>Suggested from the image</b>We drafted the alt text above. Check it says what a student needs to know, then edit if needed.</p><button class="btn s sm">Undo</button></div>
       </div>
       <div class="acc">Standards and skills <span>2 added<svg style="vertical-align:-3px;margin-left:6px"><use href="#down"/></svg></span></div>
-      <div class="acc">Licence, author and expiry <span>Optional<svg style="vertical-align:-3px;margin-left:6px"><use href="#down"/></svg></span></div>
+      <div class="acc">Licence, author and expiry <span>Optional<svg style="vertical-align:-3px;margin-left:6px;transform:rotate(180deg)"><use href="#down"/></svg></span></div>
+      <div class="fg" style="grid-template-columns:1fr 1fr 1fr"><div class="fl"><label>Licence</label><div class="in">Owned by us<svg style="margin-left:auto;color:var(--t3)"><use href="#down"/></svg></div></div><div class="fl"><label>Author</label><div class="in">Robert Davis</div></div><div class="fl"><label>Expires on</label><div class="in" style="color:var(--t3)">No expiry</div></div></div>
     </main>
   </div>
 </section>

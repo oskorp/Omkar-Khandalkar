@@ -31,7 +31,8 @@ h2{font:600 15px Sora,Inter;color:var(--ink)}
 .pills{display:flex;gap:8px;padding:12px 18px 0}
 .pills span{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--st);color:var(--t2)}
 .pills span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.nudge{margin:18px 18px 0;border-radius:16px;background:var(--mist);padding:14px 14px 14px 16px;display:flex;gap:12px;align-items:center}
+.nudge{margin:18px 18px 0;border-radius:16px;background:var(--mist);padding:14px;display:grid;grid-template-columns:54px 1fr 16px;gap:12px;align-items:center}
+.nudge .btn{grid-column:1/-1;height:42px;font-size:13.5px}
 .stack{position:relative;width:54px;height:44px;flex:none}
 .stack i{position:absolute;width:30px;height:38px;border-radius:7px;border:2px solid #fff;top:3px}
 .stack i:nth-child(1){left:0;background:var(--A);transform:rotate(-8deg)}
@@ -47,7 +48,7 @@ h2{font:600 15px Sora,Inter;color:var(--ink)}
 .facts span{color:var(--t2)}
 .facts b{font-weight:600;color:var(--ink)}
 .foot{margin-top:auto;padding:12px 18px 26px;display:flex;gap:10px;border-top:1px solid var(--st);background:#fff}
-.btn{height:48px;border-radius:12px;font:600 14.5px Inter;display:flex;align-items:center;justify-content:center;gap:8px;flex:1;border:0}
+.btn{flex:1 1 0;min-width:0;white-space:nowrap;height:48px;border-radius:12px;font:600 14.5px Inter;display:flex;align-items:center;justify-content:center;gap:8px;border:0}
 .btn.p{background:var(--ink);color:#fff}
 .btn.s{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.off{background:var(--st);color:var(--t3)}
@@ -141,7 +142,7 @@ h2{font:600 15px Sora,Inter;color:var(--ink)}
   <div class="ret"><b>9.2%</b><span>a year, over 3 years</span></div>
   <div class="chart"><svg viewBox="0 0 354 120" preserveAspectRatio="none"><path d="M0 100 L30 92 L60 96 L90 80 L120 84 L150 70 L180 76 L210 60 L240 66 L270 50 L300 56 L330 40 L354 44"/></svg></div>
   <div class="pills"><span>1Y</span><span class="on">3Y</span><span>5Y</span><span>All</span></div>
-  <div class="nudge"><div class="stack"><i></i><i></i><i></i></div><p><b>3rd flexi-cap fund today</b>See all three on one screen.</p><span class="go">Compare<svg style="width:16px;height:16px"><use href="#r"/></svg></span><svg class="x" style="width:16px;height:16px"><use href="#x"/></svg></div>
+  <div class="nudge"><div class="stack"><i></i><i></i><i></i></div><p><b>You viewed 3 flexi-cap funds</b>See them side by side.</p><svg class="x" style="width:16px;height:16px"><use href="#x"/></svg><button class="btn s">Compare all 3</button></div>
   <div class="facts"><div><span>Expense ratio</span><b>0.65% a year</b></div><div><span>Exit load</span><b>1% if sold within 1 year</b></div><div><span>Minimum SIP</span><b>₹100</b></div><div><span>Risk</span><b>Very High</b></div></div>
   <div class="foot" style="margin-top:auto"><button class="btn s">+ Compare</button><button class="btn p">Start SIP</button></div>
 </section>
@@ -156,8 +157,8 @@ h2{font:600 15px Sora,Inter;color:var(--ink)}
   <div class="row"><span class="lg" style="background:#fff;border:1px solid var(--st);color:#004C8F">H</span><div><b>HDFC Flexi Cap Fund</b><small>Viewed today</small></div><div class="v"><b>15.6%</b><small style="display:block">3Y a year</small></div><span class="add in" style="background:var(--A)">A</span></div>
   <div class="row"><span class="lg" style="background:#D7282F">NI</span><div><b>Nippon India Flexi Cap Fund</b><small>Viewed today</small></div><div class="v"><b>9.2%</b><small style="display:block">3Y a year</small></div><span class="add in" style="background:var(--B)">B</span></div>
   <div class="row"><span class="lg" style="background:#fff;border:1px solid var(--st);color:#AE282E">i</span><div><b>ICICI Prudential Flexi Cap Fund</b><small>Viewed today</small></div><div class="v"><b>15.0%</b><small style="display:block">3Y a year</small></div><span class="add"><svg style="width:16px;height:16px"><use href="#plus"/></svg></span></div>
-  <div class="row"><span class="lg" style="background:#2F6B4F">PP</span><div><b>Parag Parikh Flexi Cap Fund</b><small>Flexi Cap</small></div><div class="v"><b>17.1%</b><small style="display:block">3Y a year</small></div><span class="add"><svg style="width:16px;height:16px"><use href="#plus"/></svg></span></div>
-  <div class="row"><span class="lg" style="background:#6B4F9C">ML</span><div><b>Meridian Long Term Opportunities Flexi Cap Fund</b><small>New fund · under 3 years</small></div><div class="v"><b>–</b><small style="display:block">3Y a year</small></div><span class="add"><svg style="width:16px;height:16px"><use href="#plus"/></svg></span></div>
+  <div class="row"><span class="lg" style="background:#A0522D">AS</span><div><b>Aster Flexi Cap Fund</b><small>Sample · closed to new money</small></div><div class="v"><b>–</b><small style="display:block">3Y a year</small></div><span class="add" style="opacity:.35"><svg style="width:16px;height:16px"><use href="#plus"/></svg></span></div>
+  <div class="row"><span class="lg" style="background:#6B4F9C">ML</span><div><b>Meridian Long Term Opportunities Flexi Cap Fund</b><small>Sample · under 3 years old</small></div><div class="v"><b>–</b><small style="display:block">3Y a year</small></div><span class="add"><svg style="width:16px;height:16px"><use href="#plus"/></svg></span></div>
   <div class="tray"><div class="chips"><span class="c" style="background:var(--A)">A</span><span class="c" style="background:var(--B)">B</span><span class="c e">+</span></div><div style="flex:1.4"><b style="font-size:13.5px">2 of 3 added</b><small>Two is enough to compare</small></div><span class="go">Compare</span></div>
 </section>
 
@@ -226,11 +227,11 @@ h2{font:600 15px Sora,Inter;color:var(--ink)}
     <div class="grab"></div>
     <h2>Which fund for your SIP?</h2>
     <p class="sub">Nothing is picked for you. Your comparison stays saved.</p>
-    <div class="opt on"><span class="rad"></span><div><b>HDFC Flexi Cap Fund</b><small>15.6% a year over 3Y · ₹750 fee per ₹1 L</small></div><span class="L" style="background:var(--A);margin:0">A</span></div>
+    <div class="opt"><span class="rad"></span><div><b>HDFC Flexi Cap Fund</b><small>15.6% a year over 3Y · ₹750 fee per ₹1 L</small></div><span class="L" style="background:var(--A);margin:0">A</span></div>
     <div class="opt"><span class="rad"></span><div><b>Nippon India Flexi Cap Fund</b><small>9.2% a year over 3Y · ₹650 fee per ₹1 L</small></div><span class="L" style="background:var(--B);margin:0">B</span></div>
     <div class="opt"><span class="rad"></span><div><b>ICICI Prudential Flexi Cap Fund</b><small>15.0% a year over 3Y · ₹840 fee per ₹1 L</small></div><span class="L" style="background:var(--C);margin:0">C</span></div>
     <div class="amt"><div><label>Monthly amount</label><div>₹5,000</div></div><div><label>SIP date</label><div>5th of month</div></div></div>
-    <button class="btn p" style="width:100%">Continue to pay</button>
+    <button class="btn off" style="width:100%">Choose a fund to continue</button>
     <p class="note" style="padding:10px 0 0">Pause or cancel your SIP any time from Orders</p>
   </div>
 </section>
