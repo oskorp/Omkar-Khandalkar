@@ -56,7 +56,7 @@ button { touch-action:manipulation; }
 .spot-list b, .pick b { display:block; color:var(--text); font-weight:600; font-size:1.02rem; line-height:1.35; }
 .spot-list span, .pick span { font-size:.92rem; line-height:1.5; display:block; margin-top:3px; }
 .pick > button:not(.btn)[aria-pressed="false"] { opacity:.6; } .pick > button:hover { opacity:1 !important; }
-.pick.still > div { cursor:default; padding-left:0; } .pick > .btn { display:inline-flex; width:auto; margin-top:14px; border:0; padding:.7rem 1.3rem; background:var(--accent); color:var(--btn-on-accent); font:600 .9rem 'Inter',sans-serif; }
+.pick.still > div { cursor:default; padding-left:0; } .pick > .btn { display:inline-flex; width:auto; margin-top:14px; border:0; padding:0 1.3rem; background:var(--accent); color:var(--btn-on-accent); font:600 .9rem/1 'Inter',sans-serif; }
 .goal { margin-top:3rem; padding:clamp(1.5rem,4vw,2.4rem); border-radius:24px; background:var(--tag-bg); border:1px solid var(--borderS); }
 .goal span { color:var(--accent); font-size:.86rem; font-weight:600; } .goal p { margin:.5rem 0 0; color:var(--text); font-size:clamp(1.15rem,2.2vw,1.5rem); line-height:1.35; letter-spacing:-.015em; font-weight:500; }
 
@@ -139,3 +139,59 @@ button { touch-action:manipulation; }
 .p0 { top:22px; } .p1 { top:106px; } .p2 { top:194px; }
 @media (max-width:760px) { #edgeBox .phone, #tell .split .phone { width:212px; border-width:6px; border-radius:30px; } #jmSvg text { font-size:24px; } .pops { height:390px; } .p1 { top:132px; } .p2 { top:252px; } }
 .hero-cta { margin-top:1.6rem; }
+
+/* ---------- Ventura brand theme (this page keeps it in light and dark) ---------- */
+html.vt {
+  --bg:#ffffff; --bg2:#F8F8FA;
+  --card:#F1F0FA; --card2:#F8F8FA;
+  --border:#E0DFE7; --borderS:#D5D3E0;
+  --text:#191442; --text2:#4A4566; --muted:#6B6874;
+  --accent:#C2521F; --a2:#A8421A; --a3:#C2521F;
+  --glow:rgba(255,132,75,.14); --nav-bg:rgba(255,255,255,.92);
+  --tag-bg:#FFF1EA; --tag:#A8421A;
+  --btn-on-accent:#fff;
+  --shadow-c:0 2px 20px rgba(25,20,66,.08);
+  --hero-g:radial-gradient(ellipse 80% 55% at 50% -20%, rgba(255,132,75,.18) 0%, transparent 70%);
+  --fa:#DE9348; --fb:#755DE7; --fc:#3F78D8;
+  color-scheme:light;
+}
+html.vt body { background:#fff; color:var(--text); }
+html.vt h1, html.vt h2, html.vt h3, html.vt .wh, html.vt .rail-title { font-family:'Sora','Inter',system-ui,sans-serif; letter-spacing:-.02em; }
+html.vt .btn-primary, html.vt .pick > .btn-primary { background:#191442; color:#fff; border-color:#191442; }
+html.vt .btn-primary:hover { background:#2A2463; }
+html.vt .btn-outline { border-color:#191442; color:#191442; }
+html.vt .seg button[aria-pressed="true"] { background:#191442; color:#fff; }
+html.vt .eyebrow i { background:#FF844B; }
+html.vt .topbar { background:rgba(255,255,255,.92); border-bottom:1px solid var(--border); }
+html.vt .progress { background:#FF844B; }
+html.vt .demo, html.vt .card, html.vt .stat { background:#F8F8FA; border-color:var(--border); }
+.vt-pill { text-decoration:none; }
+
+/* Brief map */
+.brief td:last-child a { color:var(--a2); font-weight:600; text-decoration:none; }
+.brief td:first-child { font-weight:600; color:var(--text); white-space:nowrap; }
+
+/* Simplified screens */
+.vt-row { display:grid; grid-template-columns:repeat(2,minmax(0,300px)); gap:clamp(24px,5vw,64px); margin-top:3rem; align-items:start; }
+.vt-row > div { min-width:0; }
+.vt-row:has(> div) { grid-template-columns:minmax(0,300px) minmax(0,1fr); align-items:center; }
+.vt-ph button { border-radius:28px !important; background:#fff; box-shadow:0 24px 50px -28px rgba(25,20,66,.45); }
+.vt-ph img { height:auto; display:block; }
+.vt-ph figcaption b { display:block; }
+.vt-row h3 { font-size:1.25rem; margin:.3rem 0 1rem; color:var(--text); }
+.vt-q { margin:0 0 1.4rem; padding:0; list-style:none; counter-reset:q; }
+.vt-q li { counter-increment:q; position:relative; padding:0 0 1rem 2.4rem; color:var(--text2); font-size:.95rem; line-height:1.55; }
+.vt-q li::before { content:counter(q); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:8px; background:#FFF1EA; color:#A8421A; font:700 .8rem/1.6rem 'Inter',sans-serif; text-align:center; }
+.vt-q b { display:block; color:var(--text); font-weight:600; }
+.vt-dec { grid-template-columns:1fr; }
+html.vt .nda { display:block; max-width:64ch; }
+html.vt .cover { border:0; }
+#brief .stage { margin-top:2.2rem; }
+@media (max-width:700px) {
+  .vt-row, .vt-row:has(> div) { grid-template-columns:minmax(0,1fr); }
+  .vt-ph { width:100%; max-width:300px; margin-inline:auto; }
+  .brief table { min-width:0; } .brief thead { display:none; }
+  .brief tr { display:grid; grid-template-columns:1fr auto; padding:.9rem 1.1rem; border-bottom:1px solid var(--border); gap:.2rem 1rem; }
+  .brief tr:last-child { border-bottom:0; } .brief td { padding:0; border:0; }
+  .brief td:first-child { white-space:normal; } .brief td:nth-child(2) { grid-row:2; grid-column:1 / -1; } .brief td:last-child { grid-row:1; grid-column:2; }
+}

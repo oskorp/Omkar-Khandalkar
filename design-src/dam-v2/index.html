@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Media Library v2 artboards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--g:#0D7F57;--g2:#0B6E4B;--g50:#EEF8F3;--g100:#D5EFE2;--ink:#101828;--t2:#475467;--t3:#667085;--line:#EAECF0;--soft:#F9FAFB;--warn:#B54708;--warn50:#FFFAEB;--red:#B42318;--red50:#FEF3F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:13px/1.45 Poppins,sans-serif;color:var(--ink);background:#fff;width:1440px;height:900px;overflow:hidden}
+.scr{display:none;width:1440px;height:900px;position:relative;flex-direction:column}
+.scr.on{display:flex}
+svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;border:0;background:none}
+/* single navbar */
+.nav{height:64px;flex:none;display:flex;align-items:center;gap:28px;padding:0 24px;border-bottom:1px solid var(--line);background:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.menu{display:flex;gap:4px}
+.menu a{padding:8px 12px;border-radius:8px;color:var(--t2);font-weight:500;display:flex;gap:6px;align-items:center}
+.menu a.on{color:var(--g2);background:var(--g50)}
+.menu a.on small{color:var(--t3);font-weight:400}
+.search{margin-left:auto;width:380px;height:40px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--t3)}
+.search kbd{margin-left:auto;font:500 11px Poppins;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.btn{height:40px;padding:0 16px;border-radius:10px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn.p{background:var(--g);color:#fff}
+.btn.s{border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn.sm{height:34px;padding:0 12px;font-size:12.5px}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--t2);position:relative}
+.ic b{position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--g)}
+.av{width:34px;height:34px;border-radius:50%;background:#E7DCCB;display:grid;place-items:center;font-weight:600;font-size:12px;color:#6B4E2E}
+/* layout */
+.body{flex:1;display:flex;min-height:0}
+.side{width:264px;flex:none;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.side h6{font:600 11px Poppins;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);padding:0 10px 6px}
+.side a{white-space:nowrap;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--t2)}
+.side a span{margin-left:auto;font-size:12px;color:var(--t3)}
+.side a.on{background:var(--g50);color:var(--g2);font-weight:500}
+.side a.on span{color:var(--g2)}
+.side a em{font-style:normal;margin-left:auto;font-size:11px;font-weight:500;padding:1px 8px;border-radius:20px}
+.w{background:var(--warn50);color:var(--warn)}.r{background:var(--red50);color:var(--red)}
+.tree a{padding:6px 10px}.tree .d2{padding-left:30px}.tree .d3{padding-left:50px}
+.main{flex:1;min-width:0;padding:22px 28px;display:flex;flex-direction:column;gap:18px;background:var(--soft)}
+.crumb{display:flex;gap:6px;align-items:center;color:var(--t3);font-size:12.5px}
+.crumb b{color:var(--t2);font-weight:500}
+.head{display:flex;align-items:flex-end;gap:12px}
+.head h1{font:600 22px/1.2 Poppins}
+.head p{color:var(--t3);padding-bottom:2px}
+.head .act{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{height:30px;padding:0 10px 0 12px;border-radius:20px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--t2)}
+.chip b{font-weight:500;color:var(--ink)}
+.chip.add{border-style:dashed;color:var(--g2)}
+.chip.clr{border:0;background:none;color:var(--t3)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px}
+.seg i{width:32px;height:28px;border-radius:7px;display:grid;place-items:center;color:var(--t3)}
+.seg i.on{background:var(--g50);color:var(--g2)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.card.sel{border-color:var(--g);box-shadow:0 0 0 3px var(--g100)}
+.th{height:118px;background-color:#F2F4F7;background-repeat:no-repeat;position:relative;display:grid;place-items:center}
+.cb{position:absolute;top:10px;left:10px;width:20px;height:20px;border-radius:6px;border:1.5px solid #fff;background:rgba(16,24,40,.25)}
+.sel .cb{background:var(--g);border-color:var(--g);display:grid;place-items:center}
+.sel .cb svg{width:12px;height:12px;color:#fff;stroke-width:3}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;background:#fff}
+.cardb{padding:10px 12px 12px}
+.cardb b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardb small{color:var(--t3);font-size:11.5px;display:flex;gap:8px;align-items:center}
+.use{color:var(--g2);font-weight:500}
+.unused{color:var(--t3)}
+.folder{width:62px;height:46px;border-radius:6px;background:#FEC84B;position:relative}
+.folder:before{content:"";position:absolute;left:0;top:-7px;width:26px;height:10px;border-radius:5px 5px 0 0;background:#FDB022}
+.ft{width:52px;height:62px;border-radius:8px;display:grid;place-items:end center;padding-bottom:8px;color:#fff;font:600 11px Poppins}
+.pager{margin-top:auto;display:flex;justify-content:space-between;color:var(--t3);font-size:12.5px}
+.det{width:320px;flex:none;border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.det .top{display:flex;align-items:center;justify-content:space-between}
+.det h3{font:600 15px Poppins}
+.pv{height:170px;border-radius:12px;background-repeat:no-repeat}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa button{height:56px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--t2)}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h4{font:600 12.5px Poppins;display:flex;justify-content:space-between;margin-bottom:8px}
+.box h4 a{color:var(--g2);font-weight:500}
+.ul li{list-style:none;display:flex;justify-content:space-between;padding:5px 0;font-size:12.5px}
+.ul li span{color:var(--t3)}
+.kv{display:grid;grid-template-columns:96px 1fr;row-gap:7px;font-size:12.5px}
+.kv dt{color:var(--t3)}
+/* table */
+.tbl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th{font:500 11.5px Poppins;color:var(--t3);text-align:left;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--t2);white-space:nowrap}
+.tbl tr.sel td{background:var(--g50)}
+.tbl td.n{color:var(--ink);font-weight:500}
+.tbl td.n .mini{display:inline-grid;vertical-align:middle;margin-right:12px}
+.mini{width:44px;height:32px;border-radius:6px;background-repeat:no-repeat;background-color:#F2F4F7;flex:none;display:grid;place-items:center;font:600 9px Poppins;color:#fff}
+.box1{display:inline-block;vertical-align:middle;width:18px;height:18px;border-radius:5px;border:1.5px solid #D0D5DD;flex:none}
+tr.sel .box1,.box1.on{background:var(--g);border-color:var(--g)}
+.pill{font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px}
+.ok{background:var(--g50);color:var(--g2)}
+.bar{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:6px;box-shadow:0 12px 32px rgba(16,24,40,.24)}
+.bar b{font-weight:500;margin-right:12px}
+.bar button{height:36px;padding:0 12px;border-radius:9px;display:flex;align-items:center;gap:7px;color:#E4E7EC}
+.bar button.hl{background:var(--g);color:#fff}
+.bar i{width:1px;height:22px;background:#344054;margin:0 4px}
+/* add media */
+.files{width:340px;flex:none;border-right:1px solid var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.files h5{font:600 13px Poppins;display:flex;justify-content:space-between}
+.files h5 span{color:var(--t3);font-weight:400}
+.f{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:12px;align-items:center;background:#fff}
+.f.on{border-color:var(--g);box-shadow:0 0 0 3px var(--g100)}
+.f .mini{width:56px;height:44px}
+.f div{flex:1;min-width:0}
+.f b{font-weight:500;display:block}
+.f small{color:var(--t3);font-size:11.5px}
+.prog{height:4px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:64%;background:var(--g)}
+.dup{border:1px solid #FEDF89;background:var(--warn50);border-radius:12px;padding:12px;font-size:12px;color:#7A2E0E}
+.dup b{display:block;font-weight:600;margin-bottom:2px}
+.dup .r2{display:flex;gap:8px;margin-top:10px}
+.dup .r2 a{font-weight:500;color:var(--warn)}
+.drop{border:1.5px dashed #D0D5DD;border-radius:12px;padding:16px;text-align:center;color:var(--t3);font-size:12px}
+.drop b{color:var(--g2);font-weight:500}
+.form{flex:1;padding:22px 32px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.form .ttl{display:flex;justify-content:space-between;align-items:center}
+.form h2{font:600 17px Poppins}
+.tog{display:flex;align-items:center;gap:10px;color:var(--t2);font-size:12.5px}
+.tog i{width:34px;height:20px;border-radius:20px;background:var(--g);position:relative}
+.tog i:after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.fl label{display:block;font-size:12px;font-weight:500;color:var(--t2);margin-bottom:6px}
+.in{height:42px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;padding:0 12px;gap:6px;background:#fff}
+.in .t{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12px}
+.in a{color:var(--g2);font-weight:500}
+.in.err{border-color:#FDA29B}
+.ai{grid-column:1/-1;border:1px solid var(--g100);background:var(--g50);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.ai svg{color:var(--g2);margin-top:2px}
+.ai p{flex:1;color:var(--t2);font-size:12.5px}
+.ai p b{color:var(--ink);font-weight:500;display:block}
+.acc{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;font-weight:500}
+.acc span{color:var(--t3);font-weight:400}
+.flow{height:64px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 24px}
+.flow h1{font:600 16px Poppins}
+.flow .st{color:var(--t3);font-size:12.5px;display:flex;gap:6px;align-items:center}
+.flow .act{margin-left:auto;display:flex;gap:10px;align-items:center}
+.flow .act small{color:var(--t3);margin-right:6px}
+/* dialog */
+.dim{position:absolute;inset:0;background:rgba(16,24,40,.45)}
+.dlg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:600px;background:#fff;border-radius:16px;padding:26px;box-shadow:0 24px 48px rgba(16,24,40,.25)}
+.dlg .hd{display:flex;gap:14px;align-items:flex-start}
+.dlg .hd .mini{width:64px;height:48px;border-radius:8px}
+.dlg h2{font:600 18px Poppins}
+.dlg .hd p{color:var(--t2);font-size:12.5px;margin-top:2px}
+.dlg ul{margin:18px 0 6px;border:1px solid var(--line);border-radius:12px}
+.dlg li{list-style:none;display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:12.5px}
+.dlg li:last-child{border:0}
+.dlg li b{font-weight:500;flex:1}
+.dlg li span{color:var(--t3);width:110px}
+.dlg li a{color:var(--g2);font-weight:500;display:flex;gap:4px;align-items:center}
+.opt{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.opt.on{border-color:var(--g);background:var(--g50)}
+.rad{width:18px;height:18px;border-radius:50%;border:1.5px solid #D0D5DD;flex:none;margin-top:2px}
+.opt.on .rad{border:5px solid var(--g)}
+.opt b{font-weight:500;display:block}
+.opt p{color:var(--t2);font-size:12px}
+.opt em{font-style:normal;font-size:11px;font-weight:500;color:var(--g2);background:#fff;border-radius:20px;padding:1px 8px;margin-left:6px}
+.ft2{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.ft2 small{color:var(--t3);display:flex;gap:6px;align-items:center}
+.ft2 div{display:flex;gap:10px}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="gridi" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="all" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+<symbol id="arch" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="move" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m13 11 2 2-2 2M9 13h6"/></symbol>
+<symbol id="tagi" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+</svg>
+
+<template id="navT">
+<header class="nav">
+  <div class="logo"><i>Q</i>Quantum</div>
+  <nav class="menu"><a class="on">Content <small>/ Media Library</small><svg><use href="#down"/></svg></a><a>Users</a><a>Manage Site</a></nav>
+  <div class="search"><svg><use href="#search"/></svg>Search media, folders and tags<kbd>Ctrl K</kbd></div>
+  <button class="btn p"><svg><use href="#plus"/></svg>Add media</button>
+  <div style="display:flex;align-items:center;gap:4px"><span class="ic"><svg><use href="#bell"/></svg><b></b></span><span class="av">RD</span></div>
+</header>
+</template>
+<template id="sideT">
+<aside class="side">
+  <div><h6>Views</h6>
+    <a class="v-all"><svg><use href="#all"/></svg>All media<span>1,254</span></a>
+    <a><svg><use href="#clock"/></svg>Recently added<span>32</span></a>
+    <a class="v-unused"><svg><use href="#off"/></svg>Not used anywhere<span>128</span></a>
+    <a><svg><use href="#alert"/></svg>Expiring soon<em class="w">6</em></a>
+    <a><svg><use href="#text"/></svg>Missing alt text<em class="r">14</em></a>
+    <a><svg><use href="#arch"/></svg>Archive<span>41</span></a>
+  </div>
+  <div class="tree"><h6>Folders</h6>
+    <a><svg><use href="#folder"/></svg>All folders</a>
+    <a class="d2"><svg><use href="#down"/></svg>Physics<span>214</span></a>
+    <a class="d3 f-fm"><svg><use href="#folder"/></svg>Force and Motion<span>12</span></a>
+    <a class="d3"><svg><use href="#folder"/></svg>Waves and Sound<span>38</span></a>
+    <a class="d2"><svg><use href="#right"/></svg>Life Sciences<span>486</span></a>
+    <a class="d2"><svg><use href="#right"/></svg>Earth and Space<span>311</span></a>
+  </div>
+</aside>
+</template>
+
+<!-- 1. Library grid -->
+<section class="scr" id="s1">
+  <div data-t="navT"></div>
+  <div class="body">
+    <div data-t="sideT" data-on="f-fm"></div>
+    <main class="main">
+      <div class="crumb">All folders<svg><use href="#right"/></svg>Physics<svg><use href="#right"/></svg><b>Force and Motion</b></div>
+      <div class="head"><h1>Force and Motion</h1><p>2 folders, 10 files</p>
+        <div class="act"><button class="btn s sm"><svg><use href="#folder"/></svg>New folder</button><div class="seg"><i class="on"><svg><use href="#gridi"/></svg></i><i><svg><use href="#list"/></svg></i></div></div></div>
+      <div class="chips"><span class="chip">Status: <b>Published</b><svg><use href="#x"/></svg></span><span class="chip">Grade: <b>6, 7, 8</b><svg><use href="#x"/></svg></span><span class="chip add"><svg><use href="#plus"/></svg>Add filter</span><span class="chip clr">Clear all</span><span style="margin-left:auto;color:var(--t3);font-size:12.5px;display:flex;gap:6px;align-items:center">Sort: <b style="color:var(--ink);font-weight:500">Last edited</b><svg><use href="#down"/></svg></span></div>
+      <div class="grid">
+        <div class="card"><div class="th"><div class="folder"></div></div><div class="cardb"><b>Newton's Laws</b><small>Folder · 12 items</small></div></div>
+        <div class="card"><div class="th"><div class="folder"></div></div><div class="cardb"><b>Work and Energy</b><small>Folder · 7 items</small></div></div>
+        <div class="card sel"><div class="th" data-img="photo"><span class="cb"><svg><use href="#check"/></svg></span></div><div class="cardb"><b>Photosynthesis.jpeg</b><small><span class="use">Used in 4</span>· Image · 1.8 MB</small></div></div>
+        <div class="card"><div class="th" data-img="rain"><span class="cb"></span></div><div class="cardb"><b>Rainforest.jpeg</b><small><span class="use">Used in 2</span>· Image · 2.4 MB</small></div></div>
+        <div class="card"><div class="th" data-img="snow"><span class="cb"></span><span class="tag w">Expires in 5 days</span></div><div class="cardb"><b>Snow Peaks.png</b><small><span class="use">Used in 1</span>· Image · 3.1 MB</small></div></div>
+        <div class="card"><div class="th" data-img="nebula"><span class="cb"></span></div><div class="cardb"><b>Nebula.png</b><small><span class="unused">Not used</span>· Image · 4.0 MB</small></div></div>
+        <div class="card"><div class="th"><div class="ft" style="background:#6941C6">MP4</div></div><div class="cardb"><b>Cell Division.mp4</b><small><span class="use">Used in 3</span>· Video · 2:14</small></div></div>
+        <div class="card"><div class="th" data-img="ocean"><span class="cb"></span><span class="tag r">No alt text</span></div><div class="cardb"><b>Ocean Reef.png</b><small><span class="unused">Not used</span>· Image · 2.3 MB</small></div></div>
+        <div class="card"><div class="th"><div class="ft" style="background:#0E9384">MP3</div></div><div class="cardb"><b>Whale Songs.mp3</b><small><span class="use">Used in 1</span>· Audio · 3:40</small></div></div>
+        <div class="card"><div class="th"><div class="ft" style="background:#E04F16">PPT</div></div><div class="cardb"><b>Biology 101.pptx</b><small><span class="use">Used in 6</span>· Slides · 12 MB</small></div></div>
+        <div class="card"><div class="th" data-img="rain"><span class="cb"></span></div><div class="cardb"><b>Canopy Layers.jpeg</b><small><span class="use">Used in 2</span>· Image · 2.0 MB</small></div></div>
+        <div class="card"><div class="th"><div class="ft" style="background:#B42318">PDF</div></div><div class="cardb"><b>Forces Worksheet.pdf</b><small><span class="use">Used in 5</span>· PDF · 860 KB</small></div></div>
+      </div>
+      <div class="pager"><span>Showing 1–12 of 12</span><span>Drag files anywhere to upload</span></div>
+    </main>
+    <aside class="det">
+      <div class="top"><h3>Photosynthesis.jpeg</h3><svg><use href="#x"/></svg></div>
+      <div class="pv" data-img="photo"></div>
+      <div class="qa"><button><svg><use href="#swap"/></svg>Replace</button><button><svg><use href="#link"/></svg>Copy link</button><button><svg><use href="#dl"/></svg>Download</button><button><svg><use href="#more"/></svg>More</button></div>
+      <div class="box"><h4>Used in 4 places <a>View all</a></h4><ul class="ul"><li>What is the Role of Chlorophyll?<span>Question</span></li><li>Photosynthesis Overview<span>Text LO</span></li><li>Light Reactions Explained<span>Video LO</span></li></ul></div>
+      <dl class="kv"><dt>Type</dt><dd>Image · 1264 × 776</dd><dt>Size</dt><dd>1.8 MB</dd><dt>Subject</dt><dd>Life Sciences</dd><dt>Grades</dt><dd>6, 7, 8</dd><dt>Alt text</dt><dd>Cross-section of a plant cell…</dd><dt>Edited</dt><dd>Robert Davis · 2 days ago</dd></dl>
+    </aside>
+  </div>
+</section>
+
+<!-- 2. Table view + bulk actions -->
+<section class="scr" id="s2">
+  <div data-t="navT"></div>
+  <div class="body">
+    <div data-t="sideT" data-on="v-unused"></div>
+    <main class="main">
+      <div class="crumb">Views<svg><use href="#right"/></svg><b>Not used anywhere</b></div>
+      <div class="head"><h1>Not used anywhere</h1><p>128 files no lesson, question or course points to</p>
+        <div class="act"><div class="seg"><i><svg><use href="#gridi"/></svg></i><i class="on"><svg><use href="#list"/></svg></i></div></div></div>
+      <div class="chips"><span class="chip">Last used: <b>Over 1 year ago</b><svg><use href="#x"/></svg></span><span class="chip add"><svg><use href="#plus"/></svg>Add filter</span><span style="margin-left:auto;color:var(--t3);font-size:12.5px">Columns: Name, Type, Used in, Folder, Size, Updated, Status</span></div>
+      <div class="tbl"><table>
+        <tr><th style="width:44px"><span class="box1"></span></th><th>Name</th><th>Type</th><th>Used in</th><th>Folder</th><th>Size</th><th>Last updated</th><th>Status</th></tr>
+        <tr class="sel"><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="nebula"></span>Nebula.png</td><td>Image</td><td>0</td><td>Earth and Space</td><td>4.0 MB</td><td>14 Mar 2025</td><td><span class="pill ok">Published</span></td></tr>
+        <tr class="sel"><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="ocean"></span>Ocean Reef.png</td><td>Image</td><td>0</td><td>Life Sciences</td><td>2.3 MB</td><td>02 Feb 2025</td><td><span class="pill r">No alt text</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" style="background:#0E9384">MP3</span>Whale Songs.mp3</td><td>Audio</td><td>0</td><td>Life Sciences</td><td>6.8 MB</td><td>19 Jan 2025</td><td><span class="pill ok">Published</span></td></tr>
+        <tr class="sel"><td><span class="box1"></span></td><td class="n"><span class="mini" style="background:#E04F16">PPT</span>Biology 101.pptx</td><td>Slides</td><td>0</td><td>Life Sciences</td><td>12.4 MB</td><td>08 Dec 2024</td><td><span class="pill w">Expired</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="rain"></span>Rainforest old.jpeg</td><td>Image</td><td>0</td><td>Life Sciences</td><td>2.2 MB</td><td>30 Nov 2024</td><td><span class="pill ok">Published</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" style="background:#6941C6">MP4</span>Mitosis draft.mp4</td><td>Video</td><td>0</td><td>Life Sciences</td><td>48 MB</td><td>21 Oct 2024</td><td><span class="pill ok">Published</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="snow"></span>Glacier v2.png</td><td>Image</td><td>0</td><td>Earth and Space</td><td>3.4 MB</td><td>04 Sep 2024</td><td><span class="pill ok">Published</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="nebula"></span>Star Nursery.png</td><td>Image</td><td>0</td><td>Earth and Space</td><td>3.8 MB</td><td>22 Aug 2024</td><td><span class="pill ok">Published</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" style="background:#B42318">PDF</span>Lab Safety 2023.pdf</td><td>PDF</td><td>0</td><td>Life Sciences</td><td>1.1 MB</td><td>11 Jul 2024</td><td><span class="pill ok">Published</span></td></tr>
+        <tr><td><span class="box1"></span></td><td class="n"><span class="mini" data-img="ocean"></span>Coral draft.png</td><td>Image</td><td>0</td><td>Life Sciences</td><td>2.6 MB</td><td>03 Jun 2024</td><td><span class="pill ok">Published</span></td></tr>
+      </table></div>
+      <div class="pager"><span>Showing 1–10 of 128</span><span>Unused files can be archived safely: nothing breaks</span></div>
+    </main>
+  </div>
+  <div class="bar"><b>3 selected</b><button><svg><use href="#move"/></svg>Move</button><button><svg><use href="#tagi"/></svg>Edit tags</button><button><svg><use href="#dl"/></svg>Download</button><i></i><button class="hl"><svg><use href="#arch"/></svg>Archive 3</button><button><svg><use href="#x"/></svg></button></div>
+</section>
+
+<!-- 3. Add media -->
+<section class="scr" id="s3">
+  <header class="flow"><span class="ic" style="border:1px solid var(--line)"><svg><use href="#back"/></svg></span><h1>Add media</h1><span class="st">to <b style="color:var(--ink);font-weight:500">Life Sciences / Biology</b></span>
+    <div class="act"><small>Draft saved just now</small><button class="btn s">Cancel</button><button class="btn p">Publish 1 ready file</button></div></header>
+  <div class="body">
+    <aside class="files">
+      <h5>Files <span>3 of 10</span></h5>
+      <div class="f on"><span class="mini" data-img="photo"></span><div><b>Photosynthesis.jpeg</b><small>Image · 1.8 MB · Ready</small></div><svg style="color:var(--g)"><use href="#check"/></svg></div>
+      <div class="f"><span class="mini" data-img="ocean"></span><div><b>Ocean Reef.png</b><small style="color:var(--red)">Needs alt text</small></div><svg style="color:var(--red)"><use href="#alert"/></svg></div>
+      <div class="dup"><b>This may already be in the library</b>Ocean Reef.png matches a file in Life Sciences, uploaded 02 Feb 2025.<div class="r2"><a>Use existing file</a><a style="color:var(--t2)">Upload anyway</a></div></div>
+      <div class="f"><span class="mini" style="background:#6941C6">MP4</span><div><b>Cell Division.mp4</b><small>Uploading · 6.1 of 9.5 MB</small><div class="prog"><i></i></div></div></div>
+      <div class="drop">Drop files here or <b>browse</b><br>Images, video, audio, PDF and slides up to 500 MB</div>
+    </aside>
+    <main class="form">
+      <div class="ttl"><h2>Properties for Photosynthesis.jpeg</h2><span class="tog"><i></i>Use these for all 3 files</span></div>
+      <div class="fg">
+        <div class="fl"><label>Media name *</label><div class="in">Photosynthesis</div></div>
+        <div class="fl"><label>Folder</label><div class="in">Life Sciences / Biology<a style="margin-left:auto">Change</a></div></div>
+        <div class="fl"><label>Subject *</label><div class="in">Life Sciences<svg style="margin-left:auto;color:var(--t3)"><use href="#down"/></svg></div></div>
+        <div class="fl"><label>Strand</label><div class="in">Cells and Organisms<svg style="margin-left:auto;color:var(--t3)"><use href="#down"/></svg></div></div>
+        <div class="fl"><label>Language *</label><div class="in">English<svg style="margin-left:auto;color:var(--t3)"><use href="#down"/></svg></div></div>
+        <div class="fl"><label>Grades *</label><div class="in"><span class="t">Grade 6</span><span class="t">Grade 7</span><span class="t">Grade 8</span></div></div>
+        <div class="fl" style="grid-column:1/-1"><label>Alt text * <span style="color:var(--t3);font-weight:400">Read aloud by screen readers. Describe what the image shows.</span></label><div class="in">Cross-section of a plant cell showing chloroplasts turning sunlight into energy</div></div>
+        <div class="ai"><svg><use href="#star"/></svg><p><b>Suggested from the image</b>We drafted the alt text above. Check it says what a student needs to know, then edit if needed.</p><button class="btn s sm">Undo</button></div>
+      </div>
+      <div class="acc">Standards and skills <span>2 added<svg style="vertical-align:-3px;margin-left:6px"><use href="#down"/></svg></span></div>
+      <div class="acc">Licence, author and expiry <span>Optional<svg style="vertical-align:-3px;margin-left:6px;transform:rotate(180deg)"><use href="#down"/></svg></span></div>
+      <div class="fg" style="grid-template-columns:1fr 1fr 1fr"><div class="fl"><label>Licence</label><div class="in">Owned by us<svg style="margin-left:auto;color:var(--t3)"><use href="#down"/></svg></div></div><div class="fl"><label>Author</label><div class="in">Robert Davis</div></div><div class="fl"><label>Expires on</label><div class="in" style="color:var(--t3)">No expiry</div></div></div>
+    </main>
+  </div>
+</section>
+
+<!-- 4. Delete in use -->
+<section class="scr" id="s4">
+  <div data-t="navT"></div>
+  <div class="body">
+    <div data-t="sideT" data-on="f-fm"></div>
+    <main class="main"><div class="crumb">All folders<svg><use href="#right"/></svg>Physics<svg><use href="#right"/></svg><b>Force and Motion</b></div><div class="head"><h1>Force and Motion</h1></div>
+      <div class="grid"><div class="card"><div class="th"><div class="folder"></div></div><div class="cardb"><b>Newton's Laws</b><small>Folder</small></div></div><div class="card"><div class="th"><div class="folder"></div></div><div class="cardb"><b>Work and Energy</b><small>Folder</small></div></div><div class="card sel"><div class="th" data-img="photo"></div><div class="cardb"><b>Photosynthesis.jpeg</b><small>Used in 4</small></div></div><div class="card"><div class="th" data-img="rain"></div><div class="cardb"><b>Rainforest.jpeg</b><small>Used in 2</small></div></div></div>
+    </main>
+  </div>
+  <div class="dim"></div>
+  <div class="dlg">
+    <div class="hd"><span class="mini" data-img="photo"></span><div><h2>Photosynthesis.jpeg is used in 4 places</h2><p>Deleting it now would leave a blank space in each of these. Choose how to handle them first.</p></div></div>
+    <ul>
+      <li><b>What is the Role of Chlorophyll?</b><span>Question</span><a>Open<svg style="width:13px;height:13px"><use href="#ext"/></svg></a></li>
+      <li><b>Photosynthesis Overview Notes</b><span>Text LO</span><a>Open<svg style="width:13px;height:13px"><use href="#ext"/></svg></a></li>
+      <li><b>Light Reactions Explained</b><span>Audio/Video LO</span><a>Open<svg style="width:13px;height:13px"><use href="#ext"/></svg></a></li>
+      <li><b>Grade 7 Biology, Unit 2</b><span>Course</span><a>Open<svg style="width:13px;height:13px"><use href="#ext"/></svg></a></li>
+    </ul>
+    <div class="opt on"><span class="rad"></span><div><b>Replace it everywhere<em>New</em></b><p>Pick another file. All 4 places update at once, and this one moves to Archive.</p></div></div>
+    <div class="opt"><span class="rad"></span><div><b>I'll remove it myself</b><p>Open each item and take the image out. Delete unlocks when it's used nowhere.</p></div></div>
+    <div class="ft2"><small><svg><use href="#refresh"/></svg>Archived files can be restored for 30 days</small><div><button class="btn s">Cancel</button><button class="btn p">Choose replacement</button></div></div>
+  </div>
+</section>
+
+<script>
+const SPR={photo:[724,274,876,361],rain:[894,274,1075,361],snow:[1094,300,1274,361],nebula:[299,418,480,503],ocean:[1094,418,1274,503]};
+document.querySelectorAll('[data-t]').forEach(el=>{const f=document.getElementById(el.dataset.t).content.cloneNode(true);const on=el.dataset.on;if(on){const a=f.querySelector('.'+on);a&&a.classList.add('on')}el.replaceWith(f)});
+const s=(location.hash||'#s1').slice(1);document.getElementById(s).classList.add('on');
+document.querySelectorAll('#'+s+' [data-img]').forEach(el=>{const [x0,y0,x1,y1]=SPR[el.dataset.img];const r=el.getBoundingClientRect();const k=Math.max(r.width/(x1-x0),r.height/(y1-y0));const ox=(r.width-(x1-x0)*k)/2,oy=(r.height-(y1-y0)*k)/2;el.style.backgroundImage='url(../../images/dam/listing.jpg)';el.style.backgroundSize=(1600*k)+'px auto';el.style.backgroundPosition=(ox-x0*k)+'px '+(oy-y0*k)+'px'});
+</script>
+</body>
+</html>

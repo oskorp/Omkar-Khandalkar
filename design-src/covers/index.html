@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Case study covers</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:1000px;overflow:hidden}
+.c{display:none;width:1600px;height:1000px;position:relative;overflow:hidden}
+.c.on{display:block}
+#dam{background:radial-gradient(ellipse 60% 55% at 50% 42%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#E3F4EC,#B9E0CD)}
+#ventura{background:radial-gradient(ellipse 60% 55% at 45% 40%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(150deg,#FFF1EA,#FFC9AE)}
+.mac{position:absolute;left:50%;top:92px;width:1180px;margin-left:-590px}
+.lid{position:relative;margin:0 auto;width:1180px;padding:17px 17px 24px;border-radius:30px 30px 6px 6px;background:#0B0C0E;box-shadow:0 0 0 2.5px #A9AEB5,0 0 0 4px #6F757D}
+.lid:before{content:"";position:absolute;left:50%;top:0;width:128px;height:17px;margin-left:-64px;background:#0B0C0E;border-radius:0 0 9px 9px;z-index:2}
+.lid:after{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#1F2A3A;z-index:3}
+.lid img{display:block;width:1146px;height:716px;border-radius:14px 14px 2px 2px;object-fit:cover;object-position:top}
+.base{position:relative;left:-90px;width:1360px;height:30px;background:linear-gradient(180deg,#F3F4F6 0%,#D5D8DD 28%,#A7ACB4 78%,#7C828B 100%);border-radius:3px 3px 26px 26px;box-shadow:inset 0 1px 0 #fff}
+.base:before{content:"";position:absolute;left:50%;top:0;width:210px;height:12px;margin-left:-105px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#9DA2AA,#CDD0D5 15%,#CDD0D5 85%,#9DA2AA)}
+.sh{position:absolute;left:-60px;right:-60px;bottom:-34px;height:44px;border-radius:50%;background:rgba(15,25,30,.34);filter:blur(24px)}
+#ventura .mac{margin-left:-690px}
+.ph{position:absolute;right:112px;top:250px;width:310px;padding:10px;border-radius:52px;background:#0F0D20;box-shadow:0 0 0 2px #8B8A9C,0 44px 70px -18px rgba(25,20,66,.5)}
+.ph div{height:640px;border-radius:42px;overflow:hidden;background:#fff;padding-top:12px}
+.ph img{display:block;width:290px}
+</style></head><body>
+<section class="c" id="dam"><div class="mac"><div class="sh"></div><div class="lid"><img src="../../images/dam/v2/s1.png" alt=""></div><div class="base"></div></div></section>
+<section class="c" id="ventura"><div class="mac"><div class="sh"></div><div class="lid"><img src="proto.png" alt=""></div><div class="base"></div></div><div class="ph"><div><img src="../../images/ventura/v2-3.png" alt=""></div></div></section>
+<script>document.getElementById((location.hash||'#dam').slice(1)).classList.add('on')</script>
+</body></html>
