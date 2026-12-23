@@ -186,7 +186,7 @@ tr:last-child td { border-bottom:0; }
 .shot.wide { grid-column:1 / -1; }
 .shot button { all:unset; display:block; cursor:zoom-in; border-radius:14px; overflow:hidden; border:1px solid var(--borderS); background:var(--bg2); }
 .shot button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.shot img { width:100%; transition:transform .5s var(--ease); }
+.shot img { width:100%; height:auto; display:block; transition:transform .5s var(--ease); }
 .shot button:hover img { transform:scale(1.015); }
 .shot figcaption { font-size:.86rem; color:var(--muted); margin-top:.7rem; }
 .shot figcaption b { color:var(--text); font-weight:600; }
