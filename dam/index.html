@@ -15,7 +15,7 @@
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Poppins:wght@500;600&family=Noto+Sans:wght@600&display=swap" />
   <link rel="stylesheet" href="/case-studies/case.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CQZBRR0DH8"></script>
   <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CQZBRR0DH8');</script>
@@ -42,9 +42,9 @@
     .perm li { padding:.5rem .9rem; border-radius:100px; font-size:.85rem; border:1px solid var(--accent); background:var(--tag-bg); color:var(--text); transition:opacity .3s var(--ease), transform .3s var(--ease); }
     .perm li.off { opacity:0; transform:scale(.9); position:absolute; pointer-events:none; }
     .brand-tile { margin-top:1.2rem; border-radius:14px; border:1px solid var(--border); padding:1rem; display:flex; align-items:center; gap:1rem; background:var(--card); }
-    .brand-tile .sw { width:44px; height:44px; border-radius:var(--br,8px); background:var(--bc,#2C54CE); transition:all .35s var(--ease); flex:none; }
-    .brand-tile .fake-btn { margin-left:auto; padding:.5rem 1rem; border-radius:var(--br,8px); background:var(--bc,#2C54CE); color:#fff; font-size:.82rem; font-weight:600; transition:all .35s var(--ease); font-family:var(--bf,inherit); }
-    .brand-tile b { display:block; color:var(--text); font-size:.92rem; font-family:var(--bf,inherit); }
+    .brand-tile .sw { width:44px; height:44px; border-radius:var(--br,10px); background:var(--bc,#0D7F57); transition:all .35s var(--ease); flex:none; }
+    .brand-tile .fake-btn { margin-left:auto; padding:.5rem 1rem; border-radius:var(--br,10px); background:var(--bc,#0D7F57); color:#fff; font-size:.82rem; font-weight:600; transition:all .35s var(--ease); font-family:var(--bf,'Poppins',system-ui); }
+    .brand-tile b { display:block; color:var(--text); font-size:.92rem; font-family:var(--bf,'Poppins',system-ui); }
     .brand-tile small { color:var(--muted); font-size:.8rem; }
     .ba-fig { margin:1rem 0 .6rem; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#fff; aspect-ratio:1440/900; }
     .ba-fig img { width:100%; height:100%; object-fit:contain; object-position:left top; display:block; }
@@ -240,18 +240,20 @@
       <section class="ch" id="tokens" aria-labelledby="h-tokens">
         <p class="kick"><b>09</b> / 12&nbsp;&nbsp;Tokens</p>
         <h2 class="wh" id="h-tokens">Every visual value is <em>a token.</em></h2>
-        <p class="rv">Built on Quantum&rsquo;s Material 3 based tokens: primary #2C54CE, Noto Sans 12&ndash;20&nbsp;px, 8&nbsp;px card radius, a 4/8&nbsp;px spacing scale. The white-label edition re-brands by <strong>swapping values, not redesigning screens</strong>.</p>
+        <p class="rv">The shipped version is built on Quantum&rsquo;s Material 3 based tokens: primary #2C54CE, Noto Sans 12&ndash;20&nbsp;px, 8&nbsp;px card radius, a 4/8&nbsp;px spacing scale. The white-label edition re-brands by <strong>swapping values, not redesigning screens</strong>.</p>
+        <p class="rv">The <a href="#refresh">refresh</a> has its own style guide: primary <strong>#0D7F57</strong> on white, Poppins, and softer corners.</p>
         <div class="demo rv" id="tokDemo">
           <p class="demo-k">Try it &middot; swap the brand</p>
           <div class="seg" role="group" aria-label="Brand">
-            <button type="button" aria-pressed="true" data-c="#2C54CE" data-r="8px" data-f="'Noto Sans',system-ui,sans-serif">Quantum</button>
+            <button type="button" aria-pressed="true" data-c="#0D7F57" data-r="10px" data-f="'Poppins',system-ui,sans-serif">Refreshed</button>
+            <button type="button" aria-pressed="false" data-c="#2C54CE" data-r="8px" data-f="'Noto Sans',system-ui,sans-serif">Shipped</button>
             <button type="button" aria-pressed="false" data-c="#B4235A" data-r="18px" data-f="Georgia,serif">Partner A</button>
-            <button type="button" aria-pressed="false" data-c="#1F7A4D" data-r="2px" data-f="'Trebuchet MS',sans-serif">Partner B</button>
+            <button type="button" aria-pressed="false" data-c="#6B3FA0" data-r="2px" data-f="'Trebuchet MS',sans-serif">Partner B</button>
           </div>
           <div class="brand-tile" id="tile"><span class="sw" aria-hidden="true"></span><span><b>Media Library</b><small>Same screens, new tokens</small></span><span class="fake-btn" aria-hidden="true">Upload</span></div>
         </div>
         <dl class="dec rv"><div><dt>Why</dt><dd>A partner gets their brand in days, not a redesign.</dd></div><div><dt>The trade-off</dt><dd>No one-off styling, even where a custom treatment would have looked better.</dd></div></dl>
-        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: Media Library colour tokens"><img src="/images/dam/colours.jpg" alt="Colour tokens: primary blue, text greys, outlines, folder yellows, error red and success green" loading="lazy" decoding="async"></button><figcaption><b>Colour tokens.</b> The layer the white-label edition swaps.</figcaption></figure></div>
+        <div class="shots"><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: refreshed colour tokens"><img src="/images/dam/v2/style-colour.png" alt="Refreshed colour tokens: four greens for brand, six neutrals, and red, amber and yellow for status and folders" width="1600" height="985" loading="lazy" decoding="async"></button><figcaption><b>Refreshed colours.</b> Green only for actions and selection. Button, label and hint text is checked at 4.5:1 contrast or better.</figcaption></figure><figure class="shot wide rv"><button type="button" data-zoom aria-label="Enlarge: refreshed type and components"><img src="/images/dam/v2/style-parts.png" alt="Refreshed style guide: Poppins type scale, buttons in default, hover, focus and disabled states, fields, filters, labels, corners and spacing" width="1600" height="955" loading="lazy" decoding="async"></button><figcaption><b>Refreshed type and components.</b> Poppins, one set of button sizes and states, and one corner radius per kind of element.</figcaption></figure></div>
       </section>
 
       <section class="ch" id="team" aria-labelledby="h-team">
