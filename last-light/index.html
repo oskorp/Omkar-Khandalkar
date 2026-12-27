@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Light | Omkar Khandalkar, Product Designer</title>
+<meta name="description" content="Complexity has swallowed the sun. Last Light is a cinematic portfolio by Omkar Khandalkar, a product designer in Mumbai who makes complex products simple to use.">
+<meta name="theme-color" content="#0f0a12">
+<link rel="canonical" href="https://omkarkhandalkar.online/last-light/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Last Light | Omkar Khandalkar, Product Designer">
+<meta property="og:description" content="Complexity has swallowed the sun. A cinematic portfolio by a product designer who untangles it.">
+<meta property="og:url" content="https://omkarkhandalkar.online/last-light/">
+<meta property="og:image" content="https://omkarkhandalkar.online/images/Profile.jpeg">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@600..900&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+  :root {
+    --night: #0f0a12;
+    --plum: #1d111c;
+    --ember: #ee4e1d;
+    --sun: #ffc168;
+    --dawn: #f9dcb2;
+    --bone: #f5e9d8;
+    --ash: #bfaea6;
+    --ink: #160c10;
+    --display: "Big Shoulders Stencil", "Arial Narrow", Impact, sans-serif;
+    --text: "Instrument Sans", "Segoe UI", sans-serif;
+    --out: cubic-bezier(.16, 1, .3, 1);
+    --gutter: clamp(20px, 5vw, 80px);
+    --nav: 64px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--nav); }
+  body { margin: 0; background: var(--night); color: var(--bone); font: 400 1.0625rem/1.6 var(--text); overflow-x: clip; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  img, svg, canvas { display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 4px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .88; letter-spacing: -.005em; text-wrap: balance; }
+  h2 { font-size: clamp(3.4rem, 10.5vw, 10rem); }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 20; background: var(--sun); color: var(--ink); padding: 10px 16px; }
+  .skip:focus { left: 16px; }
+
+  /* nav */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--nav); padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--night); border-bottom: 1px solid rgba(245, 233, 216, .12); }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .phase { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: var(--sun); position: relative; flex: none; box-shadow: 0 0 0 2px var(--ember); }
+  .phase::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: var(--night); transform: translateX(calc(var(--p, 0) * 108%)); }
+  .nav ul { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: .95rem; }
+  .nav li a { display: block; padding: 12px 0; text-decoration: none; color: var(--ash); transition: color .2s; }
+  .nav li a:hover { color: var(--sun); }
+
+  /* hero */
+  .hero { position: relative; height: 175svh; }
+  .stage { position: sticky; top: 0; height: 100svh; min-height: 640px; overflow: clip; padding: calc(var(--nav) + 24px) var(--gutter) 32px; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: 4vw; }
+  #tangle { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .copy, .eclipse { position: relative; }
+  h1 { font-size: clamp(3rem, 8.3vw, 11rem); line-height: .86; white-space: nowrap; }
+  h1 span { display: block; overflow: clip; overflow-clip-margin: .06em; padding-top: .04em; }
+  h1 i { display: block; font-style: normal; }
+  h1 span:last-child { color: var(--sun); }
+  .lead { max-width: 33rem; margin: 26px 0 0; font-size: clamp(1.05rem, 1.25vw, 1.2rem); color: var(--bone); }
+  .lead strong { display: block; font-size: 1.22em; font-weight: 600; margin-bottom: 6px; }
+  .lead span { color: var(--ash); }
+  .cta { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 22px; border-radius: 3px; font-weight: 600; text-decoration: none; white-space: nowrap; background: var(--night); border: 1.5px solid rgba(245, 233, 216, .4); transition: background .2s, color .2s, border-color .2s; }
+  .btn:hover { border-color: var(--sun); color: var(--sun); }
+  .btn.main { background: var(--ember); border-color: var(--ember); color: var(--ink); }
+  .btn.main:hover { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+  .btn.icon { width: 50px; padding: 0; flex: none; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .eclipse { justify-self: center; width: min(30vw, 54svh); }
+  .disc { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--plum); box-shadow: 0 0 0 5px var(--night), 0 0 0 8px var(--sun); }
+  .disc img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: saturate(.7) contrast(1.06) sepia(.16); }
+  .card { position: absolute; z-index: 2; left: 50%; bottom: -6%; transform: translateX(-50%); background: var(--night); border: 1.5px solid var(--sun); border-radius: 3px; padding: 12px 22px 13px; text-align: center; white-space: nowrap; line-height: 1.3; }
+  .card b { display: block; font-size: 1.12rem; }
+  .card small { font-size: .88rem; color: var(--ash); }
+
+  /* work */
+  .work { position: relative; padding: clamp(80px, 12vw, 170px) var(--gutter) clamp(90px, 12vw, 180px); background: var(--night); }
+  .intro { max-width: 36rem; margin-top: 24px; color: var(--ash); font-size: 1.12rem; }
+  .cases { margin-top: clamp(56px, 8vw, 110px); }
+  .case { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(36px, 5vw, 72px) 0; border-top: 1px solid rgba(245, 233, 216, .18); }
+  .case h3 { font-size: clamp(2.9rem, 5.6vw, 5.4rem); }
+  .case h3 a { text-decoration: none; }
+  .case h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .case .threat { margin-top: 18px; font-size: 1.22rem; line-height: 1.45; font-weight: 600; color: var(--sun); }
+  .case .what { margin-top: 10px; color: var(--ash); }
+  .case .won { margin-top: 18px; font-weight: 600; }
+  .case .kind { margin-top: 4px; font-size: .94rem; color: var(--ash); }
+  .case .go { display: inline-block; margin-top: 22px; font-weight: 600; color: var(--ember); border-bottom: 2px solid currentColor; }
+  .case:hover .go { color: var(--sun); }
+  .case figure { overflow: clip; border-radius: 4px; background: var(--plum); }
+  .case img { width: 100%; height: auto; transition: transform .9s var(--out); }
+  .case:hover img { transform: scale(1.025); }
+  .all { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(245, 233, 216, .18); padding-top: 34px; }
+  .all p { color: var(--ash); max-width: 40rem; }
+
+  /* cast */
+  .cast { position: relative; background: var(--ember); color: var(--ink); padding: clamp(80px, 10vw, 150px) 0 0; overflow: clip; }
+  .cast header { position: relative; z-index: 1; padding: 0 var(--gutter); }
+  .cast .intro { color: var(--ink); font-weight: 500; }
+  .bigsun { position: absolute; left: 50%; top: 40%; width: min(74vw, 1050px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); transform: translateX(-50%); }
+  .six { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: clamp(30px, 5vw, 70px); }
+  .six li { display: flex; flex-direction: column; }
+  .six svg { width: 100%; height: auto; }
+  .six .fig { padding: 0 6%; margin-bottom: -1px; }
+  .six .ground { flex: 1; background: var(--ink); color: var(--bone); padding: 30px 18px 60px 22px; }
+  .six h3 { font-size: clamp(1.75rem, 2.35vw, 2.5rem); line-height: .92; color: var(--sun); }
+  .six .field { margin-top: 10px; font-weight: 600; line-height: 1.35; }
+  .six .does { margin-top: 8px; font-size: .95rem; line-height: 1.55; color: var(--ash); }
+  .s { fill: var(--ink); }
+  .c { fill: none; stroke: var(--sun); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .g { fill: var(--bone); }
+
+  /* path */
+  .path { background: var(--ink); padding: clamp(60px, 8vw, 120px) var(--gutter) clamp(100px, 13vw, 200px); }
+  .jobs { margin-top: clamp(40px, 6vw, 84px); }
+  .jobs li { display: grid; grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px clamp(24px, 4vw, 64px); padding: 28px 0; border-top: 1px solid rgba(245, 233, 216, .18); }
+  .jobs time, .jobs .when { color: var(--sun); font-weight: 600; }
+  .jobs h3 { font-family: var(--text); font-size: 1.3rem; font-weight: 700; text-transform: none; line-height: 1.25; letter-spacing: 0; }
+  .jobs .at { color: var(--ash); }
+
+  /* dawn */
+  .dawn { position: relative; background: var(--dawn); color: var(--ink); min-height: 100svh; padding: clamp(100px, 14vw, 200px) var(--gutter) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 80px; overflow: clip; }
+  .risen { position: absolute; right: -8vw; bottom: -20vw; width: 62vw; aspect-ratio: 1; border-radius: 50%; background: var(--sun); }
+  .dawn > *:not(.risen) { position: relative; }
+  .dawn h2 { font-size: clamp(4.6rem, 17vw, 17rem); line-height: .8; }
+  .dawn .ask { max-width: 34rem; margin-top: 34px; font-size: 1.25rem; line-height: 1.5; font-weight: 500; }
+  .mail { display: inline-block; margin-top: 26px; font-weight: 700; font-size: clamp(1.25rem, 3.6vw, 2.7rem); line-height: 1.2; text-decoration-thickness: 3px; text-underline-offset: .18em; overflow-wrap: anywhere; }
+  .mail:hover { color: #8f2606; }
+  .foot { display: flex; flex-wrap: wrap; gap: 6px 30px; align-items: center; }
+  .foot a { padding: 10px 0; font-weight: 600; text-underline-offset: 4px; }
+  .foot a:hover { color: #8f2606; }
+  .dawn :focus-visible { outline-color: var(--ink); }
+
+  /* motion: one entrance, then everything belongs to the scroll */
+  @media (prefers-reduced-motion: no-preference) {
+    h1 i { animation: up 1.2s var(--out) both; }
+    h1 span:nth-child(2) i { animation-delay: .09s; }
+    @keyframes up { from { transform: translateY(105%); } }
+    @supports (animation-timeline: view()) {
+      .bigsun { animation: rise linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
+      .risen { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% contain 60%; }
+      .six .fig svg { animation: stand linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+      @keyframes rise { from { translate: 0 45%; } to { translate: 0 0; } }
+      @keyframes stand { from { transform: translateY(38%); } to { transform: none; } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero { height: auto; }
+    .stage { position: relative; }
+    .case img { transition: none; }
+  }
+
+  @media (max-width: 1080px) {
+    .six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .six .fig { padding: 0 12%; }
+    .bigsun { top: 26%; width: 110vw; }
+  }
+  @media (max-width: 820px), (max-aspect-ratio: 1/1) {
+    .hero { height: auto; }
+    .stage { position: relative; height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: calc(var(--nav) + 44px); padding-bottom: 60px; }
+    .eclipse { order: -1; width: min(60vw, 340px); margin-bottom: 84px; }
+    h1 { font-size: 15.6vw; }
+    .cta { justify-content: center; }
+    .case { grid-template-columns: minmax(0, 1fr); }
+    .case figure { order: -1; }
+    .jobs li { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .brand span:last-child, .nav .wide { display: none; }
+    .nav ul { gap: 22px; }
+    .cta { gap: 6px; }
+    .btn { height: 44px; padding: 0 12px; font-size: .86rem; }
+    .btn.icon { width: 44px; }
+    .six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .six .ground { padding: 24px 14px 44px 16px; }
+    .risen { width: 120vw; right: -40vw; bottom: -40vw; }
+  }
+  @media (max-width: 350px) {
+    .cta { gap: 4px; }
+    .btn { padding: 0 8px; font-size: .78rem; }
+    .btn.icon { width: 40px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Omkar Khandalkar, back to top"><span class="phase" aria-hidden="true"></span><span>Omkar Khandalkar</span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li class="wide"><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="wide"><a href="/Omkar_Khandalkar_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="stage">
+      <canvas id="tangle" aria-hidden="true"></canvas>
+      <div class="copy">
+        <h1 aria-label="The end of complicated"><span aria-hidden="true"><i>The end of</i></span><span aria-hidden="true"><i>complicated.</i></span></h1>
+        <p class="lead"><strong>I make complex products simple to use.</strong><span>Complexity has swallowed the sun. Every tangled workflow added another strand. I&rsquo;m the designer who pulls them straight, at Zeus Learning and in the work below.</span></p>
+        <div class="cta">
+          <a class="btn main" href="#work">View case studies</a>
+          <a class="btn" href="/Omkar_Khandalkar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="btn icon" href="https://www.linkedin.com/in/omkarkhandalkar/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h4V21H3zM5 2.8a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM9.5 8.5h3.8v1.7c.6-1 1.900-2 3.900-2 4 0 4.800 2.500 4.800 5.900V21h-4v-6.200c0-1.500 0-3.300-2-3.300s-2.400 1.600-2.400 3.200V21h-4z"/></svg></a>
+          <a class="btn icon" href="https://www.behance.net/omkark3" target="_blank" rel="noopener" aria-label="Behance"><b aria-hidden="true">B&#275;</b></a>
+        </div>
+      </div>
+      <div class="eclipse">
+        <div class="disc"><img src="/images/optimized-webp/profile.webp" alt="Portrait of Omkar Khandalkar" fetchpriority="high" decoding="async"></div>
+        <p class="card"><b>Omkar Khandalkar</b><small>Senior Product Designer</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <h2>Four worlds,<br>untangled</h2>
+    <p class="intro">Each of these had too much going on. Here is what was in the way, and what was left when it was gone.</p>
+    <div class="cases">
+      <article class="case">
+        <div>
+          <h3><a href="/dam/">Media Library</a></h3>
+          <p class="threat">Media had to be reusable without ever breaking live content.</p>
+          <p class="what">A role-aware digital asset management module for K-12 publishers, inside Quantum CMS. Sold bundled, as an add-on or white-labelled.</p>
+          <p class="won">36 of 36 stories shipped in one quarter</p>
+          <p class="kind">Enterprise product, shipped October 2026</p>
+          <span class="go" aria-hidden="true">Read the case study</span>
+        </div>
+        <figure><img src="/images/dam/v2/cover.jpg" alt="" loading="lazy" decoding="async"></figure>
+      </article>
+      <article class="case">
+        <div>
+          <h3><a href="/ventura/">Ventura</a></h3>
+          <p class="threat">Comparing three mutual funds meant working through three separate pages.</p>
+          <p class="what">One screen that shows where up to three funds really differ, so people can choose for themselves.</p>
+          <p class="won">3 fund pages became 1 screen, with no fund called best</p>
+          <p class="kind">Concept feature for an Indian investing app</p>
+          <span class="go" aria-hidden="true">Read the case study</span>
+        </div>
+        <figure><img src="/images/ventura/v2-cover.jpg" alt="" loading="lazy" decoding="async"></figure>
+      </article>
+      <article class="case">
+        <div>
+          <h3><a href="/vc/">Virtual Classroom</a></h3>
+          <p class="threat">One live class was scattered across five different places.</p>
+          <p class="what">A single place for teachers to plan, launch, record and review live classes inside Quantum LMS.</p>
+          <p class="won">5 disconnected places became 1 class record</p>
+          <p class="kind">Enterprise product, under NDA</p>
+          <span class="go" aria-hidden="true">Read the case study</span>
+        </div>
+        <figure><img src="/images/optimized-webp/lms_cover.webp" alt="" loading="lazy" decoding="async"></figure>
+      </article>
+      <article class="case">
+        <div>
+          <h3><a href="/clio/">Clio</a></h3>
+          <p class="threat">A portfolio full of numbers, and no clear next step.</p>
+          <p class="what">An AI layer that notices what matters, explains why in plain language, and drafts a next step.</p>
+          <p class="won">Nothing happens until the user confirms the order</p>
+          <p class="kind">Concept redesign</p>
+          <span class="go" aria-hidden="true">Read the case study</span>
+        </div>
+        <figure><img src="/images/optimized-webp/Clio_cover.webp" alt="" loading="lazy" decoding="async"></figure>
+      </article>
+      <div class="all">
+        <p>There are more: Chitralo, Vastukala, Tryfit, AccessIQ, and three small games about my career.</p>
+        <a class="btn" href="/work/">See all projects</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cast" id="skills">
+    <div class="bigsun" aria-hidden="true"></div>
+    <header>
+      <h2>It takes<br>six of me</h2>
+      <p class="intro">Nobody untangles a product with one skill. These are the six I send in, usually in this order.</p>
+    </header>
+    <ul class="six">
+      <li>
+        <div class="fig"><svg viewBox="0 0 200 360" aria-hidden="true">
+          <path class="s" d="M62 360 74 178q4-26 26-26t28 26l16 182z"/><circle class="s" cx="98" cy="126" r="25"/>
+          <path class="s" d="M112 122 176 36q22 20 20 60z"/><ellipse class="s" cx="186" cy="65" rx="12" ry="32" transform="rotate(-16 186 65)"/>
+          <path class="s" d="M118 190l34-62 13 8-34 76z"/>
+          <path class="c" d="M88 200v132M112 214v118"/>
+        </svg></div>
+        <div class="ground"><h3>The<br>Listener</h3><p class="field">Research</p><p class="does">User interviews, usability testing, journey mapping, competitive analysis.</p></div>
+      </li>
+      <li>
+        <div class="fig"><svg viewBox="0 0 200 360" aria-hidden="true">
+          <path class="s" d="M100 104 176 262l-28 8v90H52v-90l-28-8z"/><circle class="s" cx="100" cy="92" r="24"/>
+          <path class="s" d="M52 84q48-20 96 0l-20-8q-4-34-28-34T72 76z"/>
+          <path class="s" d="M14 206h172v74H14z"/><path class="g" d="M20 212h160v62H20z"/>
+          <path d="M34 258q22-34 44-14t40-8 48-10" fill="none" stroke="#160c10" stroke-width="4" stroke-dasharray="7 7"/><path d="m158 218 14 14m0-14-14 14" stroke="#ee4e1d" stroke-width="6"/>
+        </svg></div>
+        <div class="ground"><h3>The<br>Mapmaker</h3><p class="field">Product design</p><p class="does">Enterprise UX, information architecture, interaction and responsive design.</p></div>
+      </li>
+      <li>
+        <div class="fig"><svg viewBox="0 0 200 360" aria-hidden="true">
+          <path class="s" d="M50 360V216q0-34 50-34t50 34v144h-38v-76H88v76z"/><circle class="s" cx="100" cy="156" r="24"/>
+          <path class="s" d="M50 236 26 128l20-6 34 84zM150 236l24-108-20-6-34 84z"/>
+          <path class="s" d="M20 76h160v52H20z"/><path class="s" d="M46 24h108v48H46z"/>
+          <path class="c" d="M74 76v52M128 76v52M100 26v44"/>
+        </svg></div>
+        <div class="ground"><h3>The<br>Mason</h3><p class="field">Design systems</p><p class="does">Component libraries, design tokens, patterns and documentation.</p></div>
+      </li>
+      <li>
+        <div class="fig"><svg viewBox="0 0 200 360" aria-hidden="true">
+          <path class="s" d="M40 360q2-150 34-196 12-12 26 0 34 46 38 196z"/><circle class="s" cx="86" cy="138" r="24"/>
+          <path class="s" d="M100 184 158 204l-4 18-62-8z"/><path class="s" d="M152 54h9v306h-9z"/>
+          <path class="s" d="M134 28h45l-7 62h-31z"/><path class="g" d="M145 40h23l-4 38h-15z"/><path class="s" d="m128 30 28-22 29 22z"/>
+          <path class="c" d="M66 232v104M92 232v104"/>
+        </svg></div>
+        <div class="ground"><h3>The<br>Lamplighter</h3><p class="field">Accessibility</p><p class="does">WCAG 2.2, ARIA patterns, heuristic evaluation. Nobody gets left in the dark.</p></div>
+      </li>
+      <li>
+        <div class="fig"><svg viewBox="0 0 200 360" aria-hidden="true">
+          <path class="s" d="M98 360H48l12-164q4-30 38-30z"/><path class="s" d="M98 88a28 28 0 0 0 0 62z"/>
+          <g stroke="#160c10" stroke-width="5" fill="none"><path d="M106 88a30 30 0 0 1 0 62M106 170q32 0 38 34l12 156M106 214l42 0M106 268l46 0M106 322l50 0M106 170v190M132 176l-26 38 44 54-44 54"/></g>
+          <g class="s"><circle cx="106" cy="88" r="7"/><circle cx="135" cy="119" r="7"/><circle cx="106" cy="150" r="7"/><circle cx="106" cy="214" r="7"/><circle cx="148" cy="214" r="7"/><circle cx="152" cy="268" r="7"/><circle cx="106" cy="322" r="7"/><circle cx="106" cy="268" r="5"/></g>
+          <circle class="g" cx="86" cy="116" r="4"/><path class="c" d="M66 222v110"/>
+        </svg></div>
+        <div class="ground"><h3>The<br>Interpreter</h3><p class="field">AI products</p><p class="does">Explainable AI, conversational UI, workflows that keep a human in the loop.</p></div>
+      </li>
+      <li>
+        <div class="fig"><svg viewBox="0 0 200 360" aria-hidden="true">
+          <path class="s" d="M34 360 48 196q4-28 34-28t36 28l10 164H92l-10-90-12 90z"/><circle class="s" cx="80" cy="140" r="25"/>
+          <path class="s" d="M100 190 148 104l16 9-44 104z"/><path class="s" d="m140 116 26-46 9 5-26 46z"/><path class="s" d="m142 48 48 27-15 27-48-27z"/>
+          <path class="s" d="M118 284h78q-6 22-32 24v30h20v22h-60v-22h18v-30q-22-4-24-24z"/>
+          <path class="c" d="m140 262-8-16M158 258v-20M176 262l8-16"/>
+          <path class="c" d="M56 230h50"/>
+        </svg></div>
+        <div class="ground"><h3>The<br>Smith</h3><p class="field">Front-end</p><p class="does">HTML, CSS, JavaScript, React, Next.js and Tailwind, so ideas stay buildable.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="path" id="experience">
+    <h2>The long<br>way here</h2>
+    <ol class="jobs">
+      <li><p class="when">Jul 2025 to now</p><div><h3>Senior Product Designer</h3><p class="at">Zeus Learning, Mumbai</p></div><p>Lead design strategy for enterprise LMS and CMS platforms, led a full UI revamp, and mentor junior designers.</p></li>
+      <li><p class="when">Aug 2023 to Jun 2025</p><div><h3>Associate UI/UX Designer</h3><p class="at">Zeus Learning, Mumbai</p></div><p>Owned UX end to end across LMS and CMS modules, and defined a centralised style guide on Angular Material.</p></li>
+      <li><p class="when">Jun to Aug 2023</p><div><h3>UI Developer, Consultant</h3><p class="at">MAI Labs, Remote</p></div><p>Designed and built the company website with Next.js, Tailwind CSS and a reusable component library.</p></li>
+      <li><p class="when">Jan to Apr 2023</p><div><h3>UX Designer, Intern</h3><p class="at">Organic Signal Media Services, Mumbai</p></div><p>Designed interfaces and flows, then built clickable prototypes and worked with developers through handoff.</p></li>
+      <li><p class="when">2019 to 2023</p><div><h3>B.E. Electronics and Telecommunication</h3><p class="at">Ramrao Adik Institute of Technology, Mumbai University</p></div><p>CGPA 8.89/10. Where I learned to ask how a system really behaves before deciding how it should look.</p></li>
+    </ol>
+  </section>
+
+  <section class="dawn" id="contact">
+    <div class="risen" aria-hidden="true"></div>
+    <div>
+      <h2>First light</h2>
+      <p class="ask">Hiring a product designer? Bring me the thing nobody can explain in one sentence. That&rsquo;s where I like to start.</p>
+      <a class="mail" href="mailto:oomkarsk6@gmail.com">oomkarsk6@gmail.com</a>
+    </div>
+    <footer class="foot">
+      <a href="/Omkar_Khandalkar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://www.linkedin.com/in/omkarkhandalkar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/omkark3" target="_blank" rel="noopener">Behance</a>
+      <a href="/">Main site</a>
+      <span>Designed and built in Mumbai</span>
+    </footer>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero'), stage = document.querySelector('.stage'), disc = document.querySelector('.disc');
+  const canvas = document.getElementById('tangle'), ctx = canvas.getContext('2d');
+  let W, H, cx, cy, R, strands, points, visible = true, chaos = 1.25, raf = 0;
+  const mouse = { x: -9999, y: -9999 };
+
+  function measure() {
+    const s = stage.getBoundingClientRect(), d = disc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    W = s.width; H = s.height; R = d.width / 2;
+    cx = d.left - s.left + R; cy = d.top - s.top + R;
+    canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const small = W < 821;
+    strands = small ? 44 : 84; points = small ? 96 : 150;
+    // Fixed random character per strand, so the tangle keeps its shape between frames.
+    seeds = Array.from({ length: strands }, (_, i) => { const r = n => { const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return v - Math.floor(v); }; return [r(1) * 6.28, r(2) * 6.28, r(3) * 6.28, .5 + r(4), 2 + Math.floor(r(5) * 3), 4 + Math.floor(r(6) * 4)]; });
+  }
+  let seeds = [];
+
+  // 1 = fully tangled, 0 = clean concentric rings.
+  function target() {
+    if (still.matches) return .16;
+    const box = hero.getBoundingClientRect(), pinned = box.height - innerHeight;
+    const run = pinned > innerHeight * .4 ? pinned : box.height * .55;
+    const p = Math.min(1, Math.max(0, -box.top / run));
+    return 1 - p * p * (3 - 2 * p);
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const reach = 200;
+    for (let i = 0; i < strands; i++) {
+      const [a, b, c, amp, f1, f2] = seeds[i], k = i / strands, base = R * (1.09 + k * .92);
+      ctx.beginPath();
+      for (let j = 0; j <= points; j++) {
+        const th = j / points * Math.PI * 2;
+        let q = chaos, x = cx + Math.cos(th) * base, y = cy + Math.sin(th) * base;
+        const dx = x - mouse.x, dy = y - mouse.y; // the cursor combs whatever it passes over
+        q *= 1 - .92 * Math.exp(-(dx * dx + dy * dy) / (reach * reach));
+        const wob = Math.sin(th * f1 + a + t * .22) * .34 + Math.sin(th * f2 + b - t * .3) * .17 + Math.sin(th * 11 + c + t * .5) * .04;
+        const r = Math.max(R * 1.05, base + R * wob * amp * q), turn = th + Math.sin(th * 3 + c + t * .15) * .42 * q;
+        x = cx + Math.cos(turn) * r; y = cy + Math.sin(turn) * r;
+        j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.closePath();
+      ctx.lineWidth = 1.7 - k * .9;
+      ctx.strokeStyle = `rgba(${255 - k * 28 | 0},${178 - k * 118 | 0},${84 - k * 62 | 0},${(.8 - k * .56).toFixed(3)})`;
+      ctx.stroke();
+    }
+  }
+
+  function frame(ms) {
+    raf = 0;
+    chaos += (target() - chaos) * .075;
+    draw(ms / 1000);
+    if (visible && !still.matches) raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (still.matches) { chaos = target(); draw(0); } else if (!raf) raf = requestAnimationFrame(frame); };
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(stage);
+  new ResizeObserver(() => { measure(); start(); }).observe(stage);
+  still.addEventListener('change', start);
+  if (matchMedia('(hover: hover)').matches) {
+    stage.addEventListener('pointermove', e => { const s = stage.getBoundingClientRect(); mouse.x = e.clientX - s.left; mouse.y = e.clientY - s.top; });
+    stage.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  }
+
+  // The mark in the menu is the same eclipse: the moon slides off the sun as you read.
+  let queued = false;
+  const phase = () => { queued = false; root.style.setProperty('--p', (scrollY / Math.max(1, root.scrollHeight - innerHeight)).toFixed(3)); };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(phase); } }, { passive: true });
+  measure(); start(); phase();
+  document.fonts?.ready.then(() => { measure(); start(); });
+})();
+</script>
+</body>
+</html>
