@@ -77,6 +77,9 @@
   // The floating button steps aside while the form itself is on screen.
   new IntersectionObserver(([e]) => $('header .pill').classList.toggle('off', e.isIntersecting), { rootMargin: '-15% 0px' }).observe($('#prebook'));
 
+  // Opening a question changes the page length, so scroll positions are measured again.
+  $$('.faq details').forEach((d) => d.addEventListener('toggle', () => setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 550)));
+
   /* ---------- Motion ---------- */
   if (!root.classList.contains('motion')) return;
   if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('motion'); return; }
@@ -180,7 +183,7 @@
   });
 
   // Headings rise out of the paper.
-  $$('.chat h2, .calls h2, .slip h2, .about h2, .author h2').forEach((h) => gsap.from(h, {
+  $$('.chat h2, .calls h2, .slip h2, .about h2, .parts h2, .author h2, .faq h2').forEach((h) => gsap.from(h, {
     yPercent: 60, clipPath: 'inset(0% -5% 110% -5%)', duration: 1.3, ease: 'expo.out', clearProps: 'all',
     scrollTrigger: { trigger: h, start: 'top 88%', once: true },
   }));
