@@ -1,0 +1,212 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+
+  /* ---------- Call log: 33 days per row, a lit dot is a night she called ---------- */
+  $$('.calls dd').forEach((dd) => {
+    const gap = +dd.dataset.gap;
+    for (let d = 0; d < 33; d++) {
+      const dot = document.createElement('i');
+      if (d % gap === 0) dot.className = 'on';
+      dd.append(dot);
+    }
+  });
+
+  /* ---------- Pre-booking form (Netlify Forms) ---------- */
+  const form = $('.slip'), stub = $('.stub'), btn = $('.slip button'), sendErr = $('.send');
+  const cleanPhone = (v) => {
+    const plus = v.trim().startsWith('+');
+    let d = v.replace(/\D/g, '');
+    if (plus) return d.length >= 8 && d.length <= 15 && (!d.startsWith('91') || /^91[6-9]\d{9}$/.test(d)) ? '+' + d : null;
+    if (d.length === 11 && d[0] === '0') d = d.slice(1);
+    if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    return /^[6-9]\d{9}$/.test(d) ? '+91' + d : null;
+  };
+  const rules = {
+    n: (v) => (v.trim().length > 1 ? '' : 'Enter your name.'),
+    p: (v) => (cleanPhone(v) ? '' : 'Enter a 10-digit mobile number, or start with + and your country code.'),
+  };
+  const check = (id) => {
+    const el = $('#' + id), msg = rules[id](el.value);
+    $('#' + id + '-e').textContent = msg;
+    msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid');
+    return !msg;
+  };
+  Object.keys(rules).forEach((id) => {
+    const el = $('#' + id);
+    el.addEventListener('input', () => el.hasAttribute('aria-invalid') && check(id));
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    sendErr.textContent = '';
+    const bad = Object.keys(rules).filter((id) => !check(id));
+    if (bad.length) return $('#' + bad[0]).focus();
+    const data = new URLSearchParams(new FormData(form));
+    data.set('name', data.get('name').trim());
+    data.set('phone', cleanPhone(data.get('phone')));
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: data.toString(),
+      });
+      if (!res.ok) throw new Error(res.status);
+      $('.who').textContent = ', ' + data.get('name').split(/\s+/)[0];
+      const done = () => {
+        form.hidden = true;
+        stub.hidden = false;
+        stub.focus({ preventScroll: true });
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      };
+      if (root.classList.contains('motion') && window.gsap) {
+        gsap.to(form, {
+          y: 260, rotation: 9, opacity: 0, duration: 0.7, ease: 'power2.in',
+          onComplete() { done(); gsap.from(stub, { y: -30, rotation: -3, opacity: 0, duration: 0.9, ease: 'expo.out' }); },
+        });
+      } else done();
+    } catch {
+      sendErr.textContent = 'Your pre-booking was not sent. Check your connection and try again, or message @inkbyomkar on Instagram.';
+      btn.disabled = false;
+      btn.textContent = 'Pre-book my copy';
+    }
+  });
+
+  // The floating button steps aside while the form itself is on screen.
+  new IntersectionObserver(([e]) => $('header .pill').classList.toggle('off', e.isIntersecting), { rootMargin: '-15% 0px' }).observe($('#prebook'));
+
+  /* ---------- Motion ---------- */
+  if (!root.classList.contains('motion')) return;
+  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('motion'); return; }
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  const small = '(max-aspect-ratio:1/1)';
+
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.09, anchors: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // The red line from the cover draws itself.
+  gsap.set('.flourish path', { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.to('.t2 .flourish path', { strokeDashoffset: 0, duration: 1.8, stagger: 0.35, ease: 'power2.inOut', delay: 0.3 });
+  gsap.to('.close .flourish path', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.close', start: 'top 65%', end: 'bottom 95%', scrub: 0.6 } });
+
+  // Drops are decoration, so they only exist when motion is welcome.
+  const drops = $('.drops');
+  for (let i = 0; i < 46; i++) {
+    const d = document.createElement('i');
+    d.style.cssText = `left:${(i * 37.7) % 104}%;opacity:${0.35 + (i % 5) * 0.13};animation-duration:${1.3 + (i % 7) * 0.17}s;animation-delay:-${(i * 0.31) % 3}s`;
+    drops.append(d);
+  }
+  const sizeRain = () => drops.style.setProperty('--h', $('.rain').offsetHeight + 'px');
+  sizeRain();
+  addEventListener('resize', sizeRain);
+  new IntersectionObserver(([e]) => drops.classList.toggle('on', e.isIntersecting)).observe($('.rain'));
+
+  const mm = gsap.matchMedia();
+  mm.add({ small, any: 'all' }, (ctx) => {
+    const isSmall = ctx.conditions.small;
+    const apart = isSmall ? 5 : 21;
+
+    // 1. Strangers: the two halves close.
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.meet', start: 'top top', end: '+=150%', pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true },
+    })
+      .to('.meet .title', { yPercent: -14, opacity: 0, duration: 0.3, ease: 'power1.in' }, 0)
+      .fromTo('.meet .l', { x: () => (-apart * innerWidth) / 100 }, { x: 0, duration: 0.6, ease: 'power2.inOut' }, 0.1)
+      .fromTo('.meet .r', { x: () => (apart * innerWidth) / 100 }, { x: 0, duration: 0.6, ease: 'power2.inOut' }, 0.1)
+      .fromTo('.cap', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.58)
+      .to({}, { duration: 0.2 });
+
+    // 2. Scraps drift into place.
+    $$('.scrap').forEach((s) => {
+      gsap.from(s, {
+        xPercent: +s.dataset.x * (isSmall ? 0.5 : 1.6), y: +s.dataset.y * 5, rotation: +s.dataset.r * 1.6,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: s.parentNode, start: 'top 100%', end: isSmall ? 'bottom 90%' : 'bottom 85%', scrub: 0.8 },
+      });
+    });
+
+    // 3a. The chat arrives one message at a time.
+    gsap.from('.msgs li', {
+      opacity: 0, y: 24, scale: 0.94, duration: 0.7, stagger: 0.42, ease: 'expo.out',
+      scrollTrigger: { trigger: '.msgs', start: 'top 72%', once: true },
+    });
+
+    // 3b. Her grapes cross the table.
+    gsap.timeline({ scrollTrigger: { trigger: '.table', start: 'center 82%', end: 'center 32%', scrub: 0.7 } })
+      .to('.grapes', { x: 385, ease: 'power1.inOut' });
+
+    // 3c. The call, line by line.
+    $$('.ln').forEach((l) => gsap.fromTo(l, { opacity: 0.12 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: l, start: 'top 82%', end: 'top 56%', scrub: true } }));
+
+    // 4. The tear. It opens from the top, she goes, he stays.
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.tear', start: 'top top', end: '+=230%', pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true },
+    })
+      .to({}, { duration: 0.18 })
+      .to('.tear .l', { rotation: -2.6, duration: 0.3, ease: 'power2.in' }, 0.18)
+      .to('.tear .r', { rotation: 2.6, duration: 0.3, ease: 'power2.in' }, 0.18)
+      .to('.tear .r', { x: () => innerWidth * 0.72, rotation: 9, duration: 0.55, ease: 'power2.in' }, 0.48)
+      .to('.tear .l', { x: () => innerWidth * (isSmall ? -0.12 : -0.06), rotation: -1, duration: 0.5, ease: 'power2.out' }, 0.5)
+      .from('.under h2', { opacity: 0, x: -50, duration: 0.3, ease: 'power2.out' }, 0.78)
+      .from('.under p', { opacity: 0, duration: 0.2 }, 1.02)
+      .to({}, { duration: 0.2 });
+
+    // 5. Night
+    $$('.calls dl>div').forEach((row) => gsap.from($$('i.on', row), {
+      opacity: 0, scale: 0, stagger: { amount: 0.9 }, duration: 0.5, ease: 'back.out(2)',
+      scrollTrigger: { trigger: row, start: 'top 82%', once: true },
+    }));
+    const q = $('.lasts');
+    if (!q.dataset.split) {
+      q.innerHTML = q.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(' ');
+      q.dataset.split = 1;
+    }
+    gsap.fromTo('.lasts span', { opacity: 0.14 }, { opacity: 1, stagger: 0.12, duration: 0.2, ease: 'none', scrollTrigger: { trigger: q, start: 'top 82%', end: 'bottom 62%', scrub: true } });
+
+    // 6. The book turns to face you.
+    gsap.fromTo('.vol', { rotateY: -52, rotateX: 8 }, { rotateY: -16, rotateX: 3, ease: 'none', scrollTrigger: { trigger: '.book', start: 'top 95%', end: 'center 45%', scrub: 0.8 } });
+  });
+
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+  addEventListener('load', () => ScrollTrigger.refresh());
+
+  /* ---------- Petals: coral before the tear, blue after it, as on the cover ---------- */
+  const cv = $('#petals'), c = cv.getContext('2d');
+  let W, H, ps;
+  const size = () => {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0);
+    ps = Array.from({ length: W < 800 ? 9 : 16 }, (_, i) => ({
+      x: Math.random() * W, y: Math.random() * H, s: 6 + Math.random() * 7, v: 0.35 + Math.random() * 0.5,
+      a: Math.random() * 6, w: 0.004 + Math.random() * 0.01, k: i % 5 === 4,
+    }));
+  };
+  size();
+  addEventListener('resize', size);
+  let after = false, last = scrollY;
+  ScrollTrigger.create({ trigger: '.night', start: 'top 60%', endTrigger: '.night', end: 'bottom 40%', onToggle: (s) => (after = s.isActive) });
+  gsap.ticker.add(() => {
+    if (document.hidden) return;
+    const dy = gsap.utils.clamp(-30, 30, scrollY - last);
+    last = scrollY;
+    c.clearRect(0, 0, W, H);
+    for (const p of ps) {
+      p.a += p.w; p.y += p.v - dy * 0.06 * p.v; p.x += Math.sin(p.a * 1.7) * 0.5 - 0.12;
+      if (p.y > H + 20) p.y = -20; if (p.y < -20) p.y = H + 20; if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.a * 2); c.scale(1, 0.55 + 0.35 * Math.sin(p.a * 3));
+      c.fillStyle = after || p.k ? '#7ea3d8' : '#ee6b78'; c.globalAlpha = after ? 0.5 : 0.65;
+      c.beginPath(); c.moveTo(-p.s, 0); c.quadraticCurveTo(0, -p.s * 0.9, p.s * 1.2, 0); c.quadraticCurveTo(0, p.s * 0.8, -p.s, 0); c.fill(); c.restore();
+    }
+  });
+})();
