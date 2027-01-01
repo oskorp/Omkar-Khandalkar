@@ -224,10 +224,19 @@
   <!-- 6. The book and the slip -->
   <section class="desk" id="prebook">
     <div class="desk-in">
-      <div class="book" role="img" aria-label="Front cover of The Heart Had No Syllabus by Omkar Khandalkar"><div class="spin"><div class="vol">
-        <div class="pages"></div><div class="spine"></div>
-        <img src="/thehearthadnosyllabus/img/cover-900.webp" srcset="/thehearthadnosyllabus/img/cover-480.webp 480w, /thehearthadnosyllabus/img/cover-900.webp 900w" sizes="(max-width:800px) 60vw, 380px" width="900" height="1440" alt="" loading="lazy">
-      </div></div></div>
+      <div class="book-side">
+        <div class="book"><div class="spin"><div class="vol">
+          <div class="pages"></div><div class="pages top"></div><div class="pages foot"></div>
+          <img class="back" src="/thehearthadnosyllabus/img/book-back.webp" width="719" height="1024" alt="Back cover: Some lessons are never found in textbooks. In the familiar corners of a campus, two lives meet, and, for a while, seem to belong to the same story. But affection does not always arrive with answers, and not every beginning promises a lasting end. Because sometimes, the hardest lessons are the ones the heart was never taught." loading="lazy" draggable="false">
+          <img class="spine" src="/thehearthadnosyllabus/img/book-spine.webp" width="92" height="1024" alt="" loading="lazy" draggable="false">
+          <img class="front" src="/thehearthadnosyllabus/img/book-front.webp" width="719" height="1024" alt="Front cover of The Heart Had No Syllabus by Omkar Khandalkar" loading="lazy" draggable="false">
+        </div></div></div>
+        <div class="sides" role="group" aria-label="Turn the book">
+          <button type="button" data-y="24" aria-pressed="true">Front</button>
+          <button type="button" data-y="78" aria-pressed="false">Spine</button>
+          <button type="button" data-y="158" aria-pressed="false">Back</button>
+        </div>
+      </div>
 
       <div class="slip-wrap">
         <form class="slip" name="book-prebooking" method="POST" action="https://script.google.com/macros/s/AKfycbx47pkdIV650ETdXX61mYM42dObK2YYSht2YbXPJz-mSMrvr0XlwLAJb2hLvcZHaV6D/exec" novalidate>

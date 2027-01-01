@@ -79,6 +79,48 @@
   // Opening a question changes the page length, so scroll positions are measured again.
   $$('.faq details').forEach((d) => d.addEventListener('toggle', () => setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 550)));
 
+  /* ---------- The book: one angle, set by scrolling, dragging or the three buttons ---------- */
+  const spin = $('.spin'), vol = $('.vol'), sides = $$('.sides button');
+  const pose = { y: 24 };
+  let held = false, grab = null; // held: the reader has turned the book, so scrolling leaves it alone.
+  const drawBook = () => {
+    vol.style.transform = `rotateX(-5deg) rotateY(${pose.y}deg)`;
+    $('.book').style.setProperty('--wide', 0.3 + 0.7 * Math.abs(Math.cos(pose.y * Math.PI / 180))); // The shadow narrows edge-on.
+  };
+  const turn = (y, duration = 1.1, ease = 'power3.out') => {
+    const a = ((y % 360) + 360) % 360, side = a < 58 || a > 270 ? 0 : a < 112 ? 1 : 2;
+    sides.forEach((b, i) => b.setAttribute('aria-pressed', i === side));
+    if (root.classList.contains('motion') && window.gsap) gsap.to(pose, { y, duration, ease, overwrite: true, onUpdate: drawBook });
+    else { pose.y = y; drawBook(); }
+  };
+  // From wherever the book is, go the short way round.
+  sides.forEach((b) => b.addEventListener('click', () => {
+    held = true;
+    const to = +b.dataset.y;
+    turn(to + Math.round((pose.y - to) / 360) * 360, 1.4);
+  }));
+  spin.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    held = true;
+    grab = { x: e.clientX, y: pose.y, v: 0, px: e.clientX, t: e.timeStamp };
+    spin.setPointerCapture(e.pointerId);
+  });
+  spin.addEventListener('pointermove', (e) => {
+    if (!grab) return;
+    const dt = Math.max(e.timeStamp - grab.t, 1);
+    grab.v = grab.v * 0.6 + ((e.clientX - grab.px) / dt) * 0.4;
+    grab.px = e.clientX; grab.t = e.timeStamp;
+    turn(grab.y + (e.clientX - grab.x) * 0.55, 0.25);
+  });
+  // Let go and it coasts on a little, as a real book on a table would.
+  ['pointerup', 'pointercancel'].forEach((n) => spin.addEventListener(n, (e) => {
+    if (!grab) return;
+    const fling = e.timeStamp - grab.t < 80 ? Math.max(-150, Math.min(150, grab.v * 130)) : 0;
+    const y = grab.y + (grab.px - grab.x) * 0.55 + fling;
+    grab = null;
+    turn(y, 1.4);
+  }));
+
   /* ---------- Motion ---------- */
   if (!root.classList.contains('motion')) return;
   if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('motion'); return; }
@@ -177,8 +219,9 @@
     }
     gsap.fromTo('.lasts span', { opacity: 0.14 }, { opacity: 1, stagger: 0.12, duration: 0.2, ease: 'none', scrollTrigger: { trigger: q, start: 'top 82%', end: 'bottom 62%', scrub: true } });
 
-    // 6. The book turns to face you.
-    gsap.fromTo('.vol', { rotateY: -52, rotateX: 8 }, { rotateY: -16, rotateX: 3, ease: 'none', scrollTrigger: { trigger: '.book', start: 'top 95%', end: 'center 45%', scrub: 0.8 } });
+    // 6. The book turns from its back, past the spine, to face you.
+    const face = (s) => { if (!held) turn(172 - 148 * s.progress, 0.9); };
+    ScrollTrigger.create({ trigger: '.book', start: 'top 92%', end: 'center 50%', onUpdate: face, onRefresh: face });
   });
 
   // Headings rise out of the paper.
@@ -188,14 +231,9 @@
   }));
 
   /* ---------- Touch and cursor ---------- */
-  // The book can be turned by dragging; it swings back when released.
-  const spin = $('.spin');
+  // The book leans a little toward the cursor.
   const ry = gsap.quickTo(spin, 'rotationY', { duration: 0.6, ease: 'power3.out' });
   const rx = gsap.quickTo(spin, 'rotationX', { duration: 0.6, ease: 'power3.out' });
-  let grab = null;
-  spin.addEventListener('pointerdown', (e) => { grab = e.clientX; spin.setPointerCapture(e.pointerId); });
-  spin.addEventListener('pointermove', (e) => { if (grab !== null) ry(gsap.utils.clamp(-45, 62, (e.clientX - grab) * 0.35)); });
-  ['pointerup', 'pointercancel'].forEach((n) => spin.addEventListener(n, () => { grab = null; ry(0); rx(0); }));
 
   // Scraps lift under the cursor, or on a tap.
   const lift = (s) => $$('.scrap').forEach((o) => o.classList.toggle('up', o === s));
@@ -214,9 +252,9 @@
     const look = (e) => {
       const nx = (e.clientX / innerWidth) * 2 - 1, ny = (e.clientY / innerHeight) * 2 - 1;
       if (scrollY < innerHeight * 3) move.forEach((m) => { m.x(nx * m.dx + m.off); m.y(Math.abs(ny) * m.dy); });
-      if (grab === null) {
+      if (!grab) {
         const r = spin.getBoundingClientRect();
-        if (r.top < innerHeight && r.bottom > 0) { ry(nx * 14); rx(-ny * 6); }
+        if (r.top < innerHeight && r.bottom > 0) { ry(nx * 9); rx(-ny * 5); }
       }
     };
     addEventListener('pointermove', look, { passive: true });
@@ -259,7 +297,7 @@
     wind.x = e.clientX; wind.y = e.clientY;
   }, { passive: true });
   addEventListener('click', (e) => {
-    if (!e.clientX || e.target.closest('form')) return;
+    if (!e.clientX || e.target.closest('form, .book-side')) return;
     for (let i = 0; i < 8 && loose.length < 40; i++) {
       const t = Math.random() * 6.3, f = 1.5 + Math.random() * 3.5;
       loose.push({ x: e.clientX, y: e.clientY, s: 5 + Math.random() * 6, v: 0.8, a: t, w: 0.02, k: i % 4 === 3, vx: Math.cos(t) * f, vy: Math.sin(t) * f - 1.5, life: 1 });
