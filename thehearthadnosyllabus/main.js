@@ -13,7 +13,7 @@
     }
   });
 
-  /* ---------- Pre-booking form (FormSubmit emails each one to Omkar) ---------- */
+  /* ---------- Pre-booking form (Web3Forms emails each one to Omkar) ---------- */
   const form = $('.slip'), stub = $('.stub'), btn = $('.slip button'), sendErr = $('.send');
   const cleanPhone = (v) => {
     const plus = v.trim().startsWith('+');
@@ -45,17 +45,16 @@
     const data = new URLSearchParams(new FormData(form));
     data.set('name', data.get('name').trim());
     data.set('phone', cleanPhone(data.get('phone')));
-    data.set('_subject', `New pre-booking from ${data.get('name')}: The Heart Had No Syllabus`);
+    data.set('subject', `New pre-booking from ${data.get('name')}: The Heart Had No Syllabus`);
     btn.disabled = true;
     btn.textContent = 'Sending…';
     try {
-      const res = await fetch(form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      const res = await fetch(form.getAttribute('action'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body: data.toString(),
       });
-      // FormSubmit answers with the text "true" or "false".
-      if (!res.ok || String((await res.json()).success) !== 'true') throw new Error(res.status);
+      if (!res.ok || !(await res.json()).success) throw new Error(res.status);
       $('.who').textContent = ', ' + data.get('name').split(/\s+/)[0];
       const done = () => {
         form.hidden = true;
