@@ -13,7 +13,7 @@
     }
   });
 
-  /* ---------- Pre-booking form (Netlify Forms) ---------- */
+  /* ---------- Pre-booking form (Formspree emails each one to Omkar) ---------- */
   const form = $('.slip'), stub = $('.stub'), btn = $('.slip button'), sendErr = $('.send');
   const cleanPhone = (v) => {
     const plus = v.trim().startsWith('+');
@@ -45,12 +45,13 @@
     const data = new URLSearchParams(new FormData(form));
     data.set('name', data.get('name').trim());
     data.set('phone', cleanPhone(data.get('phone')));
+    data.set('_subject', `New pre-booking from ${data.get('name')}: The Heart Had No Syllabus`);
     btn.disabled = true;
     btn.textContent = 'Sending…';
     try {
       const res = await fetch(form.getAttribute('action'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body: data.toString(),
       });
       if (!res.ok) throw new Error(res.status);
