@@ -122,6 +122,8 @@
       .to('.meet .title', { yPercent: -14, opacity: 0, duration: 0.3, ease: 'power1.in' }, 0)
       .fromTo('.meet .l', { x: () => (-apart * innerWidth) / 100 }, { x: 0, duration: 0.6, ease: 'power2.inOut' }, 0.1)
       .fromTo('.meet .r', { x: () => (apart * innerWidth) / 100 }, { x: 0, duration: 0.6, ease: 'power2.inOut' }, 0.1)
+      // On phones the art starts small to clear the title, then grows into the space it leaves.
+      .to('.meet .art', { scale: () => (isSmall ? gsap.utils.clamp(1, 1.3, (innerWidth * 0.6) / $('.meet .art').offsetWidth) : 1), duration: 0.6, ease: 'power2.inOut' }, 0.1)
       .fromTo('.cap', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.58)
       .to({}, { duration: 0.2 });
 
@@ -177,6 +179,59 @@
     gsap.fromTo('.vol', { rotateY: -52, rotateX: 8 }, { rotateY: -16, rotateX: 3, ease: 'none', scrollTrigger: { trigger: '.book', start: 'top 95%', end: 'center 45%', scrub: 0.8 } });
   });
 
+  // Headings rise out of the paper.
+  $$('.chat h2, .calls h2, .slip h2, .about h2, .author h2').forEach((h) => gsap.from(h, {
+    yPercent: 60, clipPath: 'inset(0% -5% 110% -5%)', duration: 1.3, ease: 'expo.out', clearProps: 'all',
+    scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+  }));
+
+  /* ---------- Touch and cursor ---------- */
+  // The book can be turned by dragging; it swings back when released.
+  const spin = $('.spin');
+  const ry = gsap.quickTo(spin, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+  const rx = gsap.quickTo(spin, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+  let grab = null;
+  spin.addEventListener('pointerdown', (e) => { grab = e.clientX; spin.setPointerCapture(e.pointerId); });
+  spin.addEventListener('pointermove', (e) => { if (grab !== null) ry(gsap.utils.clamp(-45, 62, (e.clientX - grab) * 0.35)); });
+  ['pointerup', 'pointercancel'].forEach((n) => spin.addEventListener(n, () => { grab = null; ry(0); rx(0); }));
+
+  // Scraps lift under the cursor, or on a tap.
+  const lift = (s) => $$('.scrap').forEach((o) => o.classList.toggle('up', o === s));
+  $$('.scrap').forEach((s) => {
+    s.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && lift(s));
+    s.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && lift(null));
+    s.addEventListener('click', (e) => e.pointerType !== 'mouse' && lift(s.classList.contains('up') ? null : s));
+  });
+
+  gsap.matchMedia().add('(hover: hover) and (pointer: fine)', () => {
+    // He and she drift gently with the cursor; the title moves the other way.
+    // The offset keeps each picture pushed past its torn edge, so no gap opens there.
+    const move = [['.meet .l .art', 9, 7, 9], ['.meet .r .art', 9, 7, -9], ['.meet .branch', -12, -8, 0], ['h1', -9, -6, 0]].map(([s, dx, dy, off]) => ({
+      x: gsap.quickTo(s, 'x', { duration: 1.1, ease: 'power3.out' }), y: gsap.quickTo(s, 'y', { duration: 1.1, ease: 'power3.out' }), dx, dy, off,
+    }));
+    const look = (e) => {
+      const nx = (e.clientX / innerWidth) * 2 - 1, ny = (e.clientY / innerHeight) * 2 - 1;
+      if (scrollY < innerHeight * 3) move.forEach((m) => { m.x(nx * m.dx + m.off); m.y(Math.abs(ny) * m.dy); });
+      if (grab === null) {
+        const r = spin.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) { ry(nx * 14); rx(-ny * 6); }
+      }
+    };
+    addEventListener('pointermove', look, { passive: true });
+
+    // Buttons lean toward the cursor.
+    $$('.pill, .slip button').forEach((b) => {
+      const k = b.matches('.pill') ? 0.3 : 0.05;
+      const x = gsap.quickTo(b, 'x', { duration: 0.6, ease: 'power3.out' }), y = gsap.quickTo(b, 'y', { duration: 0.6, ease: 'power3.out' });
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        x((e.clientX - r.left - r.width / 2) * k); y((e.clientY - r.top - r.height / 2) * k * 1.3);
+      });
+      b.addEventListener('pointerleave', () => { x(0); y(0); });
+    });
+    return () => removeEventListener('pointermove', look);
+  });
+
   document.fonts.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
 
@@ -194,6 +249,20 @@
   };
   size();
   addEventListener('resize', size);
+  // The cursor stirs the petals, and a tap or click lets a few more go.
+  const wind = { x: -999, y: -999, vx: 0, vy: 0 }, loose = [];
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    wind.vx = gsap.utils.clamp(-24, 24, e.clientX - wind.x); wind.vy = gsap.utils.clamp(-24, 24, e.clientY - wind.y);
+    wind.x = e.clientX; wind.y = e.clientY;
+  }, { passive: true });
+  addEventListener('click', (e) => {
+    if (!e.clientX || e.target.closest('form')) return;
+    for (let i = 0; i < 8 && loose.length < 40; i++) {
+      const t = Math.random() * 6.3, f = 1.5 + Math.random() * 3.5;
+      loose.push({ x: e.clientX, y: e.clientY, s: 5 + Math.random() * 6, v: 0.8, a: t, w: 0.02, k: i % 4 === 3, vx: Math.cos(t) * f, vy: Math.sin(t) * f - 1.5, life: 1 });
+    }
+  });
   let after = false, last = scrollY;
   ScrollTrigger.create({ trigger: '.night', start: 'top 60%', endTrigger: '.night', end: 'bottom 40%', onToggle: (s) => (after = s.isActive) });
   gsap.ticker.add(() => {
@@ -201,11 +270,17 @@
     const dy = gsap.utils.clamp(-30, 30, scrollY - last);
     last = scrollY;
     c.clearRect(0, 0, W, H);
-    for (const p of ps) {
+    wind.vx *= 0.9; wind.vy *= 0.9;
+    for (let i = loose.length; i--;) if ((loose[i].life -= 0.009) <= 0) loose.splice(i, 1);
+    for (const p of ps.concat(loose)) {
+      const near = 1 - Math.hypot(p.x - wind.x, p.y - wind.y) / 150;
+      p.vx = (p.vx || 0) * 0.96 + (near > 0 ? wind.vx * near * 0.05 : 0);
+      p.vy = (p.vy || 0) * 0.96 + (near > 0 ? wind.vy * near * 0.05 : 0);
+      p.x += p.vx; p.y += p.vy;
       p.a += p.w; p.y += p.v - dy * 0.06 * p.v; p.x += Math.sin(p.a * 1.7) * 0.5 - 0.12;
       if (p.y > H + 20) p.y = -20; if (p.y < -20) p.y = H + 20; if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
       c.save(); c.translate(p.x, p.y); c.rotate(p.a * 2); c.scale(1, 0.55 + 0.35 * Math.sin(p.a * 3));
-      c.fillStyle = after || p.k ? '#7ea3d8' : '#ee6b78'; c.globalAlpha = after ? 0.5 : 0.65;
+      c.fillStyle = after || p.k ? '#7ea3d8' : '#ee6b78'; c.globalAlpha = (after ? 0.5 : 0.65) * Math.min(1, (p.life ?? 1) * 2);
       c.beginPath(); c.moveTo(-p.s, 0); c.quadraticCurveTo(0, -p.s * 0.9, p.s * 1.2, 0); c.quadraticCurveTo(0, p.s * 0.8, -p.s, 0); c.fill(); c.restore();
     }
   });
