@@ -13,7 +13,7 @@
     }
   });
 
-  /* ---------- Pre-booking form (Netlify Forms) ---------- */
+  /* ---------- Pre-booking form (Web3Forms emails each one to Omkar) ---------- */
   const form = $('.slip'), stub = $('.stub'), btn = $('.slip button'), sendErr = $('.send');
   const cleanPhone = (v) => {
     const plus = v.trim().startsWith('+');
@@ -51,10 +51,10 @@
     try {
       const res = await fetch(form.getAttribute('action'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body: data.toString(),
       });
-      if (!res.ok) throw new Error(res.status);
+      if (!res.ok || !(await res.json()).success) throw new Error(res.status);
       $('.who').textContent = ', ' + data.get('name').split(/\s+/)[0];
       const done = () => {
         form.hidden = true;
