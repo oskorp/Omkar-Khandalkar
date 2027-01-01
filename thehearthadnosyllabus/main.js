@@ -79,6 +79,20 @@
   // Opening a question changes the page length, so scroll positions are measured again.
   $$('.faq details').forEach((d) => d.addEventListener('toggle', () => setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 550)));
 
+  /* ---------- The song: YouTube's player loads only when someone asks for it ---------- */
+  $('.play').addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.title = 'I Think They Call This Love by Matthew Ifield, on YouTube';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without it.
+    f.src = `https://www.youtube-nocookie.com/embed/${e.currentTarget.dataset.id}?autoplay=1&playsinline=1&rel=0`;
+    e.currentTarget.replaceWith(f);
+    f.focus({ preventScroll: true });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  });
+
   /* ---------- The book: one angle, set by scrolling, dragging or the three buttons ---------- */
   const spin = $('.spin'), vol = $('.vol'), sides = $$('.sides button');
   const pose = { y: 24 };

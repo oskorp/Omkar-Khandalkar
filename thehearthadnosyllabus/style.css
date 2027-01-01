@@ -122,6 +122,14 @@ html:not(.motion) .tear .panel.r{display:none} html:not(.motion) .tear .panel.l{
 .calls dd i{width:clamp(5px,.85vw,11px);aspect-ratio:1;border-radius:50%;background:#33406c} .calls dd i.on{background:#ffb3ae}
 .lasts{max-width:1300px;margin:clamp(110px,16vw,240px) auto 0;font-size:clamp(2.6rem,7.6vw,7.6rem);line-height:.98;letter-spacing:-.025em}
 
+.song{max-width:1300px;margin:clamp(90px,12vw,170px) auto 0;display:flex;align-items:center;flex-wrap:wrap;gap:24px clamp(24px,3vw,44px)}
+.song>div:last-child{flex:1 1 260px}
+.play{flex:none;display:grid;place-items:center;width:clamp(84px,8vw,112px);aspect-ratio:1;border-radius:50%;background:var(--red);touch-action:manipulation;transition:background .2s,scale .3s var(--out)}
+.play:hover{background:#d01a2c;scale:1.05} .play:active{scale:.96} .play svg{width:46%;fill:#fff}
+.song h2{font:italic 400 1.35rem/1.2 var(--serif);letter-spacing:0;color:#ffb3ae} .track{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;margin:.15em 0 .3em}
+.credit{font:400 1rem/1.5 var(--ui);color:#b9c6e6} .credit a{color:inherit} .song :focus-visible{outline-color:#ffb3ae}
+.song iframe{flex:0 1 620px;width:100%;min-width:min(100%,300px);aspect-ratio:16/9;min-height:204px;border:0;border-radius:4px;background:#000;position:relative;z-index:9}
+
 /* desk */
 .desk{position:relative;z-index:3;margin-top:-20px;background:var(--paper) var(--grain);clip-path:var(--tTop);padding:clamp(90px,11vw,160px) var(--gut) clamp(70px,9vw,130px)}
 .desk-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:center}
