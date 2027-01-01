@@ -79,19 +79,38 @@
   // Opening a question changes the page length, so scroll positions are measured again.
   $$('.faq details').forEach((d) => d.addEventListener('toggle', () => setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 550)));
 
-  /* ---------- The song: YouTube's player loads only when someone asks for it ---------- */
-  $('.play').addEventListener('click', (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
+  /* ---------- The song: starts when a reader reaches it, or when they press play ---------- */
+  const song = $('.song');
+  const playSong = (byHand) => {
+    const play = $('.play', song);
+    if (!play) return;
     const f = document.createElement('iframe');
     f.title = 'I Think They Call This Love by Matthew Ifield, on YouTube';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without it.
-    f.src = `https://www.youtube-nocookie.com/embed/${e.currentTarget.dataset.id}?autoplay=1&playsinline=1&rel=0`;
-    e.currentTarget.replaceWith(f);
-    f.focus({ preventScroll: true });
+    f.src = `https://www.youtube-nocookie.com/embed/${play.dataset.id}?autoplay=1&playsinline=1&rel=0`;
+    play.replaceWith(f);
+    if (byHand) f.focus({ preventScroll: true });
     if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  $('.play').addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    playSong(true);
   });
+  // Browsers block sound until the reader has tapped, clicked or pressed a key somewhere on the page.
+  // So it starts by itself from that moment on, and the play button stays for everyone else.
+  if (root.classList.contains('motion')) {
+    let inView = false, touched = false;
+    const auto = () => {
+      if (inView && (navigator.userActivation ? navigator.userActivation.hasBeenActive : touched)) playSong(false);
+    };
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; auto(); }, { threshold: 0.6 }).observe(song);
+    ['click', 'keydown'].forEach((n) => addEventListener(n, (e) => {
+      touched = true;
+      if (!e.target.closest?.('a, button, input, summary')) auto();
+    }));
+  }
 
   /* ---------- The book: one angle, set by scrolling, dragging or the three buttons ---------- */
   const spin = $('.spin'), vol = $('.vol'), sides = $$('.sides button');
