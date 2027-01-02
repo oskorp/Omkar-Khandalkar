@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EPFO Simplifier case study</title>
+<meta name="claude:search" content="An interactive, long-form product design case study for EPFO Simplifier, a mobile app that helps Indian provident fund members find account problems before they file a withdrawal claim. Green and white page with chapter navigation, small games, a journey map, a before and after slider and the working app running inside phone frames. UX portfolio case study, EPF, PF withdrawal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How I designed and built an app that finds PF claim problems before you file.">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar"><span>EPFO Simplifier case study</span><a class="pill" href="#try">Try the app</a></header>
+
+<div class="shell">
+<nav class="rail" aria-label="Chapters"><p>EPFO Simplifier</p><ol id="rail"></ol></nav>
+
+<main id="main">
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">Self-started product, mobile web app</p>
+  <h1 id="t">Fix it before you file it.</h1>
+  <p class="lede">About one in five PF claims was rejected in 2024-25, and the common reasons are already there before anyone presses submit. This is how I designed and built an app that finds them first.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="#try">Try the app</a><a class="btn btn-outline" href="#follow">See the walkthrough</a></div>
+  <div class="cover"><img src="img/app-amount.webp" alt="Withdrawal screen: you could withdraw up to Rs 1,75,197" width="780" height="1688"><img src="img/app-claim.webp" alt="Claim tracker with four plain stages" width="780" height="1688"><img src="img/app-home.webp" alt="Home screen: total PF balance and an account health card saying 2 to fix" width="780" height="1688"></div>
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Product manager, designer and tech lead</dd></div>
+    <div><dt>Users</dt><dd>Salaried people in India with a PF account</dd></div>
+    <div><dt>Made with</dt><dd>FigJam, Google Docs and Claude</dd></div>
+    <div><dt>When</dt><dd>December 2026</dd></div>
+  </dl>
+  <p class="status"><b>Where it stands.</b> The app works, but it hasn’t launched. I’ve tested it with sample data and a look-alike passbook, not with real members yet. It is my own project and has no link to EPFO.</p>
+</section>
+
+<section class="ch" id="brief" aria-labelledby="h-brief">
+  <p class="kick">The brief</p>
+  <h2 class="wh" id="h-brief">The goal I set, <em>and what I made.</em></h2>
+  <p>EPF is the retirement saving that comes out of a salary in India every month. EPFO is the government body that runs it. I wanted one calm place where any member could open their account for the first time, manage it, and take money out without a surprise.</p>
+  <div class="stage" id="stage" role="img" aria-label="Three records for the same person. EPFO and the bank say Rahul S Patil. Aadhaar says Rahul Patil. The name row does not match.">
+    <div class="strip"></div>
+    <div class="rc r0"><b>EPFO</b><span><small>Name</small>Rahul S Patil</span><span><small>Birth date</small>14 Aug 1996</span><span><small>Mobile</small>Ends 210</span></div>
+    <div class="rc r1"><b>Aadhaar</b><span><small>Name</small>Rahul Patil</span><span><small>Birth date</small>14 Aug 1996</span><span><small>Mobile</small>Ends 210</span></div>
+    <div class="rc r2"><b>Bank</b><span><small>Name</small>Rahul S Patil</span><span><small>Birth date</small>14 Aug 1996</span><span><small>Mobile</small>Ends 210</span></div>
+  </div>
+  <div class="tw brief"><table><caption>What the product had to do, and where I answer it</caption><thead><tr><th scope="col">The need</th><th scope="col">My answer, in one line</th><th scope="col">Read</th></tr></thead><tbody>
+    <tr><th scope="row">Get in for the first time</th><td>A short guide from payslip to an active account, with checks before the face scan</td><td><a href="#follow">07</a></td></tr>
+    <tr><th scope="row">See everything in one place</th><td>One balance across old and new jobs, read from your own passbook</td><td><a href="#ways">06</a></td></tr>
+    <tr><th scope="row">Avoid a rejected claim</th><td>Seven account checks, each with a fix and a message ready for HR</td><td><a href="#catch">05</a></td></tr>
+    <tr><th scope="row">Know how much you can take</th><td>One amount in rupees, worked out from the rules in force today</td><td><a href="#system">10</a></td></tr>
+    <tr><th scope="row">Recover from a rejection</th><td>EPFO’s wording turned into a reason and three steps</td><td><a href="#edge">12</a></td></tr>
+    <tr><th scope="row">Be safe to trust</th><td>No password, no OTP, no server, and no way to move money</td><td><a href="#trust">13</a></td></tr>
+  </tbody></table></div>
+  <ol class="tl"><li><b>20 December</b>Project plan, desk research, competitor review and a survey and interview kit.</li><li><b>Same week</b>A design system with 14 components, and 9 low-fi screens.</li><li><b>26 December</b>A working app with 18 screens, tested end to end.</li><li class="next"><b>Next</b>12 to 15 interviews and a survey. Not done yet.</li></ol>
+</section>
+
+<section class="ch" id="minute" aria-labelledby="h-minute">
+  <p class="kick">The problem, in a minute</p>
+  <h2 class="wh" id="h-minute">Before you read on, <em>check a claim yourself.</em></h2>
+  <p class="big">Rahul needs money from his PF. EPFO, Aadhaar and his bank each hold a record of him.</p>
+  <p>You’ll see each record for three seconds. Then one question.</p>
+  <div class="demo" id="game"><div class="g-stage" id="gStage" aria-live="polite"><button class="btn btn-primary" id="gStart" type="button">Show me the records</button></div><div class="g-foot"><div class="g-time" aria-hidden="true"><i></i></div><span id="gNote">Three records, three seconds each</span></div></div>
+  <p style="margin-top:1.4rem">Members don’t see these three side by side. They find out after they file, when the claim comes back.</p>
+</section>
+
+<section class="ch" id="scene" aria-labelledby="h-scene">
+  <p class="kick"><b>01</b> / 15 &nbsp;The scene</p>
+  <h2 class="wh" id="h-scene">One PF account. <em>Five front doors.</em></h2>
+  <p>EPFO gives members five official ways in. Each does part of the job, and none tells you whether your claim is ready. Open each door.</p>
+  <div class="doors" id="doors" role="group" aria-label="Official EPFO channels"></div>
+  <div class="door-say" id="doorSay" aria-live="polite"></div>
+  <div class="goal"><span>The goal</span><p>Help any member know what is wrong, what to do about it and how much they can take, before they go to the official site.</p></div>
+</section>
+
+<section class="ch" id="five" aria-labelledby="h-five">
+  <p class="kick"><b>02</b> / 15 &nbsp;One in five</p>
+  <h2 class="wh" id="h-five">Fewer claims fail now. <em>The reasons haven’t changed.</em></h2>
+  <p>Members filed about 7.96 crore claims in 2024-25, and about 1.74 crore were rejected. Here is what that means for every 100 claims.</p>
+  <div class="demo"><div class="seg" id="yearSeg" role="group" aria-label="Period"><button type="button" data-y="0" aria-pressed="false">2021-22</button><button type="button" data-y="1" aria-pressed="true">2024-25</button><button type="button" data-y="2" aria-pressed="false">Late 2026</button></div><div class="hundred"><div class="dots" id="dots" aria-hidden="true"></div><div aria-live="polite"><strong id="yNum"></strong><p id="ySay"></p></div></div></div>
+  <p class="note">Sources: EPFO annual report via Business Today, 7 July 2026. Late 2026 is the Labour Ministry’s figure, reported by Upstox in November 2026. The periods differ, so treat this as a direction and not a clean trend.</p>
+  <p class="big" style="margin-top:2.2rem">A name spelled two ways. A bank account nobody verified. An old boss who never marked the exit date.</p>
+  <p>These are the kinds of causes Business Today lists. All of them exist before the claim does. That became my main idea: <strong>don’t make filing nicer, make the account ready to file.</strong></p>
+</section>
+
+<section class="ch" id="who" aria-labelledby="h-who">
+  <p class="kick"><b>03</b> / 15 &nbsp;Where it breaks</p>
+  <h2 class="wh" id="h-who">Rahul wants his money, <em>not a course in PF.</em></h2>
+  <p>I mapped one journey, from the first payslip to money in the bank. Pick a stage to see what happens. Then switch on the app.</p>
+  <div class="demo jm" id="jm"><div class="seg" role="group" aria-label="Journey version"><button type="button" data-m="now" aria-pressed="true">Today</button><button type="button" data-m="app" aria-pressed="false">With Simplifier</button></div><svg id="jmSvg" viewBox="0 0 800 220" role="img" aria-label="How sure Rahul feels across eight stages. Today it dips at Verify, Decide and Track. With Simplifier it is higher, but still dips at Verify because HR has to approve fixes."></svg><div class="jm-tabs" id="jmTabs" role="group" aria-label="Stage"></div><div class="jm-say" id="jmSay" aria-live="polite"></div></div>
+  <p class="note">Rahul, his lines and the shape of this curve are my working picture from desk research. They are not interview findings.</p>
+  <p style="margin-top:1.8rem">He is one of six people I planned for. The others are a first-jobber, someone who has just left a job, a retiree or family member, someone who isn’t comfortable in English, and a job switcher with PF in several places.</p>
+</section>
+
+<section class="ch" id="others" aria-labelledby="h-others">
+  <p class="kick"><b>04</b> / 15 &nbsp;Who else helps</p>
+  <h2 class="wh" id="h-others">Tracking is free. <em>Fixing starts at Rs 2,000.</em></h2>
+  <p>I compared the official channels, the finance apps and the paid services. Finance apps show you the number. Paid services fix the problem, for a fee and often with your documents. Nobody gave members the check itself, free.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways"><table class="comp"><thead><tr><th scope="col"></th><th scope="col">EPFO portal</th><th scope="col">UMANG</th><th scope="col">Finance apps (INDmoney)</th><th scope="col">Paid help (FinRight)</th><th scope="col">EPFO Simplifier today</th></tr></thead><tbody>
+    <tr><th scope="row">See your balance</th><td>Yes</td><td>Yes</td><td>Yes, across jobs</td><td>Partly</td><td>Yes, from your passbook</td></tr>
+    <tr><th scope="row">Check before filing</th><td>No</td><td>No</td><td>No</td><td>Yes, by a person</td><td>Yes, seven checks</td></tr>
+    <tr><th scope="row">Amount you can take</th><td>Not clearly shown</td><td>No</td><td>No</td><td>Yes, by a person</td><td>Yes, in rupees</td></tr>
+    <tr><th scope="row">Explain a rejection</th><td>In EPFO terms</td><td>In EPFO terms</td><td>No</td><td>Yes</td><td>Yes, six common reasons</td></tr>
+    <tr><th scope="row">File the claim</th><td>Yes</td><td>Yes</td><td>No</td><td>Helps you file</td><td>No, by design</td></tr>
+    <tr><th scope="row">Live claim status</th><td>Yes, as codes</td><td>Yes, as codes</td><td>Yes</td><td>Yes, on WhatsApp</td><td>No, you update it</td></tr>
+    <tr><th scope="row">Cost</th><td>Free</td><td>Free</td><td>Free</td><td>From Rs 2,000</td><td>Free</td></tr>
+  </tbody></table></div>
+  <p class="note">A desk review of public pages and news, December 2026. I haven’t yet walked through each product by hand.</p>
+  <p style="margin-top:1.8rem"><strong>The gap:</strong> the check a paid helper does, but free and in your own hands. EPFO stays the only place a claim is filed.</p>
+</section>
+
+<section class="ch" id="catch" aria-labelledby="h-catch">
+  <p class="kick"><b>05</b> / 15 &nbsp;What we can catch</p>
+  <h2 class="wh" id="h-catch">Some problems can be caught. <em>Some can’t.</em></h2>
+  <p>I put every problem from the research through one question: could the app spot this before Rahul files? Sort them, then tap any one to see why.</p>
+  <div class="demo" id="sort"><div class="sort-top"><button class="btn btn-primary" type="button" id="sortBtn">Sort them</button><span id="sortNote">Everything that can go wrong</span></div><div class="sort-area" id="sortArea"></div><p class="sort-why" id="sortWhy" aria-live="polite">Tap a problem to see why it landed there.</p></div>
+  <div class="grid g2"><div class="card"><span class="n">What it covers</span><h3>4 of the 5 causes Business Today lists</h3><p>Name, birth date, bank and exit date each have a check. Having more than one UAN does not. That’s the next one to build.</p></div><div class="card"><span class="n">What it can’t prove</span><h3>Most answers come from you</h3><p>EPFO doesn’t let apps read KYC. The app compares names and spots missing deposits itself. For the rest, it tells you where to look and asks what you see.</p></div></div>
+</section>
+
+<section class="ch" id="ways" aria-labelledby="h-ways">
+  <p class="kick"><b>06</b> / 15 &nbsp;Three ways in</p>
+  <h2 class="wh" id="h-ways">The hardest question <em>wasn’t on a screen.</em></h2>
+  <p>How do you get someone’s real PF data when EPFO has no public way for apps to read it? I weighed three routes.</p>
+  <div class="tabs3" id="ways3" role="group" aria-label="Way to connect"><button type="button" data-w="0" aria-pressed="false"><small>Rejected</small>Log in for them</button><button type="button" data-w="1" aria-pressed="false"><small>Maybe later</small>Pay a data provider</button><button type="button" data-w="2" aria-pressed="true"><small>Chosen</small>Read their own passbook</button></div>
+  <div class="demo" style="margin-top:12px"><div class="wire" id="wire"></div><div class="way-say" id="waySay" aria-live="polite"></div></div>
+</section>
+
+<section class="ch" id="follow" aria-labelledby="h-follow">
+  <p class="kick"><b>07</b> / 15 &nbsp;Following Rahul</p>
+  <h2 class="wh" id="h-follow">From “is this right?” <em>to “I’m ready”.</em></h2>
+  <p>Scroll, and the phone follows along. It’s the real app with sample data, not a picture.</p>
+  <div class="story" id="story"><div class="story-phone"><div class="phone"><iframe id="storyFrame" title="The app following the story" src="app/embed.html#start" tabindex="-1"></iframe></div></div><div class="story-steps" id="steps"></div></div>
+</section>
+
+<section class="ch" id="ba" aria-labelledby="h-ba">
+  <p class="kick"><b>08</b> / 15 &nbsp;Paper to product</p>
+  <h2 class="wh" id="h-ba">From a low-fi screen <em>to a working check.</em></h2>
+  <p>The idea held up. The details had to become true. Drag the handle.</p>
+  <div class="bawrap"><div class="phone ba" id="baBox" style="--x:50%"><iframe id="baFrame" title="The working account health screen" src="app/embed.html#health" tabindex="-1" aria-hidden="true"></iframe><img src="img/wf-health.webp" alt="Low-fi account health screen with five checks" loading="lazy"><div class="ba-line" aria-hidden="true"><i>‹ ›</i></div><input type="range" id="baRange" min="0" max="100" value="50" aria-label="Reveal low-fi on the left and the working screen on the right"></div>
+  <dl class="ba-nums"><div><dt>screens, up from 9 low-fi</dt><dd>18</dd></div><div><dt>account checks, up from 5</dt><dd>7</dd></div><div><dt>logic tests, all passing</dt><dd>10</dd></div><div><dt>ways for it to file a claim</dt><dd>0</dd></div></dl></div>
+</section>
+
+<section class="ch" id="honest" aria-labelledby="h-honest">
+  <p class="kick"><b>09</b> / 15 &nbsp;Promises I took back</p>
+  <h2 class="wh" id="h-honest">My first design <em>promised too much.</em></h2>
+  <p>The low-fi screens looked finished. Then I tried to build them, and found they said things the app could never know or do. So I rewrote them around what was true.</p>
+  <div class="pair"><figure><figcaption>Low-fi</figcaption><button class="zoom" type="button" aria-label="Enlarge the low-fi review screen"><img src="img/wf-review.webp" alt="Low-fi review screen with every check ticked and a button: Continue to EPFO to submit" loading="lazy" width="780" height="1688"></button></figure><figure><figcaption>Built</figcaption><button class="zoom" type="button" aria-label="Enlarge the built review screen"><img src="img/app-review.webp" alt="Built review screen with the name check marked Needs fix and a button: Save this plan" loading="lazy" width="780" height="1688"></button></figure>
+    <div><h3>“We hand you over with everything filled in”</h3><p>There’s no official way to pass details to EPFO. The button now says “Save this plan”, and the screen says plainly that nothing was filed.</p><p>It also shows the checks that are still open. The low-fi only drew the happy path.</p></div></div>
+  <div class="pair"><figure><figcaption>Low-fi</figcaption><button class="zoom" type="button" aria-label="Enlarge the low-fi tracker"><img src="img/wf-track.webp" alt="Low-fi claim tracker with exact times and expected dates" loading="lazy" width="780" height="1688"></button></figure><figure><figcaption>Built</figcaption><button class="zoom" type="button" aria-label="Enlarge the built tracker"><img src="img/app-claim.webp" alt="Built claim tracker asking what EPFO shows now" loading="lazy" width="780" height="1688"></button></figure>
+    <div><h3>“Expected by 20 Dec. We’ll message you on WhatsApp”</h3><p>The app can’t see a live claim, so it can’t know a date or send a message. Rahul taps what EPFO shows him. The app counts the days against the 20-day limit and tells him when to complain.</p></div></div>
+  <div class="grid g3"><div class="card"><h3>“We check every day”</h3><p>Removed. With no live link, nobody is checking.</p></div><div class="card"><h3>“The most common reason”</h3><p>Softened to “many claims”. I found lists of causes, but no official ranking.</p></div><div class="card"><h3>English, Hindi, Marathi</h3><p>The language picker went. Only English is written, and it’s the gap I most want to close.</p></div></div>
+</section>
+
+<section class="ch" id="system" aria-labelledby="h-system">
+  <p class="kick"><b>10</b> / 15 &nbsp;The system</p>
+  <h2 class="wh" id="h-system">Small parts, <em>and rules that can change.</em></h2>
+  <p>One typeface, one green, and 14 components. Green means brand and “OK”. Amber and red appear only when something needs you.</p>
+  <div class="sw"><div style="background:#0A5C37;color:#fff"><b>Green 700</b>#0A5C37</div><div style="background:#0F7B4A;color:#fff"><b>Green 600</b>#0F7B4A</div><div style="background:#0F9D58;color:#06261A"><b>Green 500</b>#0F9D58</div><div style="background:#E8F5EE;color:#0C2A1C"><b>Green 50</b>#E8F5EE</div><div style="background:#FFF4E0;color:#8A5300"><b>Amber</b>#FFF4E0</div><div style="background:#FDECEA;color:#C5221F"><b>Red</b>#FDECEA</div></div>
+  <div class="parts" id="parts">
+    <div><div class="c-li"><i>✕</i><span>Name matches Aadhaar<small>Rahul S Patil, Rahul Patil</small></span><em>Needs fix</em></div><p>Health check: an icon, a word and the two values</p></div>
+    <div><div class="c-amt">You could withdraw up to<b>Rs 1,75,197</b>Rs 58,399 (25%) stays</div><p>Amount: one number, then what it costs you</p></div>
+    <div><ul class="c-st"><li class="d">Claim submitted</li><li class="n">Being checked by EPFO</li><li>Approved for payment</li></ul><p>Claim tracker: plain stages, no codes</p></div>
+    <div><div class="c-btn">Fix: Name matches Aadhaar</div><p>Button: 48px tall, and it names the next step</p></div>
+    <div><div class="c-chips"><span>Rs 50,000</span><span class="on">Rs 1,00,000</span><span>Max</span></div><p>Chips: quick amounts, nothing to type</p></div>
+    <div><div class="c-al"><b>2 checks still open</b>A claim filed now could be returned.</div><p>Alert: what happened, then what it means</p></div>
+  </div>
+  <p style="margin-top:1.6rem">The brighter green was my first choice for buttons. White text on it measures 3.5 to 1, below the 4.5 that WCAG AA asks for. The darker green measures 5.3, so buttons use that, and the bright one is kept for progress bars.</p>
+  <h3 style="font-size:1.35rem;margin:2.6rem 0 .5rem">The rules live in one file</h3>
+  <p>PF rules have changed several times since October 2025. So no screen has a rule written into it. EPFO’s board approved two easier rules on 19 November 2026, but as of December they weren’t in force. Switch between them and see what would change.</p>
+  <div class="demo"><div class="seg" id="ruleSeg" role="group" aria-label="Rule set"><button type="button" data-r="now" aria-pressed="true">In force today</button><button type="button" data-r="next" aria-pressed="false">Approved, not in force</button></div><div class="calc"><div><label for="bal">PF balance: <span id="balV"></span></label><input type="range" id="bal" min="50000" max="1500000" step="10000" value="400000"><p id="ruleTxt"></p></div><div aria-live="polite"><span>You could withdraw up to</span><output id="maxV" for="bal"></output><div class="keep" aria-hidden="true"><i id="kA"></i><i id="kB"></i></div><p id="keepV"></p></div></div></div>
+  <p class="note">This uses the app’s own rules code, for a partial withdrawal after 12 months of membership. It’s an estimate, and EPFO decides every claim.</p>
+</section>
+
+<section class="ch" id="trade" aria-labelledby="h-trade">
+  <p class="kick"><b>11</b> / 15 &nbsp;Trade-offs</p>
+  <h2 class="wh" id="h-trade">Every choice <em>cost something.</em></h2>
+  <p>Tap a card to see what I gave up for it.</p>
+  <div class="flips" id="flips"></div>
+</section>
+
+<section class="ch" id="edge" aria-labelledby="h-edge">
+  <p class="kick"><b>12</b> / 15 &nbsp;Messy moments</p>
+  <h2 class="wh" id="h-edge">Real accounts are <em>never this tidy.</em></h2>
+  <p>Pick a problem and watch how the app handles it.</p>
+  <div class="split"><div class="pick" id="edgePick" role="group" aria-label="Edge case"></div><div class="phone"><iframe id="edgeFrame" title="The app showing the edge case" src="app/embed.html#short"></iframe></div></div>
+</section>
+
+<section class="ch" id="trust" aria-labelledby="h-trust">
+  <p class="kick"><b>13</b> / 15 &nbsp;Earning trust</p>
+  <h2 class="wh" id="h-trust">It’s someone’s savings. <em>So ask for less.</em></h2>
+  <p>Research showed many unofficial PF apps, and no easy way to tell which are safe. Here are three things an app could ask for. Close each one.</p>
+  <div class="pops" id="pops"><div class="pop p0"><button type="button" aria-label="Close this idea">×</button><b>“Enter your EPFO password”</b><span>One password opens the whole account. Nobody else should hold it.</span></div><div class="pop p1"><button type="button" aria-label="Close this idea">×</button><b>“Tell us the OTP”</b><span>The same kind of code confirms a real claim. Sharing it must never feel normal.</span></div><div class="pop p2"><button type="button" aria-label="Close this idea">×</button><b>“Upload your Aadhaar card”</b><span>We only need the name on it. So we only ask for the name.</span></div><div class="pops-end"><p>What’s left: a file you already have.</p><button class="btn btn-outline" type="button" id="popsAgain">Bring them back</button></div></div>
+  <div class="grid g3"><div class="card"><h3>It stays on your phone</h3><p>The passbook is read in your browser. The app has no server to send it to.</p></div><div class="card"><h3>It keeps very little</h3><p>Only the last four digits of the UAN and member ID are saved. You can delete all of it from My data.</p></div><div class="card"><h3>It says what it isn’t</h3><p>“We’re not EPFO” is on the first screen, before you share anything.</p></div></div>
+</section>
+
+<section class="ch" id="try" aria-labelledby="h-try">
+  <p class="kick"><b>14</b> / 15 &nbsp;Try it</p>
+  <h2 class="wh" id="h-try">Now you <em>be Rahul.</em></h2>
+  <p>This is the whole app. Go anywhere, break things.</p>
+  <div class="split"><div class="pick still"><div><b>1. Tap “Look around with sample data”</b><span>It loads an invented account with two jobs.</span></div><div><b>2. Open Account health</b><span>Find the two things wrong. Type the name as “Rahul S Patil” and see the check turn green.</span></div><div><b>3. Tap Withdraw</b><span>Pick a reason and see the amount.</span></div><div><b>4. Try to file it</b><span>You can’t. That’s on purpose.</span></div><button class="btn btn-outline" type="button" id="tryAgain">Start over</button></div><div class="phone"><iframe id="tryFrame" title="The working app" src="app/embed.html#start"></iframe></div></div>
+</section>
+
+<section class="ch" id="measure" aria-labelledby="h-measure">
+  <p class="kick"><b>15</b> / 15 &nbsp;Measuring it</p>
+  <h2 class="wh" id="h-measure">Fewer rejections, <em>not more withdrawals.</em></h2>
+  <p>It hasn’t launched, so I have no results to show. These are the targets I set before designing.</p>
+  <div class="grid g3"><div class="card"><span class="n">Can they use it?</span><h3>9 in 10 finish</h3><p>People who complete the activation and withdrawal tasks in usability tests.</p></div><div class="card"><span class="n">Is it quick?</span><h3>Under 60 seconds</h3><p>From opening Withdraw to seeing the amount.</p></div><div class="card"><span class="n">Does it work?</span><h3>Half the national rate</h3><p>Claims rejected for people who passed every check first. This one needs a launch.</p></div></div>
+  <div class="goal"><span>The number I’d worry about</span><p>People who came to check and left with a bigger withdrawal than they planned. This is retirement money. If that rises, the big green number is doing harm.</p></div>
+</section>
+
+<section class="ch" id="learn" aria-labelledby="h-learn">
+  <p class="kick">Learnings</p>
+  <h2 class="wh" id="h-learn">What I learned <em>from this.</em></h2>
+  <div class="learn"><div><h3>Check what’s possible first</h3><p>I drew nine screens before I knew how the data would arrive. Next time the connection question comes before the first wireframe.</p></div><div><h3>“No” can be a feature</h3><p>An app that can’t file a claim sounds weaker. It’s also the reason someone could hand it their passbook.</p></div><div><h3>Separate “approved” from “in force”</h3><p>News reports blur the two. Showing the wrong one would give someone a wrong amount, so the app names both.</p></div><div><h3>Desk research only goes so far</h3><p>I know what goes wrong. I don’t yet know what people feel or who they trust, and I shouldn’t pretend to.</p></div></div>
+  <h3 style="font-size:1.35rem;margin:2rem 0 0">What happens next</h3>
+  <ol class="tl"><li class="next"><b>Real passbook</b>Test the reader on a genuine EPFO file.</li><li class="next"><b>12 to 15 interviews</b>Would people trust an app with their PF?</li><li class="next"><b>150+ survey replies</b>Which problems are common, and for whom.</li><li class="next"><b>Hindi and Marathi</b>Then test again with people who prefer them.</li></ol>
+</section>
+
+<section class="ch" id="sources" aria-labelledby="h-src">
+  <p class="kick">Sources</p>
+  <h2 class="wh" id="h-src" style="font-size:1.6rem">Where the facts come from</h2>
+  <ul class="src">
+    <li><a href="https://www.businesstoday.in/personal-finance/news/story/epfos-instant-pf-withdrawal-promise-has-a-catch-one-in-five-claims-still-gets-rejected-541466-2026-07-07">Business Today, 7 July 2026</a>: claims filed and rejected, the 2021-22 rate, and common causes.</li>
+    <li><a href="https://upstox.com/news/personal-finance/latest-updates/provident-fund-claims-settled-in-under-3-days-epfo-says-cites-2-0-slashed-settlement-timeline-for-employees/article-203799/">Upstox, November 2026</a>: rejections down from 23% to 7.82% after EPFO’s new claims system.</li>
+    <li><a href="https://www.legal500.com/intelligence/india/employment-and-hr/epfos-240th-board-meeting-what-the-new-pf-withdrawal-rules-mean-for-employers-and-exempted-pf-trusts">Legal 500, 24 November 2026</a>: which withdrawal rules are in force and which are only approved.</li>
+    <li><a href="https://yourstory.com/2025/04/finright-making-pf-withdrawals-easy-error-free">YourStory, April 2025</a>: how FinRight’s paid service works.</li>
+    <li>My own work: project plan, desk research, competitor review and research kit (December 2026).</li>
+  </ul>
+</section>
+
+<section class="cta" aria-labelledby="h-cta"><h2 id="h-cta">Want to talk through it?</h2><p>Happy to walk through the choices, the promises I took back, and what I’d test first.</p><div class="cta-row"><a class="btn" href="https://omkarkhandalkar.online/#contact" target="_blank" rel="noopener">Get in touch</a><a class="btn" href="https://omkarkhandalkar.online/ventura/" target="_blank" rel="noopener">Ventura case study</a></div></section>
+</main>
+</div>
+<footer>Omkar Khandalkar. An independent project, not affiliated with EPFO. Rahul and his account are invented.</footer>
+<script src="app/rules.js"></script>
+<script src="case.js"></script>
+</body>
+</html>
